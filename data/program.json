@@ -1,0 +1,2367 @@
+{
+ "version": 1,
+ "kneeRules": [
+  {
+   "maxPain": 2,
+   "action": "Carry on. You can move up when every set is done and your knee feels normal the next morning."
+  },
+  {
+   "maxPain": 3,
+   "action": "Finish the set, but don't add weight, depth or reps today."
+  },
+  {
+   "maxPain": 5,
+   "action": "Stop this exercise. Use less depth or weight, or switch to the easier version."
+  },
+  {
+   "maxPain": 10,
+   "action": "Stop leg work for today. If it hasn't settled by the next day or it keeps happening, see a physio or doctor."
+  }
+ ],
+ "kneeSharpPain": "Sharp pain at any score: stop that exercise and use the easier version. See a physio or doctor if it keeps happening.",
+ "kneeUrgent": "Get medical care promptly if your knee locks, gives way, is badly swollen or has changed shape, can't take weight, or is hot and red with a fever.",
+ "kneeMoveUp": "Move up a stage when pain is 2 or less in your last two sessions, your knee is back to normal the next morning, and you have spent the minimum weeks in the stage. If your knee pain is ever sharp, see a physio or doctor before you start stage 2.",
+ "kneeStages": [
+  {
+   "stage": 1,
+   "name": "Calm and hold",
+   "minWeeks": 2,
+   "exercises": [
+    "wall-sit",
+    "lateral-band-walk",
+    "split-squat-hold"
+   ]
+  },
+  {
+   "stage": 2,
+   "name": "Slow strength",
+   "minWeeks": 4,
+   "exercises": [
+    "leg-press",
+    "step-down",
+    "raised-split-squat"
+   ]
+  },
+  {
+   "stage": 3,
+   "name": "Deep and single leg",
+   "minWeeks": 4,
+   "exercises": [
+    "heels-up-goblet-squat",
+    "heel-raised-step-up",
+    "deep-split-squat"
+   ]
+  },
+  {
+   "stage": 4,
+   "name": "Spring and shoot",
+   "minWeeks": 4,
+   "exercises": [
+    "pogo-hop",
+    "box-jump",
+    "deep-split-squat"
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "backward-walk",
+   "name": "Backward walk",
+   "equipment": [
+    "bodyweight",
+    "machine"
+   ],
+   "muscles": [
+    "quads",
+    "calves"
+   ],
+   "focus": [
+    "knee",
+    "mobility"
+   ],
+   "why": {
+    "knee": "Walking backward works your quads with little knee bend, so it is a gentle way to warm up sore knees."
+   },
+   "cues": [
+    "Use a clear path, or a treadmill at slow speed",
+    "Reach back with your toes, then roll to your heel",
+    "Stay tall and hold the rail if you need it"
+   ],
+   "mistake": "Going too fast to control each step.",
+   "type": "time",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "backward-walk",
+   "pose": "Start: standing tall, facing forward. End: one leg stepping straight behind, toes touching first.",
+   "default": {
+    "sets": 1,
+    "seconds": 300,
+    "rest": 0
+   }
+  },
+  {
+   "id": "wall-ankle-rock",
+   "name": "Knee-to-wall ankle rock",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "calves",
+    "ankles"
+   ],
+   "focus": [
+    "mobility",
+    "surf",
+    "basketball",
+    "knee"
+   ],
+   "why": {
+    "surf": "Looser ankles help you stay low over the board.",
+    "basketball": "Ankle bend helps you load and land your shot evenly.",
+    "knee": "When your ankle bends well, your knee has less to make up for."
+   },
+   "cues": [
+    "Stand facing a wall with one foot a few inches back",
+    "Drive that knee toward the wall over your middle toes",
+    "Keep the heel down, pause, then return"
+   ],
+   "mistake": "Letting the heel lift to reach the wall.",
+   "type": "bodyweight",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "wall-ankle-rock",
+   "pose": "Start: staggered stance facing a wall, hands on wall, front knee straight. End: front knee bent and touching the wall, heel flat.",
+   "default": {
+    "sets": 1,
+    "reps": [
+     10,
+     15
+    ],
+    "rest": 0
+   }
+  },
+  {
+   "id": "hip-90-90",
+   "name": "90/90 hip switch",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "hips",
+    "glutes"
+   ],
+   "focus": [
+    "mobility",
+    "surf"
+   ],
+   "why": {
+    "surf": "Hips that rotate freely make it easier to bring your front foot through on the pop-up and to turn."
+   },
+   "cues": [
+    "Sit with both knees bent about 90 degrees, feet wide",
+    "Rotate both knees to one side toward the floor",
+    "Lift and switch sides slowly, hands behind you for support"
+   ],
+   "mistake": "Forcing through a pinch in the hip or knee.",
+   "type": "bodyweight",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "hip-90-90",
+   "pose": "Start: seated, knees bent and up, feet wide, hands behind. End: both knees dropped to one side, chest tall.",
+   "default": {
+    "sets": 1,
+    "reps": [
+     8,
+     10
+    ],
+    "rest": 0
+   }
+  },
+  {
+   "id": "couch-stretch",
+   "name": "Couch stretch",
+   "equipment": [
+    "bodyweight",
+    "bench"
+   ],
+   "muscles": [
+    "hip flexors",
+    "quads"
+   ],
+   "focus": [
+    "mobility",
+    "surf",
+    "knee"
+   ],
+   "why": {
+    "surf": "It opens the front of your hips, which stay bent while you sit and crouch on a board.",
+    "knee": "It eases tightness in the thigh muscles that pull on the kneecap."
+   },
+   "cues": [
+    "Kneel with your back shin up against a bench or couch, knee on a pad",
+    "Put the other foot flat in front",
+    "Squeeze the back glute and lift your chest"
+   ],
+   "mistake": "Arching the lower back in place of opening the hip.",
+   "type": "time",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "couch-stretch",
+   "pose": "Start: half kneeling, back shin vertical against a bench. End: torso upright, back hip straight, front knee at 90 degrees.",
+   "default": {
+    "sets": 1,
+    "seconds": 45,
+    "rest": 0
+   }
+  },
+  {
+   "id": "lat-pulldown",
+   "name": "Lat pulldown",
+   "equipment": [
+    "cable",
+    "machine"
+   ],
+   "muscles": [
+    "lats",
+    "biceps"
+   ],
+   "focus": [
+    "surf",
+    "size",
+    "arms"
+   ],
+   "why": {
+    "surf": "It builds the pulling strength you paddle with.",
+    "physique": "It widens your back and works your biceps."
+   },
+   "cues": [
+    "Grip just wider than your shoulders and lean back slightly",
+    "Pull the bar to your upper chest, elbows down",
+    "Let it rise slowly until your arms are straight"
+   ],
+   "mistake": "Swinging your body to move the weight.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.6,
+   "increment": 10,
+   "easier": null,
+   "harder": "pull-up",
+   "homeSwap": "one-arm-row",
+   "pose": "Start: seated, arms straight overhead holding a wide bar. End: bar at upper chest, elbows by the ribs.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     8,
+     12
+    ],
+    "rest": 90
+   }
+  },
+  {
+   "id": "pull-up",
+   "name": "Pull-up",
+   "equipment": [
+    "pullup-bar"
+   ],
+   "muscles": [
+    "lats",
+    "biceps",
+    "upper back"
+   ],
+   "focus": [
+    "surf",
+    "size",
+    "arms"
+   ],
+   "why": {
+    "surf": "Pull-up and dip training made surfers faster at sprint paddling in a five-week study.",
+    "physique": "It builds your back and biceps together."
+   },
+   "cues": [
+    "Hang with hands just wider than your shoulders",
+    "Pull your chest toward the bar, elbows down",
+    "Lower for two to three seconds to a full hang"
+   ],
+   "mistake": "Cutting the bottom short.",
+   "type": "bodyweight",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": "lat-pulldown",
+   "harder": "weighted-pull-up",
+   "homeSwap": "one-arm-row",
+   "pose": "Start: hanging from a bar, arms straight. End: chin over the bar, elbows bent by the sides.",
+   "default": {
+    "sets": 4,
+    "reps": [
+     4,
+     6
+    ],
+    "rest": 120
+   }
+  },
+  {
+   "id": "weighted-pull-up",
+   "name": "Weighted pull-up",
+   "equipment": [
+    "pullup-bar",
+    "dumbbell"
+   ],
+   "muscles": [
+    "lats",
+    "biceps",
+    "upper back"
+   ],
+   "focus": [
+    "surf",
+    "size",
+    "arms"
+   ],
+   "why": {
+    "surf": "Heavier pulling keeps your paddling strength rising once body weight gets easy.",
+    "physique": "More load keeps your back and arms growing."
+   },
+   "cues": [
+    "Hold a light dumbbell between your feet or use a dip belt",
+    "Pull your chest toward the bar",
+    "Lower slowly to a full hang"
+   ],
+   "mistake": "Adding weight before you own clean body-weight reps.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.03,
+   "increment": 5,
+   "easier": "pull-up",
+   "harder": null,
+   "homeSwap": "one-arm-row",
+   "pose": "Start: hanging from a bar, dumbbell between the feet. End: chin over the bar.",
+   "default": {
+    "sets": 4,
+    "reps": [
+     4,
+     6
+    ],
+    "rest": 120
+   }
+  },
+  {
+   "id": "cable-row",
+   "name": "Seated cable row",
+   "equipment": [
+    "cable",
+    "machine"
+   ],
+   "muscles": [
+    "upper back",
+    "lats",
+    "biceps"
+   ],
+   "focus": [
+    "surf",
+    "size"
+   ],
+   "why": {
+    "surf": "It strengthens your mid back for holding your chest up while you paddle.",
+    "physique": "It thickens your upper back."
+   },
+   "cues": [
+    "Sit tall with a soft bend in your knees",
+    "Pull the handle to your lower ribs",
+    "Squeeze your shoulder blades, then reach forward slowly"
+   ],
+   "mistake": "Rocking back and forth.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.55,
+   "increment": 10,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "one-arm-row",
+   "pose": "Start: seated upright, arms straight forward on a cable handle. End: handle at the lower ribs, elbows behind the body.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     8,
+     12
+    ],
+    "rest": 75
+   }
+  },
+  {
+   "id": "chest-supported-row",
+   "name": "Chest-supported dumbbell row",
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "muscles": [
+    "upper back",
+    "rear shoulders",
+    "biceps"
+   ],
+   "focus": [
+    "surf",
+    "size"
+   ],
+   "why": {
+    "surf": "It trains your upper back in a face-down position much like paddling.",
+    "physique": "It builds your upper back without tiring your lower back."
+   },
+   "cues": [
+    "Lie face down on a low incline bench",
+    "Row the dumbbells toward your hips",
+    "Pause, then lower to straight arms"
+   ],
+   "mistake": "Shrugging the weights up toward your ears.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.21,
+   "increment": 5,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "one-arm-row",
+   "pose": "Start: chest on an incline bench, arms hanging with dumbbells. End: dumbbells by the hips, elbows high.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     8,
+     12
+    ],
+    "rest": 75
+   }
+  },
+  {
+   "id": "one-arm-row",
+   "name": "One-arm dumbbell row",
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "muscles": [
+    "lats",
+    "upper back",
+    "biceps"
+   ],
+   "focus": [
+    "surf",
+    "size",
+    "arms"
+   ],
+   "why": {
+    "surf": "Pulling one arm at a time matches the way you paddle.",
+    "physique": "It builds your lats and arms with just a dumbbell."
+   },
+   "cues": [
+    "Put one hand and the same knee on a bench or chair",
+    "Pull the dumbbell toward your hip",
+    "Lower until your arm is straight"
+   ],
+   "mistake": "Twisting your torso to lift more.",
+   "type": "weight",
+   "perSide": true,
+   "start": 0.24,
+   "increment": 5,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "one-arm-row",
+   "pose": "Start: flat back, one hand on a bench, other arm hanging with a dumbbell. End: dumbbell at the hip, elbow behind.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     8,
+     12
+    ],
+    "rest": 60
+   }
+  },
+  {
+   "id": "dumbbell-bench-press",
+   "name": "Dumbbell bench press",
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "muscles": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "focus": [
+    "surf",
+    "size",
+    "arms"
+   ],
+   "why": {
+    "surf": "A stronger push gets your chest off the board faster on the pop-up.",
+    "physique": "It adds size to your chest and triceps."
+   },
+   "cues": [
+    "Lie flat with your feet planted",
+    "Lower the dumbbells to the sides of your chest",
+    "Press up until your arms are straight"
+   ],
+   "mistake": "Flaring your elbows straight out to the sides.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.24,
+   "increment": 5,
+   "easier": "dumbbell-floor-press",
+   "harder": null,
+   "homeSwap": "dumbbell-floor-press",
+   "pose": "Start: lying on a bench, dumbbells at chest height, elbows bent. End: arms straight above the chest.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     6,
+     10
+    ],
+    "rest": 90
+   }
+  },
+  {
+   "id": "dumbbell-floor-press",
+   "name": "Dumbbell floor press",
+   "equipment": [
+    "dumbbell"
+   ],
+   "muscles": [
+    "chest",
+    "triceps"
+   ],
+   "focus": [
+    "surf",
+    "size",
+    "arms"
+   ],
+   "why": {
+    "surf": "It builds push strength for the pop-up without a bench.",
+    "physique": "It works your chest and triceps with an easy range on the shoulders."
+   },
+   "cues": [
+    "Lie on the floor with your knees bent",
+    "Lower until your upper arms touch the floor",
+    "Press up to straight arms"
+   ],
+   "mistake": "Bouncing your elbows off the floor.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.21,
+   "increment": 5,
+   "easier": null,
+   "harder": "dumbbell-bench-press",
+   "homeSwap": "dumbbell-floor-press",
+   "pose": "Start: lying on the floor, upper arms on the ground, dumbbells up. End: arms straight above the chest.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     8,
+     12
+    ],
+    "rest": 75
+   }
+  },
+  {
+   "id": "incline-push-up",
+   "name": "Fast incline push-up",
+   "equipment": [
+    "bench",
+    "bodyweight"
+   ],
+   "muscles": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "focus": [
+    "surf"
+   ],
+   "why": {
+    "surf": "Raised hands let you practise a fast pop-up push with less load."
+   },
+   "cues": [
+    "Put your hands on a bench, body straight",
+    "Lower under control",
+    "Push away as fast as you can"
+   ],
+   "mistake": "Letting your hips sag.",
+   "type": "bodyweight",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": "explosive-push-up",
+   "homeSwap": "incline-push-up",
+   "pose": "Start: plank with hands on a bench, chest near the bench. End: arms straight, body in one line.",
+   "default": {
+    "sets": 4,
+    "reps": [
+     5,
+     8
+    ],
+    "rest": 75
+   }
+  },
+  {
+   "id": "explosive-push-up",
+   "name": "Explosive push-up",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "focus": [
+    "surf",
+    "arms"
+   ],
+   "why": {
+    "surf": "The pop-up is a fast push from lying down, so you train the push fast.",
+    "physique": "It adds more work for your chest and triceps."
+   },
+   "cues": [
+    "Set up in a straight plank, hands beside your chest",
+    "Lower under control",
+    "Push so hard that your hands get light or leave the floor"
+   ],
+   "mistake": "Doing slow, tired reps. Stop the set when you slow down.",
+   "type": "bodyweight",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": "incline-push-up",
+   "harder": null,
+   "homeSwap": "explosive-push-up",
+   "pose": "Start: bottom of a push-up, chest just above the floor. End: arms straight, hands just off the floor.",
+   "default": {
+    "sets": 4,
+    "reps": [
+     4,
+     6
+    ],
+    "rest": 90
+   }
+  },
+  {
+   "id": "dip",
+   "name": "Dip",
+   "equipment": [
+    "machine",
+    "bodyweight"
+   ],
+   "muscles": [
+    "triceps",
+    "chest",
+    "shoulders"
+   ],
+   "focus": [
+    "surf",
+    "size",
+    "arms"
+   ],
+   "why": {
+    "surf": "Dips were part of the strength program that improved paddling in a five-week surfer study.",
+    "physique": "Dips put a lot of work into your triceps, the bigger part of your upper arm."
+   },
+   "cues": [
+    "Hold the bars with straight arms, shoulders down",
+    "Lower until your upper arms are about level with the floor",
+    "Press back up"
+   ],
+   "mistake": "Dropping so deep that the front of your shoulder hurts.",
+   "type": "bodyweight",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": "assisted-dip",
+   "harder": null,
+   "homeSwap": "dumbbell-floor-press",
+   "pose": "Start: upright on parallel bars, arms straight. End: elbows bent about 90 degrees, body leaning slightly forward.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     6,
+     10
+    ],
+    "rest": 90
+   }
+  },
+  {
+   "id": "assisted-dip",
+   "name": "Assisted dip",
+   "equipment": [
+    "machine"
+   ],
+   "muscles": [
+    "triceps",
+    "chest"
+   ],
+   "focus": [
+    "surf",
+    "size",
+    "arms"
+   ],
+   "why": {
+    "surf": "It builds toward full dips, which support your paddling and pop-up.",
+    "physique": "It works your triceps through a full range."
+   },
+   "cues": [
+    "Kneel or stand on the assist pad",
+    "Lower until your upper arms are about level with the floor",
+    "Press up to straight arms"
+   ],
+   "mistake": "Using so much help that the set feels easy.",
+   "type": "bodyweight",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": "dip",
+   "homeSwap": "dumbbell-floor-press",
+   "pose": "Start: on an assist machine, arms straight on the bars. End: elbows bent about 90 degrees.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     6,
+     10
+    ],
+    "rest": 90
+   }
+  },
+  {
+   "id": "dumbbell-shoulder-press",
+   "name": "Seated dumbbell shoulder press",
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "muscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "focus": [
+    "size",
+    "arms",
+    "basketball"
+   ],
+   "why": {
+    "basketball": "Stronger shoulders help you keep the same shot form when you are tired.",
+    "physique": "It builds your shoulders and triceps."
+   },
+   "cues": [
+    "Sit tall with dumbbells at shoulder height",
+    "Press up until your arms are straight",
+    "Lower slowly to your shoulders"
+   ],
+   "mistake": "Leaning back and arching your lower back.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.18,
+   "increment": 5,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "dumbbell-shoulder-press",
+   "pose": "Start: seated, dumbbells at the shoulders, elbows bent. End: arms straight overhead.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     8,
+     10
+    ],
+    "rest": 75
+   }
+  },
+  {
+   "id": "lateral-raise",
+   "name": "Dumbbell lateral raise",
+   "equipment": [
+    "dumbbell"
+   ],
+   "muscles": [
+    "shoulders"
+   ],
+   "focus": [
+    "size"
+   ],
+   "why": {
+    "physique": "It widens your shoulders."
+   },
+   "cues": [
+    "Stand tall, dumbbells at your sides",
+    "Raise your arms out to shoulder height",
+    "Lower slowly"
+   ],
+   "mistake": "Swinging the weights up.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.06,
+   "increment": 2.5,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "lateral-raise",
+   "pose": "Start: standing, arms by the sides with dumbbells. End: arms out to the sides at shoulder height.",
+   "default": {
+    "sets": 2,
+    "reps": [
+     12,
+     15
+    ],
+    "rest": 45
+   }
+  },
+  {
+   "id": "dumbbell-curl",
+   "name": "Dumbbell curl",
+   "equipment": [
+    "dumbbell"
+   ],
+   "muscles": [
+    "biceps"
+   ],
+   "focus": [
+    "arms",
+    "size"
+   ],
+   "why": {
+    "physique": "It gives your biceps direct work, which they need to grow beyond what rows and pull-ups give."
+   },
+   "cues": [
+    "Stand tall with your palms forward",
+    "Curl up without moving your elbows",
+    "Lower for two to three seconds"
+   ],
+   "mistake": "Swinging from your hips.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.12,
+   "increment": 5,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "dumbbell-curl",
+   "pose": "Start: standing, arms straight, palms forward. End: dumbbells at the shoulders, elbows by the sides.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     8,
+     12
+    ],
+    "rest": 45
+   }
+  },
+  {
+   "id": "hammer-curl",
+   "name": "Hammer curl",
+   "equipment": [
+    "dumbbell"
+   ],
+   "muscles": [
+    "biceps",
+    "forearms"
+   ],
+   "focus": [
+    "arms",
+    "size"
+   ],
+   "why": {
+    "surf": "It builds forearm and grip strength for handling your board.",
+    "physique": "It thickens your upper arm and forearm."
+   },
+   "cues": [
+    "Hold the dumbbells with your palms facing in",
+    "Curl up with your elbows still",
+    "Lower slowly"
+   ],
+   "mistake": "Letting your elbows drift forward.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.15,
+   "increment": 5,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "hammer-curl",
+   "pose": "Start: standing, arms straight, palms facing in. End: dumbbells at the shoulders, thumbs up.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     8,
+     12
+    ],
+    "rest": 45
+   }
+  },
+  {
+   "id": "incline-curl",
+   "name": "Incline dumbbell curl",
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "muscles": [
+    "biceps"
+   ],
+   "focus": [
+    "arms",
+    "size"
+   ],
+   "why": {
+    "physique": "It works your biceps in a stretched position for a different growth stimulus."
+   },
+   "cues": [
+    "Lie back on an incline bench, arms hanging",
+    "Curl without moving your upper arms",
+    "Lower to a full stretch"
+   ],
+   "mistake": "Bringing your elbows forward to make it easier.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.09,
+   "increment": 5,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "dumbbell-curl",
+   "pose": "Start: reclined on an incline bench, arms hanging straight down. End: dumbbells near the shoulders, upper arms still.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     10,
+     12
+    ],
+    "rest": 45
+   }
+  },
+  {
+   "id": "triceps-pushdown",
+   "name": "Cable triceps pushdown",
+   "equipment": [
+    "cable"
+   ],
+   "muscles": [
+    "triceps"
+   ],
+   "focus": [
+    "arms",
+    "size"
+   ],
+   "why": {
+    "surf": "Strong triceps finish the push of your pop-up.",
+    "physique": "It adds direct triceps work for bigger arms."
+   },
+   "cues": [
+    "Stand close to the cable, elbows by your ribs",
+    "Push down until your arms are straight",
+    "Let the bar rise to chest height"
+   ],
+   "mistake": "Leaning your body weight onto the bar.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.24,
+   "increment": 5,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "overhead-triceps-extension",
+   "pose": "Start: standing at a cable, forearms up, elbows at the sides. End: arms straight down.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     10,
+     15
+    ],
+    "rest": 45
+   }
+  },
+  {
+   "id": "overhead-triceps-extension",
+   "name": "Overhead triceps extension",
+   "equipment": [
+    "dumbbell"
+   ],
+   "muscles": [
+    "triceps"
+   ],
+   "focus": [
+    "arms",
+    "size"
+   ],
+   "why": {
+    "basketball": "It strengthens the elbow extension that finishes your shot.",
+    "physique": "It loads your triceps in a stretched position."
+   },
+   "cues": [
+    "Hold one dumbbell overhead with both hands",
+    "Lower it behind your head, elbows pointing up",
+    "Straighten your arms"
+   ],
+   "mistake": "Letting your elbows spread wide.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.18,
+   "increment": 5,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "overhead-triceps-extension",
+   "pose": "Start: arms straight overhead holding one dumbbell. End: dumbbell behind the head, elbows bent and up.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     10,
+     12
+    ],
+    "rest": 45
+   }
+  },
+  {
+   "id": "external-rotation",
+   "name": "Side-lying external rotation",
+   "equipment": [
+    "dumbbell"
+   ],
+   "muscles": [
+    "rotator cuff"
+   ],
+   "focus": [
+    "surf"
+   ],
+   "why": {
+    "surf": "Paddling mostly works the muscles that turn your arm inward, so this trains the opposite side of your shoulder."
+   },
+   "cues": [
+    "Lie on your side, top elbow bent and resting on your ribs",
+    "Rotate the dumbbell up toward the ceiling",
+    "Lower slowly"
+   ],
+   "mistake": "Using a weight so heavy that your elbow leaves your ribs.",
+   "type": "weight",
+   "perSide": true,
+   "start": 0.03,
+   "increment": 2.5,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "external-rotation",
+   "pose": "Start: lying on one side, top elbow at 90 degrees, forearm across the belly. End: forearm rotated up.",
+   "default": {
+    "sets": 2,
+    "reps": [
+     12,
+     15
+    ],
+    "rest": 30
+   }
+  },
+  {
+   "id": "romanian-deadlift",
+   "name": "Romanian deadlift",
+   "equipment": [
+    "barbell"
+   ],
+   "muscles": [
+    "hamstrings",
+    "glutes",
+    "lower back"
+   ],
+   "focus": [
+    "surf",
+    "basketball",
+    "size"
+   ],
+   "why": {
+    "surf": "It builds the hips and hamstrings that hold you in a low stance.",
+    "basketball": "Strong hips share the work of jumping and landing.",
+    "knee": "It trains your legs hard with only a small knee bend."
+   },
+   "cues": [
+    "Stand tall with the bar at your thighs, knees soft",
+    "Push your hips back and slide the bar down your legs",
+    "Stop at a hamstring stretch, then stand up"
+   ],
+   "mistake": "Rounding your back to reach lower.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.6,
+   "increment": 10,
+   "easier": "dumbbell-rdl",
+   "harder": null,
+   "homeSwap": "dumbbell-rdl",
+   "pose": "Start: standing, bar at the thighs. End: hips back, flat back leaning forward, bar at mid shin.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     8,
+     10
+    ],
+    "rest": 90
+   }
+  },
+  {
+   "id": "dumbbell-rdl",
+   "name": "Dumbbell Romanian deadlift",
+   "equipment": [
+    "dumbbell"
+   ],
+   "muscles": [
+    "hamstrings",
+    "glutes"
+   ],
+   "focus": [
+    "surf",
+    "basketball",
+    "size"
+   ],
+   "why": {
+    "surf": "It builds the hips and hamstrings that hold you in a low stance.",
+    "basketball": "Strong hips share the work of jumping and landing.",
+    "knee": "It trains your legs with only a small knee bend."
+   },
+   "cues": [
+    "Stand tall with dumbbells at your thighs, knees soft",
+    "Push your hips back, weights close to your legs",
+    "Stop at a hamstring stretch, then stand up"
+   ],
+   "mistake": "Turning it into a squat.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.24,
+   "increment": 5,
+   "easier": null,
+   "harder": "romanian-deadlift",
+   "homeSwap": "dumbbell-rdl",
+   "pose": "Start: standing, dumbbells at the thighs. End: hips back, flat back, dumbbells at mid shin.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     8,
+     12
+    ],
+    "rest": 75
+   }
+  },
+  {
+   "id": "single-leg-rdl",
+   "name": "Single-leg dumbbell deadlift",
+   "equipment": [
+    "dumbbell"
+   ],
+   "muscles": [
+    "hamstrings",
+    "glutes",
+    "ankles"
+   ],
+   "focus": [
+    "surf",
+    "basketball",
+    "knee"
+   ],
+   "why": {
+    "surf": "It trains balance and hip control on one leg.",
+    "basketball": "It steadies the leg you push off and land on.",
+    "knee": "Hip control helps keep your knee in line."
+   },
+   "cues": [
+    "Stand on one leg with a soft knee",
+    "Hinge forward as the other leg reaches back",
+    "Keep your hips level, then stand tall"
+   ],
+   "mistake": "Opening your hips out to the side.",
+   "type": "weight",
+   "perSide": true,
+   "start": 0.12,
+   "increment": 5,
+   "easier": "dumbbell-rdl",
+   "harder": null,
+   "homeSwap": "single-leg-rdl",
+   "pose": "Start: standing on one leg, dumbbells at the thighs. End: torso and back leg level with the floor.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     8,
+     10
+    ],
+    "rest": 60
+   }
+  },
+  {
+   "id": "hip-thrust",
+   "name": "Barbell hip thrust",
+   "equipment": [
+    "barbell",
+    "bench"
+   ],
+   "muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "focus": [
+    "surf",
+    "basketball",
+    "knee",
+    "size"
+   ],
+   "why": {
+    "surf": "Strong glutes drive your turns.",
+    "basketball": "It builds hip drive for jumping.",
+    "knee": "Hip strengthening is part of the recommended care for pain around the kneecap."
+   },
+   "cues": [
+    "Rest your upper back on a bench, padded bar on your hips",
+    "Drive through your heels until your hips are level",
+    "Pause, then lower"
+   ],
+   "mistake": "Arching your lower back at the top.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.7,
+   "increment": 10,
+   "easier": "single-leg-glute-bridge",
+   "harder": null,
+   "homeSwap": "single-leg-glute-bridge",
+   "pose": "Start: upper back on a bench, hips low, bar on hips. End: hips level with knees and shoulders, shins upright.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     8,
+     12
+    ],
+    "rest": 90
+   }
+  },
+  {
+   "id": "single-leg-glute-bridge",
+   "name": "Single-leg glute bridge",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "focus": [
+    "knee",
+    "surf"
+   ],
+   "why": {
+    "surf": "It builds hip strength you can train anywhere.",
+    "knee": "It strengthens your hip with little load on the front of the knee."
+   },
+   "cues": [
+    "Lie on your back, one foot flat, other leg lifted",
+    "Push through your heel to raise your hips",
+    "Pause, then lower slowly"
+   ],
+   "mistake": "Letting one hip drop.",
+   "type": "bodyweight",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": "hip-thrust",
+   "homeSwap": "single-leg-glute-bridge",
+   "pose": "Start: lying on the back, one foot planted, other leg up. End: hips raised in line with shoulder and knee.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     10,
+     15
+    ],
+    "rest": 45
+   }
+  },
+  {
+   "id": "wall-sit",
+   "name": "Wall sit",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "quads"
+   ],
+   "focus": [
+    "knee",
+    "surf",
+    "basketball"
+   ],
+   "why": {
+    "surf": "It builds the leg endurance to hold a low stance.",
+    "basketball": "It trains the position you load before a shot.",
+    "knee": "Still holds let you load your thighs without moving through a sore range."
+   },
+   "cues": [
+    "Slide down a wall to a depth that feels comfortable",
+    "Keep your feet flat and knees over your middle toes",
+    "Hold and breathe, going lower only as it stays comfortable"
+   ],
+   "mistake": "Dropping to 90 degrees when a higher position is the comfortable one.",
+   "type": "time",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": "leg-press",
+   "homeSwap": "wall-sit",
+   "pose": "Start: standing with back against a wall, feet forward. End: back on the wall, knees bent partway, thighs sloping down.",
+   "default": {
+    "sets": 4,
+    "seconds": 45,
+    "rest": 60
+   }
+  },
+  {
+   "id": "leg-press",
+   "name": "Slow leg press",
+   "equipment": [
+    "machine"
+   ],
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "focus": [
+    "knee",
+    "size",
+    "basketball"
+   ],
+   "why": {
+    "basketball": "It builds the leg drive behind your shot.",
+    "knee": "The machine lets you control depth and weight closely while you rebuild load tolerance.",
+    "physique": "It adds size to your thighs."
+   },
+   "cues": [
+    "Set the seat so the bottom position is comfortable",
+    "Lower for three seconds, no deeper than feels good",
+    "Press for three seconds without locking your knees hard"
+   ],
+   "mistake": "Adding depth and weight in the same session.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.6,
+   "increment": 10,
+   "easier": "wall-sit",
+   "harder": "heels-up-goblet-squat",
+   "homeSwap": "heels-up-goblet-squat",
+   "pose": "Start: seated in a leg press, legs nearly straight. End: knees bent to about 60 degrees, feet flat on the plate.",
+   "default": {
+    "sets": 4,
+    "reps": [
+     12,
+     15
+    ],
+    "rest": 90
+   }
+  },
+  {
+   "id": "heels-up-goblet-squat",
+   "name": "Heels-raised goblet squat",
+   "equipment": [
+    "dumbbell"
+   ],
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "focus": [
+    "knee",
+    "surf",
+    "size"
+   ],
+   "why": {
+    "surf": "It strengthens the deep crouch you use on a wave.",
+    "knee": "Raised heels shift work to your quads and let your knees travel forward, once you have earned it.",
+    "physique": "It builds your thighs."
+   },
+   "cues": [
+    "Stand with your heels on a low wedge or plates",
+    "Hold one dumbbell at your chest",
+    "Sit straight down slowly to a comfortable depth, then stand"
+   ],
+   "mistake": "Starting this before the slow leg press is comfortable.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.15,
+   "increment": 5,
+   "easier": "leg-press",
+   "harder": "box-jump",
+   "homeSwap": "heels-up-goblet-squat",
+   "pose": "Start: standing, heels raised, dumbbell at the chest. End: deep squat, torso upright, knees past the toes.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     8,
+     12
+    ],
+    "rest": 90
+   }
+  },
+  {
+   "id": "lateral-band-walk",
+   "name": "Lateral band walk",
+   "equipment": [
+    "band"
+   ],
+   "muscles": [
+    "glutes",
+    "hips"
+   ],
+   "focus": [
+    "knee",
+    "surf",
+    "basketball"
+   ],
+   "why": {
+    "surf": "It builds side-to-side hip strength for holding a rail.",
+    "basketball": "It trains the hips you use in a defensive slide.",
+    "knee": "Hip work is a good starting point when bending under load is sore."
+   },
+   "cues": [
+    "Put a band above your knees and bend them slightly",
+    "Step sideways, keeping tension on the band",
+    "Keep your toes forward and your hips level"
+   ],
+   "mistake": "Letting your knees cave in.",
+   "type": "bodyweight",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": "step-down",
+   "homeSwap": "lateral-band-walk",
+   "pose": "Start: half-bent stance, band above the knees, feet hip width. End: one foot stepped wide, band stretched.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     12,
+     15
+    ],
+    "rest": 45
+   }
+  },
+  {
+   "id": "step-down",
+   "name": "Slow step-down",
+   "equipment": [
+    "box",
+    "bodyweight"
+   ],
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "focus": [
+    "knee",
+    "basketball",
+    "surf"
+   ],
+   "why": {
+    "surf": "It builds control on one leg.",
+    "basketball": "It trains the slow lowering you need for steady landings.",
+    "knee": "It builds control in the part of the bend used for stairs."
+   },
+   "cues": [
+    "Stand on a low step with one foot hanging off",
+    "Bend the standing knee slowly until the other heel taps the floor",
+    "Push back up through your whole foot"
+   ],
+   "mistake": "Letting the knee dive inward.",
+   "type": "bodyweight",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": "lateral-band-walk",
+   "harder": "heel-raised-step-up",
+   "homeSwap": "step-down",
+   "pose": "Start: standing on a low step on one leg. End: standing knee bent, other heel tapping the floor in front.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     8,
+     12
+    ],
+    "rest": 60
+   }
+  },
+  {
+   "id": "heel-raised-step-up",
+   "name": "Heel-raised step-up",
+   "equipment": [
+    "box",
+    "bodyweight"
+   ],
+   "muscles": [
+    "quads"
+   ],
+   "focus": [
+    "knee",
+    "basketball"
+   ],
+   "why": {
+    "basketball": "It strengthens the last part of the push in your shot.",
+    "knee": "It is the step-up popularised by Knees Over Toes Guy, working your quad with the knee over the toes from a low height."
+   },
+   "cues": [
+    "Stand on a low step with the working heel raised on a wedge",
+    "Lower until the other heel taps the floor",
+    "Straighten the working knee without pushing off the floor"
+   ],
+   "mistake": "Using a higher step before the low one feels easy.",
+   "type": "bodyweight",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": "step-down",
+   "harder": "pogo-hop",
+   "homeSwap": "heel-raised-step-up",
+   "pose": "Start: standing on one leg on a step, heel raised. End: working knee past the toes, other heel tapping the floor.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     12,
+     15
+    ],
+    "rest": 60
+   }
+  },
+  {
+   "id": "split-squat-hold",
+   "name": "Split squat hold",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "quads",
+    "glutes",
+    "hip flexors"
+   ],
+   "focus": [
+    "knee",
+    "surf",
+    "mobility"
+   ],
+   "why": {
+    "surf": "It builds strength in a staggered stance like the one you surf in.",
+    "knee": "Holding still at a comfortable depth builds strength before you add movement."
+   },
+   "cues": [
+    "Take a long split stance, holding a rail or wall",
+    "Lower to a depth that feels comfortable",
+    "Hold with your chest tall and front heel down"
+   ],
+   "mistake": "Sinking lower than feels good.",
+   "type": "time",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": "raised-split-squat",
+   "homeSwap": "split-squat-hold",
+   "pose": "Start: long staggered stance, upright. End: both knees bent partway, back knee off the floor, torso upright.",
+   "default": {
+    "sets": 3,
+    "seconds": 30,
+    "rest": 45
+   }
+  },
+  {
+   "id": "raised-split-squat",
+   "name": "Front-foot-raised split squat",
+   "equipment": [
+    "box",
+    "bodyweight"
+   ],
+   "muscles": [
+    "quads",
+    "glutes",
+    "hip flexors"
+   ],
+   "focus": [
+    "knee",
+    "surf",
+    "mobility"
+   ],
+   "why": {
+    "surf": "It opens your back hip while you build leg strength.",
+    "knee": "Raising the front foot makes it easier to control how much your front knee bends."
+   },
+   "cues": [
+    "Put your front foot on a step, holding support",
+    "Glide your front knee forward over your toes",
+    "Go only as far as feels good, then push back"
+   ],
+   "mistake": "Dropping straight down in place of gliding forward.",
+   "type": "bodyweight",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": "split-squat-hold",
+   "harder": "deep-split-squat",
+   "homeSwap": "raised-split-squat",
+   "pose": "Start: split stance, front foot on a step. End: front knee forward over the toes, back leg nearly straight.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     8,
+     10
+    ],
+    "rest": 60
+   }
+  },
+  {
+   "id": "deep-split-squat",
+   "name": "Deep split squat",
+   "equipment": [
+    "bodyweight",
+    "dumbbell"
+   ],
+   "muscles": [
+    "quads",
+    "glutes",
+    "hip flexors"
+   ],
+   "focus": [
+    "knee",
+    "surf",
+    "mobility"
+   ],
+   "why": {
+    "surf": "It builds strength and hip range in a deep stance.",
+    "knee": "This is the full knee-over-toe split squat, a later step once easier versions are comfortable."
+   },
+   "cues": [
+    "Take a long split stance on flat ground",
+    "Glide the front knee past your toes, heel down",
+    "Keep your back leg long and chest tall"
+   ],
+   "mistake": "Loading it before you can do it smoothly with body weight.",
+   "type": "bodyweight",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": "raised-split-squat",
+   "harder": null,
+   "homeSwap": "deep-split-squat",
+   "pose": "Start: long split stance on the floor. End: front knee fully bent past the toes, hamstring on calf, back leg long.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     6,
+     10
+    ],
+    "rest": 90
+   }
+  },
+  {
+   "id": "tibialis-raise",
+   "name": "Tibialis raise",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "shins"
+   ],
+   "focus": [
+    "knee",
+    "basketball",
+    "mobility"
+   ],
+   "why": {
+    "basketball": "It strengthens the muscles that slow your foot down when you land.",
+    "knee": "It strengthens your lower leg without bending your knee."
+   },
+   "cues": [
+    "Lean your back on a wall, feet a step forward",
+    "Lift your toes toward your shins",
+    "Lower slowly"
+   ],
+   "mistake": "Bending your knees to help.",
+   "type": "bodyweight",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "tibialis-raise",
+   "pose": "Start: leaning on a wall, legs straight, feet flat. End: toes lifted high, weight on the heels.",
+   "default": {
+    "sets": 2,
+    "reps": [
+     15,
+     20
+    ],
+    "rest": 30
+   }
+  },
+  {
+   "id": "standing-calf-raise",
+   "name": "Standing calf raise",
+   "equipment": [
+    "machine",
+    "dumbbell"
+   ],
+   "muscles": [
+    "calves"
+   ],
+   "focus": [
+    "basketball",
+    "knee",
+    "mobility"
+   ],
+   "why": {
+    "basketball": "Your calves add spring to your shot and jumps.",
+    "knee": "Strong calves help absorb landings before they reach your knee.",
+    "physique": "It builds your lower legs."
+   },
+   "cues": [
+    "Stand with the balls of your feet on a step",
+    "Lower your heels into a stretch",
+    "Rise as high as you can and pause"
+   ],
+   "mistake": "Bouncing at the bottom.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.12,
+   "increment": 5,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "standing-calf-raise",
+   "pose": "Start: balls of the feet on a step, heels below the step. End: heels high, legs straight.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     12,
+     15
+    ],
+    "rest": 45
+   }
+  },
+  {
+   "id": "medball-rotation-throw",
+   "name": "Rotational medicine ball throw",
+   "equipment": [
+    "medball"
+   ],
+   "muscles": [
+    "core",
+    "hips"
+   ],
+   "focus": [
+    "surf",
+    "basketball",
+    "core"
+   ],
+   "why": {
+    "surf": "Turns come from your hips and trunk rotating together, and this trains that fast.",
+    "basketball": "It builds power for strong passes."
+   },
+   "cues": [
+    "Stand side-on to a wall, ball at your back hip",
+    "Turn your hips first, then your chest",
+    "Throw hard and catch softly"
+   ],
+   "mistake": "Throwing with your arms only.",
+   "type": "weight",
+   "perSide": true,
+   "start": 0.05,
+   "increment": 2,
+   "easier": "dead-bug",
+   "harder": null,
+   "homeSwap": "dead-bug",
+   "pose": "Start: side-on to a wall, ball by the back hip, weight on the back leg. End: hips turned to the wall, arms extended after release.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     6,
+     8
+    ],
+    "rest": 60
+   }
+  },
+  {
+   "id": "dead-bug",
+   "name": "Dead bug",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "core"
+   ],
+   "focus": [
+    "core",
+    "surf"
+   ],
+   "why": {
+    "surf": "It trains your trunk to stay firm while your arms and legs move."
+   },
+   "cues": [
+    "Lie on your back, arms up, knees over hips",
+    "Lower the opposite arm and leg slowly",
+    "Keep your lower back on the floor, then switch"
+   ],
+   "mistake": "Letting your lower back lift.",
+   "type": "bodyweight",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": "medball-rotation-throw",
+   "homeSwap": "dead-bug",
+   "pose": "Start: on the back, arms up, knees bent over hips. End: one arm and the opposite leg reaching long near the floor.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     8,
+     10
+    ],
+    "rest": 45
+   }
+  },
+  {
+   "id": "pogo-hop",
+   "name": "Pogo hop",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "calves",
+    "ankles"
+   ],
+   "focus": [
+    "knee",
+    "basketball"
+   ],
+   "why": {
+    "basketball": "It brings back quick spring off the floor.",
+    "knee": "Small, stiff hops are the first step back to jumping."
+   },
+   "cues": [
+    "Stand tall with your feet hip width",
+    "Hop using your ankles, knees almost straight",
+    "Land softly and quietly"
+   ],
+   "mistake": "Bending your knees deeply on each hop.",
+   "type": "bodyweight",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": "heel-raised-step-up",
+   "harder": "box-jump",
+   "homeSwap": "pogo-hop",
+   "pose": "Start: standing tall, feet flat. End: a few inches off the floor, legs straight, toes down.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     15,
+     20
+    ],
+    "rest": 60
+   }
+  },
+  {
+   "id": "box-jump",
+   "name": "Low box jump",
+   "equipment": [
+    "box"
+   ],
+   "muscles": [
+    "quads",
+    "glutes",
+    "calves"
+   ],
+   "focus": [
+    "basketball",
+    "surf",
+    "knee"
+   ],
+   "why": {
+    "basketball": "Jump training improves jump height and change of direction in basketball players.",
+    "surf": "It trains fast leg power.",
+    "knee": "Landing on a box softens the impact as you return to jumping."
+   },
+   "cues": [
+    "Stand in front of a low box",
+    "Dip a little and jump",
+    "Land softly with knees over toes, then step down"
+   ],
+   "mistake": "Jumping back down in place of stepping.",
+   "type": "bodyweight",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": "pogo-hop",
+   "harder": null,
+   "homeSwap": "pogo-hop",
+   "pose": "Start: quarter squat in front of a box, arms back. End: standing soft-kneed on the box.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     4,
+     6
+    ],
+    "rest": 90
+   }
+  }
+ ],
+ "workouts": [
+  {
+   "id": "paddle-power",
+   "name": "Paddle power",
+   "place": "gym",
+   "minutes": 60,
+   "rotation": true,
+   "summary": "Pull-ups, pressing and hips, with still holds for your knees and direct arm work.",
+   "items": [
+    {
+     "exercise": "backward-walk",
+     "sets": 1,
+     "seconds": 300,
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "wall-ankle-rock",
+     "sets": 1,
+     "reps": [
+      10,
+      15
+     ],
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "pull-up",
+     "sets": 4,
+     "reps": [
+      4,
+      6
+     ],
+     "rest": 120,
+     "block": "main"
+    },
+    {
+     "exercise": "dumbbell-bench-press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "rest": 90,
+     "block": "main"
+    },
+    {
+     "exercise": "romanian-deadlift",
+     "sets": 3,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 90,
+     "block": "main"
+    },
+    {
+     "exercise": "wall-sit",
+     "sets": 4,
+     "seconds": 45,
+     "rest": 60,
+     "block": "knee"
+    },
+    {
+     "exercise": "dumbbell-curl",
+     "sets": 3,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 45,
+     "block": "accessory"
+    },
+    {
+     "exercise": "triceps-pushdown",
+     "sets": 3,
+     "reps": [
+      10,
+      15
+     ],
+     "rest": 45,
+     "block": "accessory"
+    },
+    {
+     "exercise": "external-rotation",
+     "sets": 2,
+     "reps": [
+      12,
+      15
+     ],
+     "rest": 30,
+     "block": "accessory"
+    }
+   ]
+  },
+  {
+   "id": "pop-up-push",
+   "name": "Pop-up push",
+   "place": "gym",
+   "minutes": 60,
+   "rotation": true,
+   "summary": "Fast push-ups for the pop-up, hip strength, rows and shoulders, plus arms.",
+   "items": [
+    {
+     "exercise": "backward-walk",
+     "sets": 1,
+     "seconds": 300,
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "hip-90-90",
+     "sets": 1,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "explosive-push-up",
+     "sets": 4,
+     "reps": [
+      4,
+      6
+     ],
+     "rest": 90,
+     "block": "main"
+    },
+    {
+     "exercise": "hip-thrust",
+     "sets": 3,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 90,
+     "block": "main"
+    },
+    {
+     "exercise": "cable-row",
+     "sets": 3,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 75,
+     "block": "main"
+    },
+    {
+     "exercise": "dumbbell-shoulder-press",
+     "sets": 3,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 75,
+     "block": "main"
+    },
+    {
+     "exercise": "lateral-band-walk",
+     "sets": 3,
+     "reps": [
+      12,
+      15
+     ],
+     "rest": 45,
+     "block": "knee"
+    },
+    {
+     "exercise": "tibialis-raise",
+     "sets": 2,
+     "reps": [
+      15,
+      20
+     ],
+     "rest": 30,
+     "block": "knee"
+    },
+    {
+     "exercise": "hammer-curl",
+     "sets": 3,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 45,
+     "block": "accessory"
+    },
+    {
+     "exercise": "overhead-triceps-extension",
+     "sets": 3,
+     "reps": [
+      10,
+      12
+     ],
+     "rest": 45,
+     "block": "accessory"
+    }
+   ]
+  },
+  {
+   "id": "turn-and-balance",
+   "name": "Turn and balance",
+   "place": "gym",
+   "minutes": 60,
+   "rotation": true,
+   "summary": "Rotation power, one-leg balance, dips and rows, with split squat holds for your knees.",
+   "items": [
+    {
+     "exercise": "backward-walk",
+     "sets": 1,
+     "seconds": 300,
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "couch-stretch",
+     "sets": 1,
+     "seconds": 45,
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "medball-rotation-throw",
+     "sets": 3,
+     "reps": [
+      6,
+      8
+     ],
+     "rest": 60,
+     "block": "main"
+    },
+    {
+     "exercise": "dip",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "rest": 90,
+     "block": "main"
+    },
+    {
+     "exercise": "chest-supported-row",
+     "sets": 3,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 75,
+     "block": "main"
+    },
+    {
+     "exercise": "single-leg-rdl",
+     "sets": 3,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 60,
+     "block": "main"
+    },
+    {
+     "exercise": "split-squat-hold",
+     "sets": 3,
+     "seconds": 30,
+     "rest": 45,
+     "block": "knee"
+    },
+    {
+     "exercise": "standing-calf-raise",
+     "sets": 3,
+     "reps": [
+      12,
+      15
+     ],
+     "rest": 45,
+     "block": "knee"
+    },
+    {
+     "exercise": "incline-curl",
+     "sets": 3,
+     "reps": [
+      10,
+      12
+     ],
+     "rest": 45,
+     "block": "accessory"
+    },
+    {
+     "exercise": "lateral-raise",
+     "sets": 2,
+     "reps": [
+      12,
+      15
+     ],
+     "rest": 45,
+     "block": "accessory"
+    }
+   ]
+  },
+  {
+   "id": "home-dumbbells",
+   "name": "Dumbbells at home",
+   "place": "home",
+   "minutes": 45,
+   "rotation": false,
+   "summary": "A full-body stand-in for any gym day you can't make.",
+   "items": [
+    {
+     "exercise": "wall-ankle-rock",
+     "sets": 1,
+     "reps": [
+      10,
+      15
+     ],
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "hip-90-90",
+     "sets": 1,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "explosive-push-up",
+     "sets": 3,
+     "reps": [
+      4,
+      6
+     ],
+     "rest": 75,
+     "block": "main"
+    },
+    {
+     "exercise": "one-arm-row",
+     "sets": 3,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 60,
+     "block": "main"
+    },
+    {
+     "exercise": "dumbbell-floor-press",
+     "sets": 3,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 75,
+     "block": "main"
+    },
+    {
+     "exercise": "dumbbell-rdl",
+     "sets": 3,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 75,
+     "block": "main"
+    },
+    {
+     "exercise": "wall-sit",
+     "sets": 3,
+     "seconds": 45,
+     "rest": 60,
+     "block": "knee"
+    },
+    {
+     "exercise": "dumbbell-curl",
+     "sets": 3,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 45,
+     "block": "accessory"
+    },
+    {
+     "exercise": "overhead-triceps-extension",
+     "sets": 3,
+     "reps": [
+      10,
+      12
+     ],
+     "rest": 45,
+     "block": "accessory"
+    }
+   ]
+  },
+  {
+   "id": "knee-care",
+   "name": "Knee care",
+   "place": "home",
+   "minutes": 20,
+   "rotation": false,
+   "summary": "A short, gentle session for days without a gym workout.",
+   "items": [
+    {
+     "exercise": "backward-walk",
+     "sets": 1,
+     "seconds": 300,
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "wall-sit",
+     "sets": 4,
+     "seconds": 45,
+     "rest": 45,
+     "block": "knee"
+    },
+    {
+     "exercise": "lateral-band-walk",
+     "sets": 2,
+     "reps": [
+      12,
+      15
+     ],
+     "rest": 30,
+     "block": "knee"
+    },
+    {
+     "exercise": "tibialis-raise",
+     "sets": 1,
+     "reps": [
+      15,
+      20
+     ],
+     "rest": 30,
+     "block": "knee"
+    },
+    {
+     "exercise": "wall-ankle-rock",
+     "sets": 1,
+     "reps": [
+      10,
+      15
+     ],
+     "rest": 0,
+     "block": "accessory"
+    }
+   ]
+  }
+ ]
+}

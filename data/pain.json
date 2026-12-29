@@ -1,0 +1,879 @@
+{
+ "version": 1,
+ "emergency": "Stop and call 911 or your local emergency number if you have chest pain or pressure, faint or nearly faint, or have trouble breathing that doesn't ease with rest.",
+ "sharp": "Sharp or worsening pain at any score means you stop that exercise. If it keeps happening, see a physio or doctor.",
+ "disclaimer": "This app can't tell you what is causing pain. It adjusts your workout and tells you when to get help.",
+ "nextMorning": "If it is sore the next morning, repeat the same weight and reps, whatever the score was. If it is clearly worse than before you trained, use the swap next time.",
+ "review": "If it hasn't improved after two weeks of easing off, see a physio or doctor.",
+ "areas": [
+  {
+   "id": "knee",
+   "name": "Knee"
+  },
+  {
+   "id": "shoulder",
+   "name": "Shoulder"
+  },
+  {
+   "id": "back",
+   "name": "Back"
+  },
+  {
+   "id": "hip",
+   "name": "Hip or groin"
+  },
+  {
+   "id": "ankle",
+   "name": "Ankle or foot"
+  },
+  {
+   "id": "elbow",
+   "name": "Elbow"
+  },
+  {
+   "id": "wrist",
+   "name": "Wrist or hand"
+  },
+  {
+   "id": "neck",
+   "name": "Neck"
+  }
+ ],
+ "triggers": [
+  {
+   "id": "bending",
+   "label": "Bending or squatting"
+  },
+  {
+   "id": "stairs",
+   "label": "Stairs"
+  },
+  {
+   "id": "overhead",
+   "label": "Reaching overhead"
+  },
+  {
+   "id": "pushing",
+   "label": "Pushing"
+  },
+  {
+   "id": "pulling",
+   "label": "Pulling or hanging"
+  },
+  {
+   "id": "gripping",
+   "label": "Gripping"
+  },
+  {
+   "id": "lifting",
+   "label": "Lifting from the floor"
+  },
+  {
+   "id": "twisting",
+   "label": "Twisting or turning"
+  },
+  {
+   "id": "jumping",
+   "label": "Running, jumping or landing"
+  },
+  {
+   "id": "sitting",
+   "label": "Sitting for a long time"
+  },
+  {
+   "id": "after",
+   "label": "Afterward or the next day"
+  },
+  {
+   "id": "unsure",
+   "label": "Not sure"
+  }
+ ],
+ "rules": [
+  {
+   "maxPain": 2,
+   "effect": "go",
+   "action": "Carry on. You can progress when every set is done and it feels normal the next morning."
+  },
+  {
+   "maxPain": 3,
+   "effect": "hold",
+   "action": "Finish the set, but keep the same weight and reps, and don't go deeper."
+  },
+  {
+   "maxPain": 5,
+   "effect": "ease",
+   "action": "Stop this exercise for today. Next time, go about 20% lighter with a shorter range, or use the swap."
+  },
+  {
+   "maxPain": 10,
+   "effect": "swap",
+   "action": "Stop this exercise and rest that area today. If it hasn't settled by tomorrow or it keeps happening, see a physio or doctor."
+  }
+ ],
+ "warnings": [
+  {
+   "id": "bladder-saddle",
+   "question": "Back pain with numbness between your legs, or new bladder, bowel or sexual changes",
+   "advice": "Call 911 or your local emergency number now. This can be pressure on the nerves at the base of your spine.",
+   "areas": [
+    "back"
+   ],
+   "level": "emergency"
+  },
+  {
+   "id": "both-legs",
+   "question": "Pain, tingling, weakness or numbness in both legs",
+   "advice": "Call 911 or your local emergency number now. Don't train until you've been checked.",
+   "areas": [
+    "back"
+   ],
+   "level": "emergency"
+  },
+  {
+   "id": "chest-with-pain",
+   "question": "Chest pain or pressure along with this pain",
+   "advice": "Call 911 or your local emergency number now.",
+   "areas": "all",
+   "level": "emergency"
+  },
+  {
+   "id": "neck-head-injury",
+   "question": "It started with a serious accident, or a fall onto your head or neck",
+   "advice": "Call 911 or your local emergency number now. Keep your neck still until help arrives.",
+   "areas": [
+    "neck",
+    "back"
+   ],
+   "level": "emergency"
+  },
+  {
+   "id": "neck-fever",
+   "question": "A stiff neck with a fever, bad headache or confusion",
+   "advice": "Call 911 or your local emergency number now.",
+   "areas": [
+    "neck"
+   ],
+   "level": "emergency"
+  },
+  {
+   "id": "no-weight",
+   "question": "You can't walk or put weight on it",
+   "advice": "Get urgent medical advice today, and don't train this area until you've been checked. If it followed a fall or injury, go to an emergency department.",
+   "areas": [
+    "knee",
+    "hip",
+    "ankle"
+   ],
+   "level": "urgent"
+  },
+  {
+   "id": "injury",
+   "question": "It started with a recent fall, twist or hit, or you heard a snap or pop",
+   "advice": "Get urgent medical advice today, and don't train this area until you've been checked. If it is very painful, go to an emergency department.",
+   "areas": [
+    "knee",
+    "shoulder",
+    "hip",
+    "ankle",
+    "elbow",
+    "wrist"
+   ],
+   "level": "urgent"
+  },
+  {
+   "id": "shape",
+   "question": "It has changed shape, or it is badly swollen",
+   "advice": "Get urgent medical advice today, and don't train this area until you've been checked. If it looks out of place, go to an emergency department.",
+   "areas": [
+    "knee",
+    "shoulder",
+    "hip",
+    "ankle",
+    "elbow",
+    "wrist"
+   ],
+   "level": "urgent"
+  },
+  {
+   "id": "hot-unwell",
+   "question": "It is hot or red, or you feel feverish or unwell with it",
+   "advice": "Get urgent medical advice today, and don't train this area until you've been checked. This can be a sign of infection.",
+   "areas": "all",
+   "level": "urgent"
+  },
+  {
+   "id": "no-move",
+   "question": "You can't move it, or can't hold things",
+   "advice": "Get urgent medical advice today, and don't train this area until you've been checked.",
+   "areas": [
+    "knee",
+    "shoulder",
+    "elbow",
+    "wrist"
+   ],
+   "level": "urgent"
+  },
+  {
+   "id": "sudden-severe",
+   "question": "Severe pain that came on suddenly or is getting worse fast",
+   "advice": "Get urgent medical advice today, and don't train this area until you've been checked.",
+   "areas": "all",
+   "level": "urgent"
+  },
+  {
+   "id": "arm-exertion",
+   "question": "Arm or shoulder pain that comes on with effort and eases when you rest",
+   "advice": "Get urgent medical advice today, and don't train this area until you've been checked. Stop all exercise until then, because this can come from the heart.",
+   "areas": [
+    "shoulder",
+    "elbow"
+   ],
+   "level": "urgent"
+  },
+  {
+   "id": "numb",
+   "question": "Numbness, tingling or weakness that doesn't go away",
+   "advice": "See a physio or doctor before you train this area. If it is spreading, getting worse or came after an injury, get medical help today.",
+   "areas": "all",
+   "level": "urgent"
+  },
+  {
+   "id": "locks",
+   "question": "It locks, catches painfully or gives way",
+   "advice": "Get urgent medical advice today, and don't train this area until you've been checked.",
+   "areas": [
+    "knee"
+   ],
+   "level": "urgent"
+  },
+  {
+   "id": "joint-locks",
+   "question": "It locks, catches painfully or gives way",
+   "advice": "See a physio or doctor before you train this area.",
+   "areas": [
+    "shoulder",
+    "hip",
+    "ankle",
+    "elbow"
+   ],
+   "level": "soon"
+  },
+  {
+   "id": "night-rest",
+   "question": "It hurts at rest or wakes you at night",
+   "advice": "See a physio or doctor before you train this area.",
+   "areas": "all",
+   "level": "soon"
+  },
+  {
+   "id": "weight-loss",
+   "question": "You are losing weight without trying, or you have a new lump",
+   "advice": "See a physio or doctor before you train this area.",
+   "areas": "all",
+   "level": "soon"
+  },
+  {
+   "id": "not-better",
+   "question": "It has lasted more than a few weeks and isn't improving",
+   "advice": "See a physio or doctor before you train this area.",
+   "areas": "all",
+   "level": "soon"
+  }
+ ],
+ "loads": {
+  "backward-walk": [
+   "knee",
+   "hip",
+   "ankle"
+  ],
+  "wall-ankle-rock": [
+   "knee",
+   "ankle"
+  ],
+  "hip-90-90": [
+   "knee",
+   "hip"
+  ],
+  "couch-stretch": [
+   "knee",
+   "back",
+   "hip"
+  ],
+  "lat-pulldown": [
+   "shoulder",
+   "elbow",
+   "wrist",
+   "neck"
+  ],
+  "pull-up": [
+   "shoulder",
+   "elbow",
+   "wrist",
+   "neck"
+  ],
+  "weighted-pull-up": [
+   "shoulder",
+   "elbow",
+   "wrist",
+   "neck"
+  ],
+  "cable-row": [
+   "shoulder",
+   "back",
+   "elbow",
+   "wrist"
+  ],
+  "chest-supported-row": [
+   "shoulder",
+   "elbow",
+   "wrist",
+   "neck"
+  ],
+  "one-arm-row": [
+   "shoulder",
+   "back",
+   "elbow",
+   "wrist"
+  ],
+  "dumbbell-bench-press": [
+   "shoulder",
+   "elbow",
+   "wrist"
+  ],
+  "dumbbell-floor-press": [
+   "shoulder",
+   "elbow",
+   "wrist"
+  ],
+  "incline-push-up": [
+   "shoulder",
+   "elbow",
+   "wrist"
+  ],
+  "explosive-push-up": [
+   "shoulder",
+   "back",
+   "elbow",
+   "wrist",
+   "neck"
+  ],
+  "dip": [
+   "shoulder",
+   "elbow",
+   "wrist"
+  ],
+  "assisted-dip": [
+   "shoulder",
+   "elbow",
+   "wrist"
+  ],
+  "dumbbell-shoulder-press": [
+   "shoulder",
+   "back",
+   "elbow",
+   "wrist",
+   "neck"
+  ],
+  "lateral-raise": [
+   "shoulder",
+   "neck"
+  ],
+  "dumbbell-curl": [
+   "elbow",
+   "wrist"
+  ],
+  "hammer-curl": [
+   "elbow",
+   "wrist"
+  ],
+  "incline-curl": [
+   "shoulder",
+   "elbow",
+   "wrist"
+  ],
+  "triceps-pushdown": [
+   "elbow",
+   "wrist"
+  ],
+  "overhead-triceps-extension": [
+   "shoulder",
+   "elbow",
+   "wrist",
+   "neck"
+  ],
+  "external-rotation": [
+   "shoulder"
+  ],
+  "romanian-deadlift": [
+   "knee",
+   "back",
+   "hip",
+   "wrist"
+  ],
+  "dumbbell-rdl": [
+   "knee",
+   "back",
+   "hip",
+   "wrist"
+  ],
+  "single-leg-rdl": [
+   "knee",
+   "back",
+   "hip",
+   "ankle",
+   "wrist"
+  ],
+  "hip-thrust": [
+   "knee",
+   "back",
+   "hip"
+  ],
+  "single-leg-glute-bridge": [
+   "knee",
+   "back",
+   "hip"
+  ],
+  "wall-sit": [
+   "knee",
+   "hip"
+  ],
+  "leg-press": [
+   "knee",
+   "back",
+   "hip"
+  ],
+  "heels-up-goblet-squat": [
+   "knee",
+   "back",
+   "hip",
+   "ankle"
+  ],
+  "lateral-band-walk": [
+   "knee",
+   "hip",
+   "ankle"
+  ],
+  "step-down": [
+   "knee",
+   "hip",
+   "ankle"
+  ],
+  "heel-raised-step-up": [
+   "knee",
+   "hip",
+   "ankle"
+  ],
+  "split-squat-hold": [
+   "knee",
+   "hip",
+   "ankle"
+  ],
+  "raised-split-squat": [
+   "knee",
+   "hip",
+   "ankle"
+  ],
+  "deep-split-squat": [
+   "knee",
+   "hip",
+   "ankle"
+  ],
+  "tibialis-raise": [
+   "ankle"
+  ],
+  "standing-calf-raise": [
+   "ankle"
+  ],
+  "medball-rotation-throw": [
+   "knee",
+   "shoulder",
+   "back",
+   "hip",
+   "ankle",
+   "elbow",
+   "wrist"
+  ],
+  "dead-bug": [
+   "shoulder",
+   "back",
+   "hip",
+   "neck"
+  ],
+  "pogo-hop": [
+   "knee",
+   "back",
+   "hip",
+   "ankle"
+  ],
+  "box-jump": [
+   "knee",
+   "back",
+   "hip",
+   "ankle"
+  ]
+ },
+ "gentle": {
+  "knee": [
+   "backward-walk",
+   "wall-ankle-rock",
+   "hip-90-90",
+   "romanian-deadlift",
+   "dumbbell-rdl",
+   "single-leg-rdl",
+   "hip-thrust",
+   "single-leg-glute-bridge",
+   "wall-sit",
+   "lateral-band-walk",
+   "split-squat-hold",
+   "medball-rotation-throw"
+  ],
+  "shoulder": [
+   "cable-row",
+   "chest-supported-row",
+   "one-arm-row",
+   "dumbbell-floor-press",
+   "incline-push-up",
+   "external-rotation",
+   "dead-bug"
+  ],
+  "back": [
+   "couch-stretch",
+   "cable-row",
+   "one-arm-row",
+   "dumbbell-shoulder-press",
+   "single-leg-rdl",
+   "single-leg-glute-bridge",
+   "leg-press",
+   "heels-up-goblet-squat",
+   "explosive-push-up",
+   "dead-bug",
+   "pogo-hop"
+  ],
+  "hip": [
+   "backward-walk",
+   "hip-90-90",
+   "couch-stretch",
+   "single-leg-glute-bridge",
+   "wall-sit",
+   "heel-raised-step-up",
+   "dead-bug",
+   "pogo-hop"
+  ],
+  "ankle": [
+   "backward-walk",
+   "wall-ankle-rock",
+   "heels-up-goblet-squat",
+   "single-leg-rdl",
+   "lateral-band-walk",
+   "step-down",
+   "split-squat-hold",
+   "tibialis-raise",
+   "medball-rotation-throw"
+  ],
+  "elbow": [
+   "cable-row",
+   "chest-supported-row",
+   "one-arm-row",
+   "dumbbell-bench-press",
+   "dumbbell-floor-press",
+   "incline-push-up",
+   "assisted-dip",
+   "dumbbell-shoulder-press",
+   "hammer-curl",
+   "triceps-pushdown",
+   "medball-rotation-throw"
+  ],
+  "wrist": [
+   "lat-pulldown",
+   "pull-up",
+   "weighted-pull-up",
+   "cable-row",
+   "chest-supported-row",
+   "one-arm-row",
+   "dumbbell-bench-press",
+   "dumbbell-floor-press",
+   "assisted-dip",
+   "dumbbell-shoulder-press",
+   "hammer-curl",
+   "triceps-pushdown",
+   "overhead-triceps-extension",
+   "romanian-deadlift",
+   "dumbbell-rdl",
+   "single-leg-rdl",
+   "medball-rotation-throw"
+  ],
+  "neck": [
+   "lat-pulldown",
+   "chest-supported-row",
+   "overhead-triceps-extension",
+   "explosive-push-up",
+   "dead-bug"
+  ]
+ },
+ "swaps": {
+  "knee": {
+   "backward-walk": null,
+   "wall-ankle-rock": null,
+   "hip-90-90": null,
+   "couch-stretch": null,
+   "romanian-deadlift": "single-leg-glute-bridge",
+   "dumbbell-rdl": "single-leg-glute-bridge",
+   "single-leg-rdl": "dumbbell-rdl",
+   "hip-thrust": "single-leg-glute-bridge",
+   "single-leg-glute-bridge": null,
+   "wall-sit": "lateral-band-walk",
+   "leg-press": "wall-sit",
+   "heels-up-goblet-squat": "wall-sit",
+   "lateral-band-walk": "single-leg-glute-bridge",
+   "step-down": "lateral-band-walk",
+   "heel-raised-step-up": "lateral-band-walk",
+   "split-squat-hold": "wall-sit",
+   "raised-split-squat": "split-squat-hold",
+   "deep-split-squat": "split-squat-hold",
+   "medball-rotation-throw": "dead-bug",
+   "pogo-hop": "standing-calf-raise",
+   "box-jump": "wall-sit"
+  },
+  "shoulder": {
+   "lat-pulldown": "cable-row",
+   "pull-up": "cable-row",
+   "weighted-pull-up": "cable-row",
+   "cable-row": null,
+   "chest-supported-row": "cable-row",
+   "one-arm-row": null,
+   "dumbbell-bench-press": "dumbbell-floor-press",
+   "dumbbell-floor-press": "triceps-pushdown",
+   "incline-push-up": null,
+   "explosive-push-up": "incline-push-up",
+   "dip": "triceps-pushdown",
+   "assisted-dip": "triceps-pushdown",
+   "dumbbell-shoulder-press": "dumbbell-floor-press",
+   "lateral-raise": "external-rotation",
+   "external-rotation": null,
+   "incline-curl": "dumbbell-curl",
+   "overhead-triceps-extension": "triceps-pushdown",
+   "medball-rotation-throw": "dead-bug",
+   "dead-bug": null
+  },
+  "back": {
+   "couch-stretch": "hip-90-90",
+   "cable-row": "chest-supported-row",
+   "one-arm-row": "chest-supported-row",
+   "dumbbell-shoulder-press": "lateral-raise",
+   "romanian-deadlift": "single-leg-glute-bridge",
+   "dumbbell-rdl": "single-leg-glute-bridge",
+   "single-leg-rdl": "single-leg-glute-bridge",
+   "hip-thrust": "single-leg-glute-bridge",
+   "single-leg-glute-bridge": null,
+   "leg-press": "wall-sit",
+   "heels-up-goblet-squat": "wall-sit",
+   "explosive-push-up": "incline-push-up",
+   "medball-rotation-throw": "dead-bug",
+   "dead-bug": null,
+   "pogo-hop": "standing-calf-raise",
+   "box-jump": "wall-sit"
+  },
+  "hip": {
+   "backward-walk": null,
+   "hip-90-90": null,
+   "couch-stretch": null,
+   "romanian-deadlift": "single-leg-glute-bridge",
+   "dumbbell-rdl": "single-leg-glute-bridge",
+   "single-leg-rdl": "single-leg-glute-bridge",
+   "hip-thrust": "single-leg-glute-bridge",
+   "single-leg-glute-bridge": null,
+   "wall-sit": null,
+   "leg-press": "wall-sit",
+   "heels-up-goblet-squat": "wall-sit",
+   "lateral-band-walk": "single-leg-glute-bridge",
+   "step-down": "wall-sit",
+   "heel-raised-step-up": "wall-sit",
+   "split-squat-hold": "wall-sit",
+   "raised-split-squat": "wall-sit",
+   "deep-split-squat": "wall-sit",
+   "medball-rotation-throw": "dead-bug",
+   "dead-bug": null,
+   "pogo-hop": "standing-calf-raise",
+   "box-jump": "wall-sit"
+  },
+  "ankle": {
+   "backward-walk": null,
+   "wall-ankle-rock": null,
+   "heels-up-goblet-squat": "wall-sit",
+   "single-leg-rdl": "dumbbell-rdl",
+   "lateral-band-walk": "single-leg-glute-bridge",
+   "step-down": "wall-sit",
+   "heel-raised-step-up": "wall-sit",
+   "split-squat-hold": "wall-sit",
+   "raised-split-squat": "wall-sit",
+   "deep-split-squat": "wall-sit",
+   "tibialis-raise": null,
+   "standing-calf-raise": "tibialis-raise",
+   "pogo-hop": "tibialis-raise",
+   "box-jump": "wall-sit",
+   "medball-rotation-throw": "dead-bug"
+  },
+  "elbow": {
+   "lat-pulldown": "cable-row",
+   "pull-up": "cable-row",
+   "weighted-pull-up": "cable-row",
+   "cable-row": null,
+   "chest-supported-row": null,
+   "one-arm-row": null,
+   "dumbbell-bench-press": "dumbbell-floor-press",
+   "dumbbell-floor-press": null,
+   "incline-push-up": null,
+   "explosive-push-up": "incline-push-up",
+   "dip": "dumbbell-floor-press",
+   "assisted-dip": "dumbbell-floor-press",
+   "dumbbell-shoulder-press": "lateral-raise",
+   "dumbbell-curl": "hammer-curl",
+   "hammer-curl": null,
+   "incline-curl": "hammer-curl",
+   "triceps-pushdown": null,
+   "overhead-triceps-extension": "triceps-pushdown",
+   "medball-rotation-throw": "dead-bug"
+  },
+  "wrist": {
+   "lat-pulldown": null,
+   "pull-up": "lat-pulldown",
+   "weighted-pull-up": "lat-pulldown",
+   "cable-row": null,
+   "chest-supported-row": null,
+   "one-arm-row": null,
+   "dumbbell-bench-press": "dumbbell-floor-press",
+   "dumbbell-floor-press": null,
+   "incline-push-up": "dumbbell-floor-press",
+   "explosive-push-up": "dumbbell-floor-press",
+   "dip": "triceps-pushdown",
+   "assisted-dip": "triceps-pushdown",
+   "dumbbell-shoulder-press": "lateral-raise",
+   "dumbbell-curl": "hammer-curl",
+   "hammer-curl": null,
+   "incline-curl": "hammer-curl",
+   "triceps-pushdown": null,
+   "overhead-triceps-extension": "triceps-pushdown",
+   "romanian-deadlift": "single-leg-glute-bridge",
+   "dumbbell-rdl": "single-leg-glute-bridge",
+   "single-leg-rdl": "single-leg-glute-bridge",
+   "medball-rotation-throw": "dead-bug"
+  },
+  "neck": {
+   "lat-pulldown": "cable-row",
+   "pull-up": "lat-pulldown",
+   "weighted-pull-up": "lat-pulldown",
+   "chest-supported-row": "cable-row",
+   "dumbbell-shoulder-press": "dumbbell-floor-press",
+   "lateral-raise": "external-rotation",
+   "overhead-triceps-extension": "triceps-pushdown",
+   "explosive-push-up": "dumbbell-floor-press",
+   "dead-bug": null
+  }
+ },
+ "homeSwaps": {
+  "knee": {
+   "backward-walk": null,
+   "wall-ankle-rock": null,
+   "hip-90-90": null,
+   "couch-stretch": null,
+   "dumbbell-rdl": "single-leg-glute-bridge",
+   "single-leg-rdl": "dumbbell-rdl",
+   "single-leg-glute-bridge": null,
+   "wall-sit": "lateral-band-walk",
+   "heels-up-goblet-squat": "wall-sit",
+   "lateral-band-walk": "single-leg-glute-bridge",
+   "step-down": "lateral-band-walk",
+   "heel-raised-step-up": "lateral-band-walk",
+   "split-squat-hold": "wall-sit",
+   "raised-split-squat": "split-squat-hold",
+   "deep-split-squat": "split-squat-hold",
+   "pogo-hop": "standing-calf-raise"
+  },
+  "shoulder": {
+   "one-arm-row": null,
+   "dumbbell-floor-press": null,
+   "incline-push-up": null,
+   "explosive-push-up": "incline-push-up",
+   "dumbbell-shoulder-press": "dumbbell-floor-press",
+   "lateral-raise": "external-rotation",
+   "external-rotation": null,
+   "overhead-triceps-extension": null,
+   "dead-bug": null
+  },
+  "back": {
+   "couch-stretch": "hip-90-90",
+   "one-arm-row": null,
+   "dumbbell-shoulder-press": "lateral-raise",
+   "dumbbell-rdl": "single-leg-glute-bridge",
+   "single-leg-rdl": "single-leg-glute-bridge",
+   "single-leg-glute-bridge": null,
+   "heels-up-goblet-squat": "wall-sit",
+   "explosive-push-up": "incline-push-up",
+   "dead-bug": null,
+   "pogo-hop": "standing-calf-raise"
+  },
+  "hip": {
+   "backward-walk": null,
+   "hip-90-90": null,
+   "couch-stretch": null,
+   "dumbbell-rdl": "single-leg-glute-bridge",
+   "single-leg-rdl": "single-leg-glute-bridge",
+   "single-leg-glute-bridge": null,
+   "wall-sit": null,
+   "heels-up-goblet-squat": "wall-sit",
+   "lateral-band-walk": "single-leg-glute-bridge",
+   "step-down": "wall-sit",
+   "heel-raised-step-up": "wall-sit",
+   "split-squat-hold": "wall-sit",
+   "raised-split-squat": "wall-sit",
+   "deep-split-squat": "wall-sit",
+   "dead-bug": null,
+   "pogo-hop": "standing-calf-raise"
+  },
+  "ankle": {
+   "backward-walk": null,
+   "wall-ankle-rock": null,
+   "heels-up-goblet-squat": "wall-sit",
+   "single-leg-rdl": "dumbbell-rdl",
+   "lateral-band-walk": "single-leg-glute-bridge",
+   "step-down": "wall-sit",
+   "heel-raised-step-up": "wall-sit",
+   "split-squat-hold": "wall-sit",
+   "raised-split-squat": "wall-sit",
+   "deep-split-squat": "wall-sit",
+   "tibialis-raise": null,
+   "standing-calf-raise": "tibialis-raise",
+   "pogo-hop": "tibialis-raise"
+  },
+  "elbow": {
+   "one-arm-row": null,
+   "dumbbell-floor-press": null,
+   "incline-push-up": null,
+   "explosive-push-up": "incline-push-up",
+   "dumbbell-shoulder-press": "lateral-raise",
+   "dumbbell-curl": "hammer-curl",
+   "hammer-curl": null,
+   "overhead-triceps-extension": null
+  },
+  "wrist": {
+   "one-arm-row": null,
+   "dumbbell-floor-press": null,
+   "incline-push-up": "dumbbell-floor-press",
+   "explosive-push-up": "dumbbell-floor-press",
+   "dumbbell-shoulder-press": "lateral-raise",
+   "dumbbell-curl": "hammer-curl",
+   "hammer-curl": null,
+   "overhead-triceps-extension": null,
+   "dumbbell-rdl": "single-leg-glute-bridge",
+   "single-leg-rdl": "single-leg-glute-bridge"
+  },
+  "neck": {
+   "dumbbell-shoulder-press": "dumbbell-floor-press",
+   "lateral-raise": "external-rotation",
+   "overhead-triceps-extension": null,
+   "explosive-push-up": "dumbbell-floor-press",
+   "dead-bug": null
+  }
+ }
+}

@@ -1,0 +1,132 @@
+/* Coaching rules. Pure functions: no page access, so they can be tested on their own. */
+var WT = globalThis.WT = globalThis.WT || {};
+{
+const EXP = { new: 0.7, some: 1, lots: 1.2 };
+const LEGS = /quad|glute|ham|cal[fv]|tib|adduct|abduct|leg|knee/i;
+const isKnee = ex => (ex.focus || []).includes('knee') || (ex.muscles || []).some(m => LEGS.test(m));
+const step = ex => ex.increment || 5;
+const grid = ex => (step(ex) < 5 ? step(ex) : 5);
+const round = (w, ex) => Math.max(0, Math.round(w / grid(ex)) * grid(ex));
+// Every logged use of an exercise, newest first. Workouts are stored oldest first.
+const history = (log, id) => { const r = []; for (let i = log.length - 1; i >= 0; i--) for (const it of log[i].items) if (it.ex === id && it.sets.some(s => s.done)) r.push({ ...it, date: log[i].date, pain: log[i].pain }); return r; };
+const ruleFor = (pd, score) => (pd.rules || []).find(r => score <= r.maxPain) || (pd.rules || []).at(-1) || { effect: 'go', action: '' };
+const ORDER = ['go', 'hold', 'ease', 'swap', 'block'];
+/* Areas to ask about after a workout: anything the person listed, plus knees if they follow the knee plan. */
+const painAreas = p => [...new Set([...(p.pains || []).map(x => x.area), ...(p.knee ? ['knee'] : [])])];
+/* What one body area allows right now. The latest score wins; the setup answers count until there is one. */
+function areaState(area, p, log, pd) {
+  if (!painAreas(p).includes(area)) return null;
+  const own = (p.pains || []).find(x => x.area === area), l = [...log].reverse().find(x => x.pains?.[area] != null);
+  if (own?.flags?.length) return { area, effect: 'block', score: own.score };
+  const score = l ? l.pains[area] : own ? own.score : 0;
+  let effect = ruleFor(pd, score).effect;
+  const least = e => { if (ORDER.indexOf(effect) < ORDER.indexOf(e)) effect = e; };
+  if (l?.morning?.[area] === 'worse' || l?.sharp?.includes(area)) return { area, effect: 'swap', sharp: true, score };
+  if (l ? l.morning?.[area] === 'sore' : own?.feel === 'sharp' || own?.feel === 'both') least('hold');
+  return { area, effect, score, setup: !l };
+}
+/* The strictest area among those an exercise loads. Exercises that are gentle on an area are only swapped out for sharp pain. */
+function painFor(ex, p, log, pd) {
+  let w = null;
+  for (const a of pd.loads?.[ex.id] || []) { let s = areaState(a, p, log, pd); if (s?.effect === 'swap' && !s.sharp && pd.gentle?.[a]?.includes(ex.id)) s = { ...s, effect: 'ease' }; if (s && (!w || ORDER.indexOf(s.effect) > ORDER.indexOf(w.effect))) w = s; }
+  return w;
+}
+/* The replacement for a sore area. Staged knee exercises step down their own ladder instead of using the general swaps. */
+function swapTo(ex, area, program, pd, home) {
+  if (area === 'knee' && (program.kneeStages || []).some(s => s.exercises.includes(ex.id))) return ex.easier || null;
+  return (home ? pd.homeSwaps : pd.swaps)?.[area]?.[ex.id] || null;
+}
+/* Warning signs that pause every workout, not only the sore area. */
+const pausing = (p, pd) => (pd.warnings || []).filter(w => (w.level === 'emergency' || w.id === 'arm-exertion') && (p.pains || []).some(x => x.flags?.includes(w.id)));
+const areaName = (pd, a) => (pd.areas.find(x => x.id === a)?.name || a).toLowerCase();
+
+/* Double progression: earn all the reps first, then add weight. Returns {w, r, why}. r is seconds for timed work. */
+function suggest(ex, item, profile, log, { moveUp, pd = { areas: [] } } = {}) {
+  const pain = painFor(ex, profile, log, pd), sore = pain && pain.effect !== 'go', from = sore && `Your ${areaName(pd, pain.area)} ${pain.setup ? 'pain is' : 'was'} ${pain.score}/10${pain.setup ? '' : ' last time'}`;
+  const timed = !!item.seconds, unit = timed ? 'seconds' : 'reps', jump = timed ? 5 : 1, weighted = ex.type === 'weight';
+  const [lo, hi] = timed ? [item.seconds, Math.round(item.seconds * 4 / 15) * 5] : item.reps;
+  if (item.block === 'warmup') return { w: 0, r: lo, why: 'Warm-up. Keep it easy.' };
+  const all = history(log, ex.id), past = all[0];
+  if (!past) {
+    let w = weighted ? round((ex.start || 0) * (profile.weight || 160) * (EXP[profile.exp] || 1) * (sore ? 0.8 : 1), ex) : 0;
+    if (weighted && ex.start > 0) w = Math.max(w, (ex.equipment || []).includes('barbell') ? 45 : step(ex));
+    return { w, r: lo, why: weighted ? `First time, so this is an estimate${sore ? `, set lighter for your ${areaName(pd, pain.area)}` : ''}. Correct it to what feels right.` : `First time. Aim for ${lo} clean ${unit}.` };
+  }
+  const read = h => { const d = h.sets.filter(s => s.done), w = weighted ? Math.max(...d.map(s => s.w || 0)) : 0, top = weighted ? d.filter(s => (s.w || 0) === w) : d; return { w, worst: Math.min(...top.map(s => s.r || 0)), full: d.length === h.sets.length }; };
+  const { w: w0, worst, full } = read(past), clamp = r => Math.max(lo, Math.min(hi, r));
+  if (sore && pain.effect === 'hold') return { w: w0, r: clamp(worst), why: `${from}${pain.score < 3 ? ' and needs time' : ''}, so hold here today.` };
+  if (sore) return { w: weighted ? round(w0 * 0.8, ex) : 0, r: lo, ease: true, why: `${from}, so this is lighter. Swap it if it still hurts.` };
+  if (worst < lo) {
+    const prev = all[1] && read(all[1]);
+    if (weighted && w0 > 0 && prev && prev.worst < lo && prev.w >= w0) return { w: Math.max(0, Math.min(round(w0 * 0.9, ex), w0 - grid(ex))), r: lo, why: `Short of ${lo} twice in a row, so drop about 10% and build back up.` };
+    return { w: w0, r: lo, why: `Same again. Get every set to ${lo} ${unit}.` };
+  }
+  if (full && worst >= hi) {
+    if (past.felt === 'hard') return { w: w0, r: hi, why: 'All the reps, but it felt hard. Repeat it once more.' };
+    if (weighted) return { w: w0 + step(ex), r: lo, why: `You hit ${hi} ${unit} on every set. Up ${step(ex)} lb.` };
+    const up = ex.harder && ((ex.focus || []).includes('knee') ? moveUp : true);
+    return { w: 0, r: hi, ready: !!up, why: up ? 'Top of the range on every set. You can try the harder version.' : 'Top of the range on every set. Make each one slower and cleaner.' };
+  }
+  if (!full || past.felt === 'hard') return { w: w0, r: clamp(worst), why: 'Repeat this until it feels solid.' };
+  const r = clamp(worst + jump * (past.felt === 'easy' ? 2 : 1));
+  return { w: w0, r, why: `${weighted ? 'Same weight, a' : 'A'} little more than last time (${worst}).` };
+}
+/* Knee stages: what still stands between this person and the next stage. */
+function kneeCheck(program, knee, log, now = new Date()) {
+  const st = program.kneeStages || [], cur = st[knee.stage - 1], next = st[knee.stage] || null;
+  if (!cur) return { cur: null, next: null, tests: [], ok: false };
+  const weeks = Math.floor((now - new Date(knee.since)) / 6048e5), rated = log.filter(l => l.pains?.knee != null && new Date(l.date) >= new Date(knee.since)).slice(-2);
+  const tests = [
+    [`At least ${cur.minWeeks} weeks in this stage (${Math.max(0, weeks)} so far)`, weeks >= cur.minWeeks],
+    ['Knee pain 2 or less in your last two sessions', rated.length === 2 && rated.every(l => l.pains.knee <= 2 && !l.sharp?.includes('knee'))],
+    ['Knee back to normal the next morning, both times', rated.length === 2 && rated.every(l => l.morning?.knee === 'normal')]];
+  return { cur, next, weeks, tests, ok: !!next && tests.every(t => t[1]) };
+}
+/* The workout as this person should do it. Returns items, plus what was changed for pain and why. */
+function planFor(workout, program, p, { knee, log = [], pd = { areas: [] } } = {}) {
+  const by = Object.fromEntries(program.exercises.map(e => [e.id, e])), seen = new Set(), st = program.kneeStages || [], changes = [], kneeOn = painAreas(p).includes('knee'); let out = [];
+  for (let it of workout.items) {
+    if (it.block === 'knee' && !kneeOn) continue;
+    if (it.block === 'knee' && knee && knee.stage > 1 && st[0]) {
+      const k = st[0].exercises.indexOf(it.exercise), id = k >= 0 && st[knee.stage - 1]?.exercises[k];
+      if (id && by[id]) it = { block: 'knee', ...by[id].default, exercise: id };
+    }
+    const first = it.exercise, tried = new Set();
+    for (;;) { // follow swaps until one is comfortable for every sore area
+      const ex = by[it?.exercise], s = ex && painFor(ex, p, log, pd);
+      if (!s || (s.effect !== 'swap' && s.effect !== 'block')) break;
+      tried.add(ex.id); const to = swapTo(ex, s.area, program, pd, workout.place === 'home'), c = { from: first, area: s.area, checked: s.effect === 'block' };
+      it = to && by[to] && !tried.has(to) && !seen.has(to) && !workout.items.some(x => x.exercise === to) ? { block: it.block, ...by[to].default, exercise: to, swapped: s.area } : null;
+      const old = changes.findIndex(x => x.from === first); if (old >= 0) changes.splice(old, 1); changes.push({ ...c, to: it ? it.exercise : null });
+      if (!it) break;
+    }
+    const ex = by[it?.exercise]; if (!ex || seen.has(ex.id)) continue;
+    const f = ex.focus || [], sp = f.filter(x => x === 'surf' || x === 'basketball');
+    if (sp.length && sp.length === f.length && !sp.some(s => p.sports[s] > 0)) continue;
+    seen.add(ex.id); out.push({ ...it });
+  }
+  // Fit the time available: trim accessories first, keeping arm work longest for people who asked for it.
+  const est = its => its.reduce((t, i) => t + 60 + i.sets * ((i.seconds || 40) * (by[i.exercise].perSide ? 1.7 : 1) + (i.rest || 0)), 0), full = est(workout.items.filter(i => by[i.exercise])) / workout.minutes, limit = (p.minutes || 60) + 3;
+  const rank = i => (i.block === 'accessory' ? (p.arms && by[i.exercise].focus.includes('arms') ? 1 : 0) : i.block === 'main' ? 2 : 3);
+  while (out.length > 4 && est(out) / full > limit) { const m = Math.min(...out.map(rank)); if (m > 2) break; out.splice(out.map(rank).lastIndexOf(m), 1); }
+  return Object.assign(out, { changes, minutes: Math.max(5, Math.round(est(out) / full / 5) * 5) });
+}
+const rotation = (program, p) => { const w = program.workouts.filter(w => w.rotation !== false); return p && p.gym === false ? program.workouts.filter(w => w.id === 'home-dumbbells') : w; };
+/* Stand-in workouts record the gym day they replaced, so the rotation moves on from there. */
+const nextWorkout = (program, log, p) => { const w = rotation(program, p); for (let i = log.length - 1; i >= 0; i--) { const k = w.findIndex(x => x.id === (log[i].standsFor || log[i].workoutId)); if (k >= 0) return w[(k + 1) % w.length]; } return w[0]; };
+const counted = log => log.filter(l => l.counts !== false);
+/* Reasons to do an exercise, ordered by what this person cares about most. */
+function reasons(ex, p) {
+  const score = { surf: p.sports.surf || 0, basketball: p.sports.basketball || 0, knee: (p.pains || []).some(x => x.area === 'knee') ? 90 : p.knee ? 60 : 0, physique: p.bigger || p.arms ? 50 : 0 };
+  const r = Object.entries(ex.why || {}).filter(([k]) => score[k] > 0).sort((a, b) => score[b[0]] - score[a[0]]);
+  return r.length ? r : Object.entries(ex.why || {}).slice(0, 1);
+}
+/* Game progress. A goal starts at log index goal.from. */
+const progress = (goal, log) => { const n = Math.min(goal.total, counted(log).length - goal.from), nr = Math.min(goal.total, (Math.floor(n / goal.every) + 1) * goal.every); return { n, total: goal.total, left: goal.total - n, next: nr, toReward: nr - n, done: n >= goal.total }; };
+const rewardSpots = goal => { const r = []; for (let i = goal.every; i < goal.total; i += goal.every) r.push(i); r.push(goal.total); return r; };
+const thisWeek = (log, now = new Date()) => { const m = new Date(now); m.setHours(0, 0, 0, 0); m.setDate(m.getDate() - (m.getDay() + 6) % 7); return log.filter(l => new Date(l.date) >= m).length; };
+const streakWeeks = (log, now = new Date()) => { // consecutive weeks (Mon start) with a workout, allowing the current week to be empty
+  const wk = d => { d = new Date(d); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return Math.round((d - new Date(d).getTimezoneOffset() * 6e4) / 6048e5); };
+  const s = new Set(log.map(l => wk(l.date))); let w = wk(now), n = 0; if (!s.has(w)) w--; while (s.has(w)) { n++; w--; } return n; };
+Object.assign(WT, { suggest, kneeCheck, rotation, counted, thisWeek, painAreas, areaState, painFor, ruleFor, areaName, swapTo, pausing, planFor, nextWorkout, reasons, progress, rewardSpots, streakWeeks, history, isKnee });
+}
