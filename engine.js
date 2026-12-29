@@ -75,12 +75,27 @@ function suggest(ex, item, profile, log, { moveUp, pd = { areas: [] } } = {}) {
 function kneeCheck(program, knee, log, now = new Date()) {
   const st = program.kneeStages || [], cur = st[knee.stage - 1], next = st[knee.stage] || null;
   if (!cur) return { cur: null, next: null, tests: [], ok: false };
-  const weeks = Math.floor((now - new Date(knee.since)) / 6048e5), rated = log.filter(l => l.pains?.knee != null && new Date(l.date) >= new Date(knee.since)).slice(-2);
+  // One entry per day that included this stage's exercises. The day's worst score counts, whichever session it came from.
+  const weeks = Math.floor((now - new Date(knee.since)) / 6048e5), days = new Map(), did = l => l.items.some(i => cur.exercises.includes(i.ex) && i.sets.some(s => s.done));
+  for (const l of log.filter(l => l.pains?.knee != null && new Date(l.date) >= new Date(knee.since))) {
+    const k = new Date(l.date).toDateString(), d = days.get(k) || { pain: 0, normal: true, did: false };
+    days.set(k, { pain: Math.max(d.pain, l.pains.knee), sharp: d.sharp || l.sharp?.includes('knee'), normal: d.normal && l.morning?.knee === 'normal', did: d.did || did(l) });
+  }
+  const rated = [...days.values()].filter(d => d.did).slice(-2), two = rated.length === 2;
   const tests = [
     [`At least ${cur.minWeeks} weeks in this stage (${Math.max(0, weeks)} so far)`, weeks >= cur.minWeeks],
-    ['Knee pain 2 or less in your last two sessions', rated.length === 2 && rated.every(l => l.pains.knee <= 2 && !l.sharp?.includes('knee'))],
-    ['Knee back to normal the next morning, both times', rated.length === 2 && rated.every(l => l.morning?.knee === 'normal')]];
+    ['Knee pain 2 or less on your last two knee training days', two && rated.every(d => d.pain <= 2 && !d.sharp)],
+    ['Knee back to normal the next morning, both times', two && rated.every(d => d.normal)]];
   return { cur, next, weeks, tests, ok: !!next && tests.every(t => t[1]) };
+}
+/* Why today should be a rest day from knee training, or null. Each stage sets its rest days and weekly limit. */
+function kneeRest(program, knee, log, now = new Date()) {
+  const st = program.kneeStages?.[knee.stage - 1], add = new Set(program.workouts.filter(w => w.addon).map(w => w.id)); if (!st) return null;
+  const at = d => { d = new Date(d); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }, today = at(now), days = [...new Set(log.filter(l => add.has(l.workoutId)).map(l => at(l.date)))].filter(d => d < today);
+  const gap = today - Math.max(-Infinity, ...days);
+  if (st.restDays && gap <= st.restDays) return `Rest day: leave ${st.restDays} day${st.restDays > 1 ? 's' : ''} between sessions in this stage`;
+  if (st.maxPerWeek && days.filter(d => today - d < 7).length >= st.maxPerWeek) return `Rest day: ${st.maxPerWeek} sessions in 7 days is the limit for this stage`;
+  return null;
 }
 /* The workout as this person should do it. Returns items, plus what was changed for pain and why. */
 function planFor(workout, program, p, { knee, log = [], pd = { areas: [] } } = {}) {
@@ -128,5 +143,5 @@ const thisWeek = (log, now = new Date()) => { const m = new Date(now); m.setHour
 const streakWeeks = (log, now = new Date()) => { // consecutive weeks (Mon start) with a workout, allowing the current week to be empty
   const wk = d => { d = new Date(d); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return Math.round((d - new Date(d).getTimezoneOffset() * 6e4) / 6048e5); };
   const s = new Set(log.map(l => wk(l.date))); let w = wk(now), n = 0; if (!s.has(w)) w--; while (s.has(w)) { n++; w--; } return n; };
-Object.assign(WT, { suggest, kneeCheck, rotation, counted, thisWeek, painAreas, areaState, painFor, ruleFor, areaName, swapTo, pausing, planFor, nextWorkout, reasons, progress, rewardSpots, streakWeeks, history, isKnee });
+Object.assign(WT, { suggest, kneeRest, kneeCheck, rotation, counted, thisWeek, painAreas, areaState, painFor, ruleFor, areaName, swapTo, pausing, planFor, nextWorkout, reasons, progress, rewardSpots, streakWeeks, history, isKnee });
 }
