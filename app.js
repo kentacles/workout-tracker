@@ -9,6 +9,7 @@ function load() { const b = blank(); try { const d = JSON.parse(localStorage.get
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { if (!memoryOnly) toast('This browser is not saving data. Back up from Profile.'); memoryOnly = true; } }
 const DEF = ['Dessert', 'Game night', 'Movie night', 'Favorite takeout', 'New gear', 'Something big'];
 const rewardAt = i => S.goal.rewards[i] || DEF[WT.rewardSpots(S.goal).indexOf(i) % DEF.length] || 'A treat';
+const unit = () => S.log.some(l => l.kind === 'sport' && l.counts) ? 'sessions' : 'workouts';
 const fit = () => Math.min(1, WT.counted(S.log).length / 30), gear = () => Math.min(WT.GEAR.length, S.reached);
 const day = (d, o = { weekday: 'short', month: 'short', day: 'numeric' }) => new Date(d).toLocaleDateString(undefined, o);
 const ic = { home: '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>', plan: '<path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/>', log: '<path d="M4 20V4M4 20h16M8 15l4-4 3 2 5-6"/>', me: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>' };
@@ -26,17 +27,17 @@ const kc = () => WT.kneeCheck(P, S.knee, S.log);
 // ---------- home
 function home() {
   const g = WT.progress(S.goal, S.log), w = nextW(), a = S.active, ask = pendingMorning(), wk = WT.streakWeeks(S.log);
-  const wn = WT.thisWeek(WT.counted(S.log)), pause = WT.pausing(S.profile, PD), checks = S.profile.pains.filter(p => p.flags?.length);
-  return `<section class="hero"><button data-a="char" aria-label="About your character" style="padding:0">${WT.avatar(fit(), gear())}</button><div class="info"><h1>${g.done ? 'Goal reached!' : `${g.n} of ${g.total} workouts`}</h1><div class="bar"><i style="width:${g.n / g.total * 100}%"></i></div><p>${g.done ? 'Time for a new board.' : `${g.toReward} to go until <b>${esc(rewardAt(g.next))}</b>`}</p><p class="sm">${wn} of ${S.profile.days} this week${wk > 1 ? `, ${wk} weeks in a row` : ''}</p></div></section>
+  const wn = WT.thisWeek(WT.counted(S.log).filter(l => l.kind !== 'sport')), pause = WT.pausing(S.profile, PD), checks = S.profile.pains.filter(p => p.flags?.length);
+  return `<section class="hero"><button data-a="char" aria-label="About your character" style="padding:0">${WT.avatar(fit(), gear())}</button><div class="info"><h1>${g.done ? 'Goal reached!' : `${g.n} of ${g.total} ${unit()}`}</h1><div class="bar"><i style="width:${g.n / g.total * 100}%"></i></div><p>${g.done ? 'Time for a new board.' : `${g.toReward} to go until <b>${esc(rewardAt(g.next))}</b>`}</p><p class="sm">${wn} of ${S.profile.days} workouts this week${wk > 1 ? `, ${wk} weeks in a row` : ''}</p></div></section>
   <section class="next pad stackv">${ask ? `<div class="note stackv"><b>How was your ${an(ask.area)} the morning after ${day(ask.log.date, { weekday: 'long' })}'s workout?</b><div class="pills"><button class="pill" style="background:var(--bg)" data-a="morning" data-area="${ask.area}" data-v="normal">Normal</button><button class="pill" style="background:var(--bg)" data-a="morning" data-area="${ask.area}" data-v="sore">Still sore</button><button class="pill" style="background:var(--bg)" data-a="morning" data-area="${ask.area}" data-v="worse">Worse than before</button></div></div>` : ''}
   ${pause.length ? `<div class="note"><b>${pause.map(w => esc(w.advice)).join(' ')}</b><p>Workouts are paused until you've been checked.</p></div>` : ''}${backupDue() ? `<div class="note"><b>Time for a monthly backup.</b> Save a copy to Google Drive or email it to yourself. <button class="text" data-a="backup">Back up</button></div>` : ''}
   ${strength() && !S.profile.lifts && WT.counted(S.log).length < 5 ? '<div class="note"><b>Know your current lifts?</b> Add them to get closer starting weights. <button class="text" data-a="addlifts">Add</button> <button class="text" data-a="nolifts">Not now</button></div>' : ''}
   ${checks.map(p => `<div class="note"><b>Get your ${an(p.area)} checked.</b> Exercises that load it are out of your plan until then. <button class="text" data-a="cleared" data-area="${p.area}">I've had it checked</button></div>`).join('')}
   ${g.done ? `<button class="primary" data-a="newgoal">Start a new goal</button>` : ''}
-  <div>${a ? `<h2>${esc(a.name)}</h2><p class="soft">In progress, ${count(a)}</p><button class="primary" data-a="resume">Continue workout</button>` : `<h2>${esc(w.name)}</h2><p class="soft">${esc(w.summary)}</p>${pause.length ? '' : `<button class="primary" data-a="preview" data-id="${w.id}">Start workout</button>`}<button class="text" data-a="plan">Choose a different one</button>`}</div>${pause.length ? '' : addonCards()}</section>
-  <section class="boardwrap">${WT.board(S.goal, g.n, fit(), gear(), !whole)}<button class="second" style="width:100%;border-radius:0;min-height:52px" data-a="whole">${whole ? 'Show less' : 'See the whole board'}</button></section>`;
+  <div>${a ? `<h2>${esc(a.name)}</h2><p class="soft">In progress, ${count(a)}</p><button class="primary" data-a="resume">Continue workout</button>` : `<h2>${esc(w.name)}</h2><p class="soft">${esc(w.summary)}</p>${pause.length ? '' : `<button class="primary" data-a="preview" data-id="${w.id}">Start workout</button>`}<button class="text" data-a="plan">Choose a different one</button>`}</div>${pause.length ? '' : addonCards()}${sportCard()}</section>
+  <section class="boardwrap">${WT.board(S.goal, g.n, fit(), gear(), !whole, WT.boardTheme(P, S.profile))}<button class="second" style="width:100%;border-radius:0;min-height:52px" data-a="whole">${whole ? 'Show less' : 'See the whole board'}</button></section>`;
 }
-const backupDue = () => S.log.length > 0 && Date.now() - new Date(S.lastBackup || S.log[0].date) > 30 * 864e5;
+const backupDue = () => S.log.length > 0 && Date.now() - new Date(S.lastBackup || Math.min(...S.log.map(l => +l.id || +new Date(l.date)))) > 30 * 864e5;
 const pendingMorning = () => { const today = new Date().toDateString(); for (const area of WT.painAreas(S.profile)) { const l = [...S.log].reverse().find(x => x.pains?.[area] != null); if (l && !l.morning?.[area] && new Date(l.date).toDateString() !== today) return { area, log: l }; } return null; };
 // ---------- plan
 const amount = it => it.seconds ? (it.seconds >= 120 ? `${it.seconds / 60} min` : `${it.sets} × ${it.seconds} s`) : `${it.sets} × ${it.reps[0]} to ${it.reps[1]}`;
@@ -131,23 +132,49 @@ function complete() {
   const a = ses(), pains = { ...a.pains, ...Object.fromEntries([...document.querySelectorAll('dialog [data-pain]')].map(x => [x.dataset.pain, +x.value])) }, before = WT.progress(S.goal, S.log).n;
   S.log.push({ id: String(Date.now()), date: new Date().toISOString(), minutes: Math.max(1, Math.round((Date.now() - new Date(a.started)) / 6e4)), workoutId: a.workoutId, standsFor: a.standsFor, counts: a.counts, name: a.name, pains, sharp: a.sharp, morning: {}, items: a.items.map(({ ex, sets, note, felt }) => ({ ex, sets, note, felt })) });
   S[slot()] = null; stopTimer();
+  const { g, hit } = advance(before);
+  save(); $('dialog')?.close(); const back = !a.counts && S.active ? 'go' : 'home'; location.replace('#' + back); view = back; openSession(); render();
+  tell(a.name, before, g, hit);
+}
+function advance(before) {
   const g = WT.progress(S.goal, S.log), hit = g.n > before && WT.rewardSpots(S.goal).includes(g.n) && !S.goal.claimed.includes(g.n);
   if (hit) { S.reached++; S.goal.claimed.push(g.n); }
-  save(); $('dialog')?.close(); const back = !a.counts && S.active ? 'go' : 'home'; location.replace('#' + back); view = back; openSession(); render();
-  if (!a.counts) toast(`${a.name} saved.`); else if (hit) reward(g.n); else if (g.n > before) toast(`Space ${g.n}. ${g.toReward} to go until ${rewardAt(g.next)}.`); else toast('Workout saved.');
+  return { g, hit };
 }
+const tell = (name, before, g, hit) => { if (hit) reward(g.n); else toast(g.n > before && !g.done ? `Space ${g.n}. ${g.toReward} to go until ${rewardAt(g.next)}.` : `${name} saved.`); };
+/* Sport sessions live in the same log as workouts, with kind "sport" and no exercises. */
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function sportDialog(l) {
+  const mine = topSports(), all = [...mine, ...P.sports.filter(x => !mine.includes(x))], lastSp = [...S.log].reverse().find(x => x.kind === 'sport'), sp = l ? l.sport : all[0].id, yes = l ? l.counts : lastSp ? lastSp.counts : true;
+  dialog(`<form id="sp" data-id="${l ? esc(l.id) : ''}" class="stackv"><h2>${l ? 'Edit session' : 'Log a sport session'}</h2>
+  <label class="field">Sport<select class="in" id="sp-sport">${all.map(x => `<option value="${x.id}" ${x.id === sp ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}<option value="other" ${sp === 'other' ? 'selected' : ''}>Something else</option></select></label>
+  <label class="field" id="sp-other" ${sp === 'other' ? '' : 'hidden'}>What did you do?<input class="in" id="sp-name" maxlength="40" value="${l && sp === 'other' ? esc(l.name) : ''}"></label>
+  <div class="two"><label class="field">Date<input class="in" id="sp-date" type="date" required min="2000-01-01" max="${iso(new Date())}" value="${iso(l ? new Date(l.date) : new Date())}"></label>${num('sp-min', 'Minutes (optional)', l?.minutes ?? '', 'max="999"')}</div>
+  <label class="field">Comment<textarea id="sp-note" maxlength="2000" placeholder="Conditions, how it went, what to work on">${esc(l?.note || '')}</textarea></label>
+  <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700">Count it on the board?</legend><label class="row" style="min-height:44px"><input type="radio" name="sp-c" id="sp-yes" ${yes ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--sea)">Yes, move one space</label><label class="row" style="min-height:44px"><input type="radio" name="sp-c" id="sp-no" ${yes ? '' : 'checked'} style="width:22px;height:22px;accent-color:var(--sea)">No, just keep a record</label></fieldset>
+  <button class="primary">${l ? 'Save changes' : 'Save session'}</button><button type="button" class="text" data-a="close">Cancel</button></form>`);
+}
+function saveSport(id) {
+  const v = k => $('#sp-' + k).value, old = S.log.find(x => x.id === id), before = WT.progress(S.goal, S.log).n, d = v('date'), now = new Date(), sport = v('sport');
+  const date = old && iso(new Date(old.date)) === d ? old.date : d === iso(now) ? now.toISOString() : new Date(d + 'T12:00:00').toISOString();
+  const e = { id: old?.id || String(Date.now()), kind: 'sport', sport, name: sport === 'other' ? v('name').trim() || 'Other activity' : P.sports.find(x => x.id === sport).name, date, minutes: +v('min') || null, note: v('note').trim(), counts: $('#sp-yes').checked, items: [] };
+  S.log = [...S.log.filter(x => x !== old), e].sort((a, b) => new Date(a.date) - new Date(b.date)); S.goal.from = Math.min(S.goal.from, WT.counted(S.log).length);
+  const { g, hit } = advance(before); save(); $('dialog').close(); render(true); tell(e.name, before, g, hit);
+}
+const topSports = () => picked(S.profile).sort((a, b) => S.profile.sports[b.id] - S.profile.sports[a.id]);
+const sportCard = () => { const n = topSports().map(x => x.name.toLowerCase()); return `<div class="note row"><span class="g"><b>Sport log</b><br><span class="soft sm">Record ${n.length ? n.join(' or ') : 'a sport or activity'} you did</span></span><button class="second" style="background:var(--bg)" data-a="sportlog">Log it</button></div>`; };
 function reward(n) {
   const col = ['#ff7a1a', '#ffcf3f', '#fff', '#8be8c2'], newGear = S.reached <= WT.GEAR.length ? WT.GEAR[S.reached - 1] : null;
-  dialog(`<div class="confetti" aria-hidden="true">${Array.from({ length: 40 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${col[i % 4]};animation-delay:${(i % 13) * .12}s"></i>`).join('')}</div><div class="stackv"><div class="bob">${WT.avatar(fit(), gear())}</div><h1>${n >= S.goal.total ? 'You finished the board!' : `${n} workouts done!`}</h1><p style="font-size:20px">You earned: <b>${esc(rewardAt(n))}</b></p>${newGear ? `<p>Your character also got a new item: ${newGear.toLowerCase()}.</p>` : ''}<button class="primary" data-a="close">Enjoy it</button></div>`, 'party');
+  dialog(`<div class="confetti" aria-hidden="true">${Array.from({ length: 40 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${col[i % 4]};animation-delay:${(i % 13) * .12}s"></i>`).join('')}</div><div class="stackv"><div class="bob">${WT.avatar(fit(), gear())}</div><h1>${n >= S.goal.total ? 'You finished the board!' : `${n} ${unit()} done!`}</h1><p style="font-size:20px">You earned: <b>${esc(rewardAt(n))}</b></p>${newGear ? `<p>Your character also got a new item: ${newGear.toLowerCase()}.</p>` : ''}<button class="primary" data-a="close">Enjoy it</button></div>`, 'party');
   navigator.vibrate?.([80, 60, 80, 60, 200]);
 }
 // ---------- history
 function log() {
   const L = [...S.log].reverse(), used = P.exercises.filter(e => WT.history(S.log, e.id).length), mon = S.log.filter(l => new Date(l.date).getMonth() === new Date().getMonth() && new Date(l.date).getFullYear() === new Date().getFullYear()).length;
-  if (!L.length) return `<div class="pad stackv"><h1>History</h1><p>Finished workouts show up here, with your weights over time and your comments.</p><button class="primary" data-a="home">Go to your next workout</button></div>`;
-  trend = used.some(e => e.id === trend) ? trend : (used.find(e => e.type === 'weight') || used[0]).id;
-  return `<div class="pad stackv"><h1>History</h1><p>${S.log.length} session${S.log.length > 1 ? 's' : ''} in total, ${mon} this month.</p><section class="stackv"><label class="field">Progress on<select class="in" id="trend">${used.map(e => `<option value="${e.id}" ${e.id === trend ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}</select></label>${chart(trend)}</section>
-  <section>${L.map(l => `<details style="border-bottom:1px solid var(--line)"><summary><span style="flex:1">${esc(l.name)}<br><span class="soft sm" style="font-weight:500">${day(l.date)}, ${l.minutes} min${Object.entries(l.pains || {}).filter(x => x[1] > 0).map(([k, v]) => `, ${an(k)} ${v}/10`).join('')}</span></span></summary><div class="stackv sm" style="padding-bottom:14px">${l.items.filter(i => i.sets.some(s => s.done)).map(i => `<div><b>${esc(by[i.ex]?.name || i.ex)}</b><br>${i.sets.filter(s => s.done).map(s => (s.w ? `${s.w} lb × ` : '') + s.r).join(', ')}${i.note ? `<br><span class="soft">“${esc(i.note)}”</span>` : ''}</div>`).join('')}<div><button class="text danger" data-a="del" data-id="${esc(l.id)}">Delete this workout</button></div></div></details>`).join('')}</section></div>`;
+  if (!L.length) return `<div class="pad stackv"><h1>History</h1><p>Finished workouts and sport sessions show up here, with your weights over time and your comments.</p><button class="primary" data-a="home">Go to your next workout</button><button class="second" data-a="sportlog">Log a sport session</button></div>`;
+  trend = used.some(e => e.id === trend) ? trend : (used.find(e => e.type === 'weight') || used[0])?.id;
+  return `<div class="pad stackv"><h1>History</h1><p>${S.log.length} session${S.log.length > 1 ? 's' : ''} in total, ${mon} this month.</p><button class="second" data-a="sportlog">Log a sport session</button>${used.length ? `<section class="stackv"><label class="field">Progress on<select class="in" id="trend">${used.map(e => `<option value="${e.id}" ${e.id === trend ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}</select></label>${chart(trend)}</section>` : ''}
+  <section>${L.map(l => `<details style="border-bottom:1px solid var(--line)"><summary><span style="flex:1">${esc(l.name)}<br><span class="soft sm" style="font-weight:500">${[day(l.date), l.minutes && `${l.minutes} min`, l.kind === 'sport' && (l.counts ? 'counted on the board' : 'not counted')].filter(Boolean).join(', ')}${Object.entries(l.pains || {}).filter(x => x[1] > 0).map(([k, v]) => `, ${an(k)} ${v}/10`).join('')}</span></span></summary><div class="stackv sm" style="padding-bottom:14px">${l.items.filter(i => i.sets.some(s => s.done)).map(i => `<div><b>${esc(by[i.ex]?.name || i.ex)}</b><br>${i.sets.filter(s => s.done).map(s => (s.w ? `${s.w} lb × ` : '') + s.r).join(', ')}${i.note ? `<br><span class="soft">“${esc(i.note)}”</span>` : ''}</div>`).join('')}${l.kind === 'sport' ? `<p style="white-space:pre-wrap">${l.note ? esc(l.note) : '<span class="soft">No comment</span>'}</p>` : ''}<div>${l.kind === 'sport' ? `<button class="text" data-a="sportlog" data-id="${esc(l.id)}">Edit</button> ` : ''}<button class="text danger" data-a="del" data-id="${esc(l.id)}">Delete</button></div></div></details>`).join('')}</section></div>`;
 }
 function chart(id) {
   const ex = by[id], wt = ex.type === 'weight', h = WT.history(S.log, id).reverse().slice(-20), v = h.map(x => Math.max(...x.sets.filter(s => s.done).map(s => wt ? s.w || 0 : s.r || 0))), u = wt ? 'lb' : ex.type === 'time' ? 'seconds' : 'reps';
@@ -224,6 +251,7 @@ const A = {
   preview: d => { const w = P.workouts.find(x => x.id === d.id), its = sessionPlan(w), ch = its.changes; dialog(`<div class="stackv"><div><h2>${esc(w.name)}</h2><p class="soft">${its.length} exercises, about ${its.minutes} minutes</p>${w.beforeStart ? `<p class="sm" style="margin-top:8px">${esc(w.beforeStart)}</p>` : ''}${isAddon(w) && S.active ? `<p class="sm" style="margin-top:8px">${w.id === 'knee-care' ? 'Best done right after your warm-up, while your legs are fresh.' : esc(w.withWorkout || '')}</p>` : ''}${askHits(trackOf(w)).map(x => `<p class="sm" style="margin-top:8px"><b>${esc(x.advice)}</b></p>`).join('')}</div>${ch.length ? `<div class="note sm"><b>Changed for pain</b><ul>${ch.map(c => `<li>${esc(by[c.from].name)}: ${c.to ? `now ${esc(by[c.to].name)}` : 'left out'} (${an(c.area)})</li>`).join('')}</ul></div>` : ''}<div>${its.map(i => `<div class="item"><span class="g"><b>${esc(by[i.exercise].name)}</b></span><span class="soft sm">${amount(i)}</span></div>`).join('')}</div>${S[isAddon(w) ? 'addon' : 'active'] ? `<p>You already have ${isAddon(w) ? 'an add-on session' : 'a workout'} in progress. Finish or discard it first.</p><button class="primary" data-a="resume2" data-v="${isAddon(w) ? 'knee' : 'go'}">Go to it</button>` : WT.pausing(S.profile, PD).length ? `<p><b>${WT.pausing(S.profile, PD).map(x => esc(x.advice)).join(' ')}</b></p>` : its.length ? `<button class="primary" data-a="start" data-id="${w.id}">Start</button>` : '<p>Nothing in this workout suits you right now. Rest, and get the pain checked.</p>'}<button class="text" data-a="close">Close</button></div>`); },
   whole: () => { whole = !whole; render(true); if (whole) $('#me').scrollIntoView({ block: 'center' }); },
   addlifts: () => { wantEdit = 'lifts'; go('me'); }, nolifts: () => { S.profile.lifts = {}; save(); render(true); },
+  sportlog: d => sportDialog(S.log.find(l => l.id === d.id)),
   kneego: () => go('knee'),
   resume2: d => { $('dialog').close(); go(d.v); }, start: d => { $('dialog')?.close(); start(d.id); },
   info: d => { const ex = by[d.id]; dialog(`<div class="stackv"><h2>${esc(ex.name)}</h2>${WT.diagram(ex)}${about(ex)}<button class="primary" data-a="close">Close</button></div>`); },
@@ -239,7 +267,7 @@ const A = {
   hurtswap: d => { painSave(); swap(d.id); }, hurtskip: () => { painSave(); $('dialog').close(); stopTimer(); if (cur < ses().items.length - 1) { cur++; render(); } else finishDialog(); }, hurtok: () => { painSave(); $('dialog').close(); render(true); },
   discard: () => { S[slot()] = null; stopTimer(); save(); $('dialog')?.close(); go('home'); },
   stage: d => { S.knee = { stage: Math.max(1, Math.min(P.kneeStages.length, S.knee.stage + +d.d)), since: new Date().toISOString() }; save(); render(true); toast(`Now on stage ${S.knee.stage}.`); },
-  del: d => dialog(`<div class="stackv"><h2>Delete this workout?</h2><p>Your character moves back if it counted on the board. This can't be undone.</p><button class="primary" data-a="del2" data-id="${esc(d.id)}">Delete</button><button class="text" data-a="close">Keep it</button></div>`),
+  del: d => dialog(`<div class="stackv"><h2>Delete this session?</h2><p>Your character moves back if it counted on the board. This can't be undone.</p><button class="primary" data-a="del2" data-id="${esc(d.id)}">Delete</button><button class="text" data-a="close">Keep it</button></div>`),
   del2: d => { S.log = S.log.filter(l => l.id !== d.id); S.goal.from = Math.min(S.goal.from, WT.counted(S.log).length); save(); $('dialog').close(); render(true); },
   newgoal: () => dialog(`<form id="ng" class="stackv"><h2>Your next goal</h2>${num('ngt', 'Workouts to finish', S.goal.total, 'min="5" max="200" required')}<p class="soft sm">You keep your character and history. Change the rewards any time in Profile.</p><button class="primary">Start the new board</button></form>`),
   backup: () => { const t = JSON.stringify(S), d = dialog(`<div class="stackv"><h2>Back up</h2><p>The file holds your profile, pain answers and workouts, so send it only to yourself.${S.lastBackup ? ` Last backup: ${day(S.lastBackup)}.` : ''}</p>${canShare() ? '<button class="primary" data-a="share">Save to Drive or email</button>' : ''}<button class="${canShare() ? 'second' : 'primary'}" data-a="dl">Download the file</button><button class="text" data-a="copy">Copy as text</button><textarea class="in" id="bk" readonly rows="3" aria-label="Backup text"></textarea><button class="text" data-a="close">Close</button></div>`); $('#bk', d).value = t; },
@@ -284,6 +312,7 @@ document.addEventListener('change', e => {
   if (t.dataset.trig) { const p = painOf(t.dataset.area); p.triggers = tog(p.triggers, t.dataset.trig); save(); }
   if (t.dataset.flag) { const p = painOf(t.dataset.area); p.flags = tog(p.flags, t.dataset.flag); save(); $('#adv-' + p.area).innerHTML = advice(p); }
   if (t.dataset.since) { painOf(t.dataset.since).since = t.value; save(); }
+  if (t.id === 'sp-sport') $('#sp-other').hidden = t.value !== 'other';
   if (t.id === 'trend') { trend = t.value; render(true); }
   if (t.closest?.('.step')) { const n = parseFloat(t.value), long = ses().items[cur].plan.seconds >= 120; if (n >= 0) setVal(t.dataset.k, +t.dataset.i, Math.min(9999, long && t.dataset.k === 'r' ? n * 60 : n)); save(); const sets = ses().items[cur].sets; document.querySelectorAll('.step input').forEach(x => { const v = sets[x.dataset.i][x.dataset.k]; x.value = long && x.dataset.k === 'r' ? v / 60 : v; }); }
   if ((t.id === 'total' || t.id === 'every') && $('#total').checkValidity() && $('#every').checkValidity()) { const r = { ...S.goal.rewards }; document.querySelectorAll('[data-rw]').forEach(x => r[x.dataset.rw] = x.value); $('#rewards').innerHTML = rewardFields({ total: +$('#total').value, every: +$('#every').value, rewards: r }); }
@@ -297,6 +326,7 @@ document.addEventListener('submit', e => {
     if (!S.ready) { if (step < steps().length - 1) step++; else { S.ready = true; S.knee.since = new Date().toISOString(); navigator.storage?.persist?.().catch(() => { }); } save(); if (S.ready) go('home'); else render(); }
     else { edit = null; save(); render(); toast('Saved.'); }
   }
+  if (e.target.id === 'sp') saveSport(e.target.dataset.id);
   if (e.target.id === 'ng') { S.goal = { ...S.goal, total: +$('#ngt').value, from: WT.counted(S.log).length, claimed: [] }; save(); $('dialog').close(); render(); }
 });
 addEventListener('hashchange', () => { $('dialog:not(.party)')?.close(); view = location.hash.slice(1) || 'home'; edit = wantEdit; wantEdit = null; stopTimer(); openSession(); render(); });

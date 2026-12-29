@@ -48,6 +48,12 @@ function tracksFor(program, p) {
   const main = fit.find(t => t.id === p.mainTrack) || fit[0];
   return { main, others: fit.filter(t => t !== main), fit };
 }
+/* Which board to draw: the main plan someone picked, otherwise their biggest sport, otherwise their goal. */
+function boardTheme(program, p) {
+  const { main, fit } = tracksFor(program, p), own = fit.some(t => t.id === p.mainTrack) ? main : null;
+  const sport = (program.sports || []).filter(s => p.sports?.[s.id] > 0 && (!own || own.for.includes(s.id))).sort((a, b) => p.sports[b.id] - p.sports[a.id])[0];
+  return sport ? sport.id : !fit.length ? 'surf' : main.id === 'strength' ? 'muscle' : main.id;
+}
 /* Add-ons on offer: knee training, then the short session of each track that isn't the main plan. */
 function addons(program, p) {
   const get = id => program.workouts.find(w => w.id === id);
@@ -179,5 +185,5 @@ const thisWeek = (log, now = new Date()) => { const m = new Date(now); m.setHour
 const streakWeeks = (log, now = new Date()) => { // consecutive weeks (Mon start) with a workout, allowing the current week to be empty
   const wk = d => { d = new Date(d); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return Math.round((d - new Date(d).getTimezoneOffset() * 6e4) / 6048e5); };
   const s = new Set(log.map(l => wk(l.date))); let w = wk(now), n = 0; if (!s.has(w)) w--; while (s.has(w)) { n++; w--; } return n; };
-Object.assign(WT, { suggest, wants, tracksFor, addons, needsGym, liftWeight, kneeRest, kneeCheck, rotation, counted, thisWeek, painAreas, areaState, painFor, ruleFor, areaName, swapTo, pausing, planFor, nextWorkout, reasons, progress, rewardSpots, streakWeeks, history, isKnee });
+Object.assign(WT, { suggest, wants, tracksFor, boardTheme, addons, needsGym, liftWeight, kneeRest, kneeCheck, rotation, counted, thisWeek, painAreas, areaState, painFor, ruleFor, areaName, swapTo, pausing, planFor, nextWorkout, reasons, progress, rewardSpots, streakWeeks, history, isKnee });
 }
