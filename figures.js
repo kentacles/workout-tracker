@@ -115,6 +115,22 @@ const POSES = {
   hipswitch: [{ t: -24, n: [132, 28], an: [-24, -6], at: ['hip', 60, 110] }, { t: -14, n: [98, 72], f: [64, 100], fn: 80, ff: 80, an: [-34, -6], at: ['hip', 60, 109] }],
   slbridge: [{ t: -90, n: [136, 10], f: [136, 136], ff: 200, an: [90, 90], at: ['footN', 92, 114] }, { t: -62, n: [112, 2], f: [116, 116], ff: 200, an: [70, 80], at: ['footN', 92, 114] }],
   ohext2: [{ t: 0, n: [0, 0], an: [174, 180] }, { t: 0, n: [0, 0], an: [168, 330] }, 'db1'],
+  // ---- flexibility. top: seen from above, on a mat. hd: head angle when it differs from the torso.
+  catcow2: [{ t: 84, hd: 135, n: [0, -88], an: [0, 0], fn: -90, bow: -9, at: ['kneeN', 54, 114] }, { t: 84, hd: 55, n: [0, -88], an: [0, 0], fn: -90, bow: 8, at: ['kneeN', 54, 114] }],
+  openbook2: [{ top: 1, t: -90, n: [0, 90], fn: 0, an: [0, 0], at: ['hip', 84, 52] }, { top: 1, t: -90, n: [0, 90], fn: 0, an: [180, 180], af: [0, 0], at: ['hip', 84, 52] }],
+  straphams: [{ t: -90, n: [90, 90], fn: 180, an: [84, 84], at: ['hip', 62, 111] }, { t: -90, n: [168, 172], f: [90, 90], fn: 245, ff: 180, an: [140, 128], p: [['strapfoot']], at: ['hip', 66, 111] }],
+  halfsplit: [{ t: 70, n: [100, 0], f: [-34, -88], ff: -90, an: [4, 0], at: ['kneeF', 44, 114] }, { t: 74, n: [62, 62], f: [0, -88], fn: 150, ff: -90, an: [14, 4], at: ['kneeF', 48, 114] }],
+  hipflex: [{ t: 0, n: [84, 0], f: [0, -88], ff: -90, an: [36, 60], at: ['kneeF', 58, 114] }, { t: -4, n: [84, -22], f: [-32, -88], ff: -90, an: [30, 60], at: ['kneeF', 50, 114] }],
+  sidequad: [{ top: 1, t: -90, n: [90, 90], fn: 0, an: [60, 80], at: ['hip', 80, 58] }, { top: 1, t: -90, n: [92, 256], f: [90, 90], fn: 180, ff: 0, an: [100, 106], af: [235, 250], at: ['hip', 80, 58] }],
+  figfour: [{ t: -90, n: [138, 10], f: [200, 82], ff: 20, an: [84, 84], at: ['footN', 98, 114] }, { t: -90, n: [166, 62], f: [226, 104], ff: 20, fn: 150, an: [116, 136], at: ['hip', 74, 111] }],
+  pigeon: [{ t: 84, n: [0, -88], an: [0, 0], fn: -90, at: ['kneeN', 54, 114] }, { t: 22, n: [86, -76], f: [-78, -88], fn: -90, ff: -90, an: [16, 8], at: ['hip', 62, 107] }],
+  butterfly: [{ front: 1, legs: [[-112, 58], [112, -58]], arms: [[-10, 22], [10, -22]] }, { front: 1, legs: [[-78, 72], [78, -72]], arms: [[-10, 22], [10, -22]] }],
+  wallcalf2: [{ t: 10, n: [2, 0], an: [84, 88], p: [['wall', 122]], at: ['footN', 78, 114] }, { t: 20, n: [50, -14], f: [-26, -34], an: [78, 98], p: [['wall', 122]], at: ['footN', 84, 114] }],
+  childs: [{ t: 84, n: [0, -88], an: [0, 0], fn: -90, at: ['kneeN', 54, 114] }, { t: 97, hd: 108, n: [60, -88], an: [84, 80], fn: -90, at: ['kneeN', 62, 114] }],
+  wallchest: [{ front: 1, legs: [[-6, -3], [6, 3]], arms: [[-90, 180], [8, 4]], p: [['wall', 44]] }, { t: 0, n: [6, -2], f: [-8, -10], an: [-88, 180], af: [4, 8], p: [['wall', 48]], at: ['footN', 72, 114] }],
+  sphinx: [{ t: 90, n: [-90, -90], an: [98, 94], fn: -90, at: ['hip', 58, 111] }, { t: 56, hd: 20, n: [-90, -90], an: [2, 88], fn: -90, at: ['hip', 58, 111] }],
+  squathold: [{ t: 0, n: [4, 0], an: [76, 88], p: [['pole', 104]] }, { t: 20, n: [118, -34], an: [72, 110], p: [['pole', 104]] }],
+  towelpass: [{ front: 1, legs: [[-6, -3], [6, 3]], arms: [[-26, -24], [26, 24]], towel: 1 }, { front: 1, legs: [[-6, -3], [6, 3]], arms: [[-152, -154], [152, 154]], towel: 1 }],
   generic: [{ t: 0, n: [4, -4], an: [6, 10] }, { t: 0, n: [4, -4], an: [6, 10] }],
 };
 function joints(p) {
@@ -132,7 +148,7 @@ function joints(p) {
     for (const k in J) if (Array.isArray(J[k])) J[k][1] += dy;
     return J;
   }
-  const hip = [0, 0], sh = go(hip, 180 - p.t, L.torso), J = { hip, sh, head: go(sh, 180 - p.t, L.neck) };
+  const hip = [0, 0], sh = go(hip, 180 - p.t, L.torso), J = { hip, sh, head: go(sh, 180 - (p.hd ?? p.t), L.neck) };
   for (const k of ['N', 'F']) {
     const leg = k === 'N' ? p.n : p.f || p.n, arm = k === 'N' ? p.an : p.af || p.an, ft = (k === 'N' ? p.fn : p.ff ?? (p.f ? undefined : p.fn)) ?? 90;
     J['knee' + k] = go(hip, leg[0], L.thigh); J['foot' + k] = go(J['knee' + k], leg[1], L.shin); J['toe' + k] = go(J['foot' + k], ft, L.foot);
@@ -161,6 +177,8 @@ const PROP = {
   cableside: J => `<circle class="wirec" cx="${J.handN[0]}" cy="${J.handN[1]}" r="7"/>`,
   bandknee: (J, x) => line('wire', [x, J.kneeN[1] + 4], [J.kneeN[0] - 5, J.kneeN[1] + 4]) + rect(x, 40, 6, FLOOR - 40),
   sled: (J, x) => rect(x - 6, 104, 30, 12) + rect(x + 4, 82, 8, 24, 'pr2') + line('prl2', [x - 4, 104], [x - 4, 62]),
+  strapfoot: J => line('wire', J.handN, J.footN),
+  pole: (J, x) => line('prl2', [x, 40], [x, FLOOR]),
   bike: J => line('prl2', [52, 74], [66, 108], [104, 108], [96, 50]) + `<circle class="wirec" cx="66" cy="108" r="9"/><circle class="wirec" cx="104" cy="104" r="15"/>` + rect(42, 70, 20, 5),
 };
 const db = ([x, y]) => rect(x - 7, y - 5, 14, 10, 'wt', 3);
@@ -184,17 +202,17 @@ function figure(p, load, eq, hot, name) {
   for (const [k, ...a] of p.p || []) props += PROP[k](J, ...a);
   const m = [(J.hip[0] + J.sh[0]) / 2, (J.hip[1] + J.sh[1]) / 2 + (J.bow || 0)];
   const torso = J.bow ? `<path class="lt${h('torso')}" d="M${J.hip.map(f1)} Q${f1(m[0])},${f1(m[1] + J.bow)} ${J.sh.map(f1)}"/>` : line(`lt${J.front ? ' wide' : ''}${h('torso')}`, J.hip, J.sh);
-  const c = J.front ? '' : 'far', band = p.band ? line('band', [J.kneeF[0], J.kneeF[1] - 5], [J.kneeN[0], J.kneeN[1] - 5]) : '';
-  return `<svg class="fig" viewBox="0 -30 152 156" role="img" aria-label="${name}"><line class="fl" x1="4" x2="148" y1="121.5" y2="121.5"/>${props}${leg('F', c)}${arm('F', c)}${torso}<circle class="hd" cx="${f1(J.head[0])}" cy="${f1(J.head[1])}" r="${L.head}"/>${leg('N', '')}${loadS}${arm('N', '')}${band}</svg>`;
+  const c = J.front ? '' : 'far', band = p.towel ? line('band', J.handF, J.handN) : p.band ? line('band', [J.kneeF[0], J.kneeF[1] - 5], [J.kneeN[0], J.kneeN[1] - 5]) : '';
+  return `<svg class="fig" viewBox="0 -30 152 156" role="img" aria-label="${name}">${p.top ? '<rect class="mat" x="6" y="8" width="140" height="92" rx="8"/><text class="cap" x="76" y="117" text-anchor="middle">Seen from above</text>' : '<line class="fl" x1="4" x2="148" y1="121.5" y2="121.5"/>'}${props}${leg('F', c)}${arm('F', c)}${torso}<circle class="hd" cx="${f1(J.head[0])}" cy="${f1(J.head[1])}" r="${L.head}"/>${leg('N', '')}${loadS}${arm('N', '')}${band}</svg>`;
 }
-const FIG = { 'backward-walk': 'backwalk', 'wall-ankle-rock': 'wallankle', 'hip-90-90': 'hipswitch', 'couch-stretch': 'couch', 'lat-pulldown': 'pulldown', 'pull-up': 'pullup', 'weighted-pull-up': 'pullup', 'cable-row': 'cablerow', 'chest-supported-row': 'chestrow', 'one-arm-row': 'onearmrow', 'dumbbell-bench-press': 'dbbench', 'dumbbell-floor-press': 'floorpress', 'incline-push-up': 'inclinepush', 'explosive-push-up': 'plyopush', dip: 'dip', 'assisted-dip': 'dip', 'dumbbell-shoulder-press': 'seatedohp', 'lateral-raise': 'lateral', 'dumbbell-curl': 'curl', 'hammer-curl': 'curl', 'incline-curl': 'inclinecurl', 'triceps-pushdown': 'pushdown', 'overhead-triceps-extension': 'ohext2', 'external-rotation': 'extrot', 'romanian-deadlift': 'rdl', 'dumbbell-rdl': 'rdl', 'single-leg-rdl': 'slrdl', 'hip-thrust': 'hipthrust', 'single-leg-glute-bridge': 'slbridge', 'wall-sit': 'wallsit', 'leg-press': 'legpress', 'heels-up-goblet-squat': 'wedgesquat', 'lateral-band-walk': 'bandwalk', 'step-down': 'stepdown', 'heel-raised-step-up': 'heelstep', 'split-squat-hold': 'splithold', 'raised-split-squat': 'atgsplit', 'deep-split-squat': 'deepsplit', 'tibialis-raise': 'tib', 'standing-calf-raise': 'stepcalf', 'medball-rotation-throw': 'rotthrow', 'dead-bug': 'deadbug', 'pogo-hop': 'pogo', 'box-jump': 'boxjump' };
+const FIG = { 'cat-cow': 'catcow2', 'open-book': 'openbook2', 'strap-hamstring-stretch': 'straphams', 'half-split': 'halfsplit', 'half-kneeling-hip-flexor': 'hipflex', 'side-lying-quad-stretch': 'sidequad', 'figure-four': 'figfour', pigeon: 'pigeon', butterfly: 'butterfly', 'wall-calf-stretch': 'wallcalf2', 'childs-pose': 'childs', 'wall-chest-stretch': 'wallchest', sphinx: 'sphinx', 'deep-squat-hold': 'squathold', 'towel-shoulder-pass': 'towelpass', 'lunge-rotation': 'worldsgreat', 'backward-walk': 'backwalk', 'wall-ankle-rock': 'wallankle', 'hip-90-90': 'hipswitch', 'couch-stretch': 'couch', 'lat-pulldown': 'pulldown', 'pull-up': 'pullup', 'weighted-pull-up': 'pullup', 'cable-row': 'cablerow', 'chest-supported-row': 'chestrow', 'one-arm-row': 'onearmrow', 'dumbbell-bench-press': 'dbbench', 'dumbbell-floor-press': 'floorpress', 'incline-push-up': 'inclinepush', 'explosive-push-up': 'plyopush', dip: 'dip', 'assisted-dip': 'dip', 'dumbbell-shoulder-press': 'seatedohp', 'lateral-raise': 'lateral', 'dumbbell-curl': 'curl', 'hammer-curl': 'curl', 'incline-curl': 'inclinecurl', 'triceps-pushdown': 'pushdown', 'overhead-triceps-extension': 'ohext2', 'external-rotation': 'extrot', 'romanian-deadlift': 'rdl', 'dumbbell-rdl': 'rdl', 'single-leg-rdl': 'slrdl', 'hip-thrust': 'hipthrust', 'single-leg-glute-bridge': 'slbridge', 'wall-sit': 'wallsit', 'leg-press': 'legpress', 'heels-up-goblet-squat': 'wedgesquat', 'lateral-band-walk': 'bandwalk', 'step-down': 'stepdown', 'heel-raised-step-up': 'heelstep', 'split-squat-hold': 'splithold', 'raised-split-squat': 'atgsplit', 'deep-split-squat': 'deepsplit', 'tibialis-raise': 'tib', 'standing-calf-raise': 'stepcalf', 'medball-rotation-throw': 'rotthrow', 'dead-bug': 'deadbug', 'pogo-hop': 'pogo', 'box-jump': 'boxjump' };
 WT.FIG = FIG; WT.POSES = POSES;
 WT.diagram = (ex) => {
   const key = POSES[ex.fig || FIG[ex.id]] ? ex.fig || FIG[ex.id] : 'generic', raw = POSES[key];
   const load = typeof raw.at(-1) === 'string' ? raw.at(-1) : null, frames = raw.filter(x => typeof x !== 'string');
   const noLoad = ex.type !== 'weight' && !/dumbbell|barbell|medball/.test((ex.equipment || []).join());
   const hot = new Set(HOT.filter(([, re]) => (ex.muscles || []).some(m => re.test(m))).map(x => x[0]));
-  const lab = frames.length > 2 ? ['Start', 'Middle', 'Finish'] : ex.type === 'time' && key.match(/plank|hang/) ? ['Set up', 'Hold'] : ['Start', 'Finish'];
+  const lab = frames.length > 2 ? ['Start', 'Middle', 'Finish'] : ex.type === 'time' && key.match(/plank|hang/) ? ['Set up', 'Hold'] : ex.type === 'time' && ex.focus?.includes('flexibility') ? ['Set up', 'Stretch'] : ['Start', 'Finish'];
   const keep = load && ['legpad', 'platform', 'strap', 'landmine', 'ball'].includes(load);
   return `<div class="dia n${frames.length}">${frames.map((f, i) => `<figure>${figure(f, noLoad && !keep ? null : load, (ex.equipment || []).join(), hot, `${ex.name.replace(/[<>"&]/g, '')}, ${lab[i].toLowerCase()} position`)}<figcaption>${lab[i]}</figcaption></figure>`).join('')}</div>`;
 };

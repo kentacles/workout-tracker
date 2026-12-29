@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "emergency": "Stop and call 911 or your local emergency number if you have chest pain or pressure, faint or nearly faint, or have trouble breathing that doesn't ease with rest.",
  "sharp": "Sharp or worsening pain at any score means you stop that exercise. If it keeps happening, see a physio or doctor.",
  "disclaimer": "This app can't tell you what is causing pain. It adjusts your workout and tells you when to get help.",
@@ -511,6 +511,103 @@
    "back",
    "hip",
    "ankle"
+  ],
+  "cat-cow": [
+   "knee",
+   "shoulder",
+   "back",
+   "elbow",
+   "wrist",
+   "neck"
+  ],
+  "open-book": [
+   "shoulder",
+   "back",
+   "neck"
+  ],
+  "strap-hamstring-stretch": [
+   "knee",
+   "back",
+   "hip"
+  ],
+  "half-split": [
+   "knee",
+   "shoulder",
+   "back",
+   "hip",
+   "ankle",
+   "wrist"
+  ],
+  "half-kneeling-hip-flexor": [
+   "knee",
+   "back",
+   "hip",
+   "ankle"
+  ],
+  "side-lying-quad-stretch": [
+   "knee",
+   "shoulder",
+   "hip"
+  ],
+  "figure-four": [
+   "knee",
+   "back",
+   "hip"
+  ],
+  "pigeon": [
+   "knee",
+   "shoulder",
+   "back",
+   "hip",
+   "ankle",
+   "wrist"
+  ],
+  "butterfly": [
+   "knee",
+   "back",
+   "hip"
+  ],
+  "wall-calf-stretch": [
+   "knee",
+   "ankle"
+  ],
+  "childs-pose": [
+   "knee",
+   "shoulder",
+   "back",
+   "hip",
+   "ankle"
+  ],
+  "wall-chest-stretch": [
+   "shoulder",
+   "elbow"
+  ],
+  "sphinx": [
+   "shoulder",
+   "back",
+   "elbow",
+   "neck"
+  ],
+  "deep-squat-hold": [
+   "knee",
+   "back",
+   "hip",
+   "ankle"
+  ],
+  "towel-shoulder-pass": [
+   "shoulder",
+   "elbow",
+   "wrist",
+   "neck"
+  ],
+  "lunge-rotation": [
+   "knee",
+   "shoulder",
+   "back",
+   "hip",
+   "ankle",
+   "elbow",
+   "wrist"
   ]
  },
  "gentle": {
@@ -526,7 +623,11 @@
    "wall-sit",
    "lateral-band-walk",
    "split-squat-hold",
-   "medball-rotation-throw"
+   "medball-rotation-throw",
+   "strap-hamstring-stretch",
+   "figure-four",
+   "butterfly",
+   "wall-calf-stretch"
   ],
   "shoulder": [
    "cable-row",
@@ -535,7 +636,14 @@
    "dumbbell-floor-press",
    "incline-push-up",
    "external-rotation",
-   "dead-bug"
+   "dead-bug",
+   "cat-cow",
+   "open-book",
+   "childs-pose",
+   "sphinx",
+   "pigeon",
+   "half-split",
+   "side-lying-quad-stretch"
   ],
   "back": [
    "couch-stretch",
@@ -548,7 +656,15 @@
    "heels-up-goblet-squat",
    "explosive-push-up",
    "dead-bug",
-   "pogo-hop"
+   "pogo-hop",
+   "cat-cow",
+   "open-book",
+   "strap-hamstring-stretch",
+   "half-kneeling-hip-flexor",
+   "figure-four",
+   "pigeon",
+   "butterfly",
+   "deep-squat-hold"
   ],
   "hip": [
    "backward-walk",
@@ -558,7 +674,12 @@
    "wall-sit",
    "heel-raised-step-up",
    "dead-bug",
-   "pogo-hop"
+   "pogo-hop",
+   "strap-hamstring-stretch",
+   "half-split",
+   "side-lying-quad-stretch",
+   "figure-four",
+   "childs-pose"
   ],
   "ankle": [
    "backward-walk",
@@ -569,7 +690,12 @@
    "step-down",
    "split-squat-hold",
    "tibialis-raise",
-   "medball-rotation-throw"
+   "medball-rotation-throw",
+   "childs-pose",
+   "pigeon",
+   "lunge-rotation",
+   "half-kneeling-hip-flexor",
+   "half-split"
   ],
   "elbow": [
    "cable-row",
@@ -582,7 +708,11 @@
    "dumbbell-shoulder-press",
    "hammer-curl",
    "triceps-pushdown",
-   "medball-rotation-throw"
+   "medball-rotation-throw",
+   "cat-cow",
+   "towel-shoulder-pass",
+   "wall-chest-stretch",
+   "lunge-rotation"
   ],
   "wrist": [
    "lat-pulldown",
@@ -601,14 +731,21 @@
    "romanian-deadlift",
    "dumbbell-rdl",
    "single-leg-rdl",
-   "medball-rotation-throw"
+   "medball-rotation-throw",
+   "half-split",
+   "pigeon",
+   "towel-shoulder-pass"
   ],
   "neck": [
    "lat-pulldown",
    "chest-supported-row",
    "overhead-triceps-extension",
    "explosive-push-up",
-   "dead-bug"
+   "dead-bug",
+   "cat-cow",
+   "open-book",
+   "sphinx",
+   "towel-shoulder-pass"
   ]
  },
  "swaps": {
@@ -633,7 +770,19 @@
    "deep-split-squat": "split-squat-hold",
    "medball-rotation-throw": "dead-bug",
    "pogo-hop": "standing-calf-raise",
-   "box-jump": "wall-sit"
+   "box-jump": "wall-sit",
+   "cat-cow": "open-book",
+   "strap-hamstring-stretch": null,
+   "half-split": "strap-hamstring-stretch",
+   "half-kneeling-hip-flexor": "single-leg-glute-bridge",
+   "side-lying-quad-stretch": "single-leg-glute-bridge",
+   "figure-four": null,
+   "pigeon": "figure-four",
+   "butterfly": null,
+   "wall-calf-stretch": null,
+   "childs-pose": "towel-shoulder-pass",
+   "deep-squat-hold": "wall-ankle-rock",
+   "lunge-rotation": "open-book"
   },
   "shoulder": {
    "lat-pulldown": "cable-row",
@@ -654,7 +803,17 @@
    "incline-curl": "dumbbell-curl",
    "overhead-triceps-extension": "triceps-pushdown",
    "medball-rotation-throw": "dead-bug",
-   "dead-bug": null
+   "dead-bug": null,
+   "cat-cow": null,
+   "open-book": null,
+   "towel-shoulder-pass": "open-book",
+   "wall-chest-stretch": "open-book",
+   "childs-pose": "cat-cow",
+   "sphinx": null,
+   "lunge-rotation": "half-kneeling-hip-flexor",
+   "pigeon": "figure-four",
+   "half-split": "strap-hamstring-stretch",
+   "side-lying-quad-stretch": "half-kneeling-hip-flexor"
   },
   "back": {
    "couch-stretch": "hip-90-90",
@@ -672,7 +831,19 @@
    "medball-rotation-throw": "dead-bug",
    "dead-bug": null,
    "pogo-hop": "standing-calf-raise",
-   "box-jump": "wall-sit"
+   "box-jump": "wall-sit",
+   "cat-cow": null,
+   "open-book": null,
+   "strap-hamstring-stretch": null,
+   "half-split": "strap-hamstring-stretch",
+   "half-kneeling-hip-flexor": "side-lying-quad-stretch",
+   "figure-four": null,
+   "pigeon": "figure-four",
+   "butterfly": null,
+   "childs-pose": "cat-cow",
+   "sphinx": "cat-cow",
+   "deep-squat-hold": "wall-ankle-rock",
+   "lunge-rotation": "open-book"
   },
   "hip": {
    "backward-walk": null,
@@ -695,7 +866,17 @@
    "medball-rotation-throw": "dead-bug",
    "dead-bug": null,
    "pogo-hop": "standing-calf-raise",
-   "box-jump": "wall-sit"
+   "box-jump": "wall-sit",
+   "strap-hamstring-stretch": null,
+   "half-split": "strap-hamstring-stretch",
+   "half-kneeling-hip-flexor": "side-lying-quad-stretch",
+   "side-lying-quad-stretch": null,
+   "figure-four": null,
+   "pigeon": "figure-four",
+   "butterfly": null,
+   "childs-pose": "cat-cow",
+   "deep-squat-hold": "wall-ankle-rock",
+   "lunge-rotation": "open-book"
   },
   "ankle": {
    "backward-walk": null,
@@ -712,7 +893,14 @@
    "standing-calf-raise": "tibialis-raise",
    "pogo-hop": "tibialis-raise",
    "box-jump": "wall-sit",
-   "medball-rotation-throw": "dead-bug"
+   "medball-rotation-throw": "dead-bug",
+   "wall-calf-stretch": "wall-ankle-rock",
+   "childs-pose": "cat-cow",
+   "deep-squat-hold": "butterfly",
+   "pigeon": "figure-four",
+   "lunge-rotation": "open-book",
+   "half-kneeling-hip-flexor": "side-lying-quad-stretch",
+   "half-split": "strap-hamstring-stretch"
   },
   "elbow": {
    "lat-pulldown": "cable-row",
@@ -733,7 +921,12 @@
    "incline-curl": "hammer-curl",
    "triceps-pushdown": null,
    "overhead-triceps-extension": "triceps-pushdown",
-   "medball-rotation-throw": "dead-bug"
+   "medball-rotation-throw": "dead-bug",
+   "cat-cow": null,
+   "sphinx": "cat-cow",
+   "towel-shoulder-pass": null,
+   "wall-chest-stretch": null,
+   "lunge-rotation": "half-kneeling-hip-flexor"
   },
   "wrist": {
    "lat-pulldown": null,
@@ -757,7 +950,12 @@
    "romanian-deadlift": "single-leg-glute-bridge",
    "dumbbell-rdl": "single-leg-glute-bridge",
    "single-leg-rdl": "single-leg-glute-bridge",
-   "medball-rotation-throw": "dead-bug"
+   "medball-rotation-throw": "dead-bug",
+   "cat-cow": "open-book",
+   "lunge-rotation": "half-kneeling-hip-flexor",
+   "half-split": "strap-hamstring-stretch",
+   "pigeon": "figure-four",
+   "towel-shoulder-pass": null
   },
   "neck": {
    "lat-pulldown": "cable-row",
@@ -768,7 +966,11 @@
    "lateral-raise": "external-rotation",
    "overhead-triceps-extension": "triceps-pushdown",
    "explosive-push-up": "dumbbell-floor-press",
-   "dead-bug": null
+   "dead-bug": null,
+   "cat-cow": "open-book",
+   "open-book": null,
+   "sphinx": null,
+   "towel-shoulder-pass": null
   }
  },
  "homeSwaps": {
@@ -788,7 +990,19 @@
    "split-squat-hold": "wall-sit",
    "raised-split-squat": "split-squat-hold",
    "deep-split-squat": "split-squat-hold",
-   "pogo-hop": "standing-calf-raise"
+   "pogo-hop": "standing-calf-raise",
+   "cat-cow": "open-book",
+   "strap-hamstring-stretch": null,
+   "half-split": "strap-hamstring-stretch",
+   "half-kneeling-hip-flexor": "single-leg-glute-bridge",
+   "side-lying-quad-stretch": "single-leg-glute-bridge",
+   "figure-four": null,
+   "pigeon": "figure-four",
+   "butterfly": null,
+   "wall-calf-stretch": null,
+   "childs-pose": "towel-shoulder-pass",
+   "deep-squat-hold": "wall-ankle-rock",
+   "lunge-rotation": "open-book"
   },
   "shoulder": {
    "one-arm-row": null,
@@ -799,7 +1013,17 @@
    "lateral-raise": "external-rotation",
    "external-rotation": null,
    "overhead-triceps-extension": null,
-   "dead-bug": null
+   "dead-bug": null,
+   "cat-cow": null,
+   "open-book": null,
+   "towel-shoulder-pass": "open-book",
+   "wall-chest-stretch": "open-book",
+   "childs-pose": "cat-cow",
+   "sphinx": null,
+   "lunge-rotation": "half-kneeling-hip-flexor",
+   "pigeon": "figure-four",
+   "half-split": "strap-hamstring-stretch",
+   "side-lying-quad-stretch": "half-kneeling-hip-flexor"
   },
   "back": {
    "couch-stretch": "hip-90-90",
@@ -811,7 +1035,19 @@
    "heels-up-goblet-squat": "wall-sit",
    "explosive-push-up": "incline-push-up",
    "dead-bug": null,
-   "pogo-hop": "standing-calf-raise"
+   "pogo-hop": "standing-calf-raise",
+   "cat-cow": null,
+   "open-book": null,
+   "strap-hamstring-stretch": null,
+   "half-split": "strap-hamstring-stretch",
+   "half-kneeling-hip-flexor": "side-lying-quad-stretch",
+   "figure-four": null,
+   "pigeon": "figure-four",
+   "butterfly": null,
+   "childs-pose": "cat-cow",
+   "sphinx": "cat-cow",
+   "deep-squat-hold": "wall-ankle-rock",
+   "lunge-rotation": "open-book"
   },
   "hip": {
    "backward-walk": null,
@@ -829,7 +1065,17 @@
    "raised-split-squat": "wall-sit",
    "deep-split-squat": "wall-sit",
    "dead-bug": null,
-   "pogo-hop": "standing-calf-raise"
+   "pogo-hop": "standing-calf-raise",
+   "strap-hamstring-stretch": null,
+   "half-split": "strap-hamstring-stretch",
+   "half-kneeling-hip-flexor": "side-lying-quad-stretch",
+   "side-lying-quad-stretch": null,
+   "figure-four": null,
+   "pigeon": "figure-four",
+   "butterfly": null,
+   "childs-pose": "cat-cow",
+   "deep-squat-hold": "wall-ankle-rock",
+   "lunge-rotation": "open-book"
   },
   "ankle": {
    "backward-walk": null,
@@ -844,7 +1090,14 @@
    "deep-split-squat": "wall-sit",
    "tibialis-raise": null,
    "standing-calf-raise": "tibialis-raise",
-   "pogo-hop": "tibialis-raise"
+   "pogo-hop": "tibialis-raise",
+   "wall-calf-stretch": "wall-ankle-rock",
+   "childs-pose": "cat-cow",
+   "deep-squat-hold": "butterfly",
+   "pigeon": "figure-four",
+   "lunge-rotation": "open-book",
+   "half-kneeling-hip-flexor": "side-lying-quad-stretch",
+   "half-split": "strap-hamstring-stretch"
   },
   "elbow": {
    "one-arm-row": null,
@@ -854,7 +1107,12 @@
    "dumbbell-shoulder-press": "lateral-raise",
    "dumbbell-curl": "hammer-curl",
    "hammer-curl": null,
-   "overhead-triceps-extension": null
+   "overhead-triceps-extension": null,
+   "cat-cow": null,
+   "sphinx": "cat-cow",
+   "towel-shoulder-pass": null,
+   "wall-chest-stretch": null,
+   "lunge-rotation": "half-kneeling-hip-flexor"
   },
   "wrist": {
    "one-arm-row": null,
@@ -866,14 +1124,23 @@
    "hammer-curl": null,
    "overhead-triceps-extension": null,
    "dumbbell-rdl": "single-leg-glute-bridge",
-   "single-leg-rdl": "single-leg-glute-bridge"
+   "single-leg-rdl": "single-leg-glute-bridge",
+   "cat-cow": "open-book",
+   "lunge-rotation": "half-kneeling-hip-flexor",
+   "half-split": "strap-hamstring-stretch",
+   "pigeon": "figure-four",
+   "towel-shoulder-pass": null
   },
   "neck": {
    "dumbbell-shoulder-press": "dumbbell-floor-press",
    "lateral-raise": "external-rotation",
    "overhead-triceps-extension": null,
    "explosive-push-up": "dumbbell-floor-press",
-   "dead-bug": null
+   "dead-bug": null,
+   "cat-cow": "open-book",
+   "open-book": null,
+   "sphinx": null,
+   "towel-shoulder-pass": null
   }
  }
 }

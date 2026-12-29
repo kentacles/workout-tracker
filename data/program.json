@@ -1,5 +1,95 @@
 {
- "version": 3,
+ "version": 4,
+ "sports": [
+  {
+   "id": "surf",
+   "name": "Surfing"
+  },
+  {
+   "id": "basketball",
+   "name": "Basketball"
+  }
+ ],
+ "goals": [
+  {
+   "id": "bigger",
+   "name": "Get bigger and stronger",
+   "hint": "Add muscle all over"
+  },
+  {
+   "id": "arms",
+   "name": "Bigger arms",
+   "hint": "Extra work for biceps and triceps"
+  },
+  {
+   "id": "knee",
+   "name": "Stronger knees",
+   "hint": "A short add-on that builds up in stages"
+  },
+  {
+   "id": "flexibility",
+   "name": "Get more flexible",
+   "hint": "Move and reach more easily"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "strength",
+   "name": "Strength and sport",
+   "rotation": [
+    "paddle-power",
+    "pop-up-push",
+    "turn-and-balance"
+   ],
+   "addon": null,
+   "perWeek": [
+    2,
+    3
+   ],
+   "for": [
+    "surf",
+    "basketball",
+    "bigger",
+    "arms"
+   ]
+  },
+  {
+   "id": "flexibility",
+   "name": "Flexibility",
+   "rotation": [
+    "flex-hips-legs",
+    "flex-shoulders-spine",
+    "flex-whole-body"
+   ],
+   "addon": "flex-quick",
+   "perWeek": [
+    3,
+    5
+   ],
+   "for": [
+    "flexibility"
+   ],
+   "tips": [
+    "Warm up first, even with a five-minute walk.",
+    "Stretch to a mild pull, not pain. Pushing harder doesn't make you looser.",
+    "Breathe slowly and don't bounce.",
+    "Expect changes over weeks. The more often you do it, the better it adds up."
+   ],
+   "stop": "Stop a stretch if you feel sharp pain, pinching in a joint, or tingling or numbness.",
+   "askFirst": [
+    {
+     "id": "hypermobile",
+     "question": "Your joints bend much further than most people's, or one has dislocated before",
+     "advice": "Stretching further may not help you, and strength work often suits very bendy joints better. Ask a physio before you start this plan."
+    },
+    {
+     "id": "bones-surgery",
+     "question": "You have osteoporosis, a joint replacement or recent surgery",
+     "advice": "Some of these positions may not be safe for you. Ask your doctor or physio which ones to leave out."
+    }
+   ]
+  }
+ ],
  "lifts": {
   "questions": [
    {
@@ -172,12 +262,14 @@
     "mobility",
     "surf",
     "basketball",
-    "knee"
+    "knee",
+    "flexibility"
    ],
    "why": {
     "surf": "Looser ankles help you stay low over the board.",
     "basketball": "Ankle bend helps you load and land your shot evenly.",
-    "knee": "When your ankle bends well, your knee has less to make up for."
+    "knee": "When your ankle bends well, your knee has less to make up for.",
+    "flexibility": "Ankles that bend well make squatting and stairs easier."
    },
    "cues": [
     "Stand facing a wall with one foot a few inches back",
@@ -214,10 +306,12 @@
    ],
    "focus": [
     "mobility",
-    "surf"
+    "surf",
+    "flexibility"
    ],
    "why": {
-    "surf": "Hips that rotate freely make it easier to bring your front foot through on the pop-up and to turn."
+    "surf": "Hips that rotate freely make it easier to bring your front foot through on the pop-up and to turn.",
+    "flexibility": "It helps your hips rotate freely in both directions."
    },
    "cues": [
     "Sit with both knees bent about 90 degrees, feet wide",
@@ -256,11 +350,13 @@
    "focus": [
     "mobility",
     "surf",
-    "knee"
+    "knee",
+    "flexibility"
    ],
    "why": {
     "surf": "It opens the front of your hips, which stay bent while you sit and crouch on a board.",
-    "knee": "It eases tightness in the thigh muscles that pull on the kneecap."
+    "knee": "It eases tightness in the thigh muscles that pull on the kneecap.",
+    "flexibility": "It's a deep stretch for the front of your hips and thighs."
    },
    "cues": [
     "Kneel with your back shin up against a bench or couch, knee on a pad",
@@ -2035,6 +2131,655 @@
     ],
     "rest": 90
    }
+  },
+  {
+   "id": "cat-cow",
+   "name": "Cat-cow",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "spine"
+   ],
+   "focus": [
+    "flexibility"
+   ],
+   "why": {
+    "flexibility": "It gently moves your whole spine, so it's a good way to loosen up before longer holds."
+   },
+   "cues": [
+    "Start on your hands and knees",
+    "Round your back up and tuck your chin",
+    "Then let your belly sink and lift your chest"
+   ],
+   "mistake": "Rushing from one position to the other.",
+   "type": "bodyweight",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "cat-cow",
+   "pose": "Start: hands and knees, back rounded up, head down. End: belly low, chest and head lifted.",
+   "default": {
+    "sets": 1,
+    "reps": [
+     8,
+     10
+    ],
+    "rest": 0
+   }
+  },
+  {
+   "id": "open-book",
+   "name": "Open book",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "upper back",
+    "chest"
+   ],
+   "focus": [
+    "flexibility"
+   ],
+   "why": {
+    "flexibility": "It helps your upper back turn more freely, which makes reaching and looking behind you easier."
+   },
+   "cues": [
+    "Lie on your side, knees bent, arms straight in front",
+    "Swing the top arm up and over toward the floor behind you",
+    "Follow your hand with your eyes, then return"
+   ],
+   "mistake": "Letting your knees slide apart to reach further.",
+   "type": "bodyweight",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "open-book",
+   "pose": "Start: lying on side, knees bent 90 degrees, arms straight in front, palms together. End: top arm swung over to the floor behind, knees unmoved.",
+   "default": {
+    "sets": 2,
+    "reps": [
+     8,
+     10
+    ],
+    "rest": 10
+   }
+  },
+  {
+   "id": "strap-hamstring-stretch",
+   "name": "Lying hamstring stretch",
+   "equipment": [
+    "bodyweight",
+    "strap"
+   ],
+   "muscles": [
+    "hamstrings"
+   ],
+   "focus": [
+    "flexibility"
+   ],
+   "why": {
+    "flexibility": "It stretches the backs of your thighs while the floor supports your back."
+   },
+   "cues": [
+    "Lie on your back with a strap or towel around one foot",
+    "Raise that leg until you feel a mild stretch",
+    "Keep a small bend in the knee if you need it, and breathe"
+   ],
+   "mistake": "Pulling hard enough that your hips lift off the floor.",
+   "type": "time",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": "half-split",
+   "homeSwap": "strap-hamstring-stretch",
+   "pose": "Start: on back, legs flat, strap around one foot. End: that leg raised straight, hands on the strap.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "harder"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 45,
+    "rest": 10
+   }
+  },
+  {
+   "id": "half-split",
+   "name": "Half split",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "hamstrings",
+    "calves"
+   ],
+   "focus": [
+    "flexibility"
+   ],
+   "why": {
+    "flexibility": "It's a deeper hamstring stretch, and a step toward touching your toes."
+   },
+   "cues": [
+    "Kneel with one foot in front, hands on the floor or on books",
+    "Shift your hips back until the front leg is nearly straight",
+    "Tip forward from your hips with a long back"
+   ],
+   "mistake": "Rounding your back to get lower.",
+   "type": "time",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": "strap-hamstring-stretch",
+   "harder": null,
+   "homeSwap": "half-split",
+   "pose": "Start: half kneeling, hands on the floor. End: hips back over the rear knee, front leg straight, heel down.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "range"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 45,
+    "rest": 10
+   }
+  },
+  {
+   "id": "half-kneeling-hip-flexor",
+   "name": "Half-kneeling hip stretch",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "hip flexors"
+   ],
+   "focus": [
+    "flexibility"
+   ],
+   "why": {
+    "flexibility": "It opens the front of your hips, which stay shortened when you sit for long stretches."
+   },
+   "cues": [
+    "Kneel on one knee, on a cushion or folded towel",
+    "Squeeze the glute on the kneeling side",
+    "Slide your hips forward a little and stay tall"
+   ],
+   "mistake": "Arching your lower back in place of moving your hips.",
+   "type": "time",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": "side-lying-quad-stretch",
+   "harder": "couch-stretch",
+   "homeSwap": "half-kneeling-hip-flexor",
+   "pose": "Start: rear knee on the floor, hips above it, torso upright. End: hips slid forward, torso upright.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "harder"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 45,
+    "rest": 10
+   }
+  },
+  {
+   "id": "side-lying-quad-stretch",
+   "name": "Side-lying thigh stretch",
+   "equipment": [
+    "bodyweight",
+    "strap"
+   ],
+   "muscles": [
+    "quads",
+    "hip flexors"
+   ],
+   "focus": [
+    "flexibility"
+   ],
+   "why": {
+    "flexibility": "It stretches the front of your thigh without any kneeling."
+   },
+   "cues": [
+    "Lie on your side and bend the top knee",
+    "Hold your ankle, or a towel around it",
+    "Bring your heel back, keeping your thighs in line"
+   ],
+   "mistake": "Pulling the knee forward or forcing the heel in.",
+   "type": "time",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": "half-kneeling-hip-flexor",
+   "homeSwap": "side-lying-quad-stretch",
+   "pose": "Start: on side, legs straight. End: top heel held to the buttock, thighs in line.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "harder"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 45,
+    "rest": 10
+   }
+  },
+  {
+   "id": "figure-four",
+   "name": "Figure four stretch",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "glutes",
+    "hips"
+   ],
+   "focus": [
+    "flexibility"
+   ],
+   "why": {
+    "flexibility": "It loosens the outside and back of your hips, with your back supported."
+   },
+   "cues": [
+    "Lie on your back and cross one ankle over the other knee",
+    "Hold behind the lower thigh",
+    "Draw it toward your chest until you feel a mild stretch"
+   ],
+   "mistake": "Pushing down on the crossed knee.",
+   "type": "time",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": "pigeon",
+   "homeSwap": "figure-four",
+   "pose": "Start: on back, one ankle on the other knee. End: hands behind that thigh, pulled toward the chest.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "harder"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 45,
+    "rest": 10
+   }
+  },
+  {
+   "id": "pigeon",
+   "name": "Pigeon stretch",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "glutes",
+    "hips"
+   ],
+   "focus": [
+    "flexibility"
+   ],
+   "why": {
+    "flexibility": "It's a deeper hip stretch for when figure four feels easy."
+   },
+   "cues": [
+    "From hands and knees, bring one shin forward on the floor",
+    "Slide the other leg straight back",
+    "Stay up on your hands with your hips level"
+   ],
+   "mistake": "Dropping onto one hip, or pushing through knee pain.",
+   "type": "time",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": "figure-four",
+   "harder": null,
+   "homeSwap": "pigeon",
+   "pose": "Start: hands and knees. End: front shin folded on the floor under the chest, rear leg long behind, torso up on the hands.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "range"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 45,
+    "rest": 10
+   }
+  },
+  {
+   "id": "butterfly",
+   "name": "Butterfly stretch",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "inner thighs"
+   ],
+   "focus": [
+    "flexibility"
+   ],
+   "why": {
+    "flexibility": "It stretches your inner thighs, which helps with sitting cross-legged and squatting deep."
+   },
+   "cues": [
+    "Sit tall with the soles of your feet together",
+    "Let your knees sink toward the floor",
+    "Lean forward a little from your hips"
+   ],
+   "mistake": "Bouncing your knees or pressing them down.",
+   "type": "time",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "butterfly",
+   "pose": "Start: seated tall, soles together, knees high. End: knees low, slight lean from the hips.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "range"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 45,
+    "rest": 10
+   }
+  },
+  {
+   "id": "wall-calf-stretch",
+   "name": "Wall calf stretch",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "calves",
+    "ankles"
+   ],
+   "focus": [
+    "flexibility"
+   ],
+   "why": {
+    "flexibility": "Looser calves let your ankles bend more, which helps with squatting, stairs and walking downhill."
+   },
+   "cues": [
+    "Put your hands on a wall and step one foot back",
+    "Keep the back leg straight and the heel down",
+    "Lean forward until you feel your calf"
+   ],
+   "mistake": "Turning the back foot out.",
+   "type": "time",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "wall-calf-stretch",
+   "pose": "Start: hands on a wall, feet together. End: one leg straight back, heel down, front knee bent.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "range"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 45,
+    "rest": 10
+   }
+  },
+  {
+   "id": "childs-pose",
+   "name": "Child's pose",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "back",
+    "lats",
+    "shoulders"
+   ],
+   "focus": [
+    "flexibility"
+   ],
+   "why": {
+    "flexibility": "It stretches your back and the sides of your upper body in a restful position."
+   },
+   "cues": [
+    "Start on your hands and knees",
+    "Sit your hips back toward your heels",
+    "Reach your arms long and rest your forehead down"
+   ],
+   "mistake": "Forcing your hips onto your heels.",
+   "type": "time",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "childs-pose",
+   "pose": "Start: hands and knees. End: hips on the heels, arms long ahead, forehead down.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "range"
+   },
+   "default": {
+    "sets": 1,
+    "seconds": 45,
+    "rest": 0
+   }
+  },
+  {
+   "id": "wall-chest-stretch",
+   "name": "Wall chest stretch",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "chest",
+    "shoulders"
+   ],
+   "focus": [
+    "flexibility"
+   ],
+   "why": {
+    "flexibility": "It opens your chest and the front of your shoulders."
+   },
+   "cues": [
+    "Stand side-on to a wall with your forearm up it",
+    "Keep your elbow at about shoulder height",
+    "Turn your body slowly away from the wall"
+   ],
+   "mistake": "Shrugging your shoulder up toward your ear.",
+   "type": "time",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "wall-chest-stretch",
+   "pose": "Start: standing side-on, forearm up the wall. End: body turned away, arm in place.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "range"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 45,
+    "rest": 10
+   }
+  },
+  {
+   "id": "sphinx",
+   "name": "Sphinx",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "spine",
+    "abs"
+   ],
+   "focus": [
+    "flexibility"
+   ],
+   "why": {
+    "flexibility": "It helps your spine bend backward, the opposite of sitting hunched."
+   },
+   "cues": [
+    "Lie face down and prop yourself on your forearms",
+    "Put your elbows under your shoulders",
+    "Lift your chest gently and keep your hips down"
+   ],
+   "mistake": "Pushing up so high that your lower back pinches.",
+   "type": "time",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "sphinx",
+   "pose": "Start: face down. End: propped on the forearms, elbows under shoulders, hips down.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "range"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 30,
+    "rest": 10
+   }
+  },
+  {
+   "id": "deep-squat-hold",
+   "name": "Supported deep squat",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "hips",
+    "ankles",
+    "inner thighs"
+   ],
+   "focus": [
+    "flexibility"
+   ],
+   "why": {
+    "flexibility": "It works on your hips and ankles together, in a position many people lose over time."
+   },
+   "cues": [
+    "Hold a sturdy support, such as a door frame",
+    "Sink into a squat as deep as feels comfortable",
+    "Keep your heels down, or put a folded towel under them"
+   ],
+   "mistake": "Letting your heels pop up with nothing under them.",
+   "type": "time",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "deep-squat-hold",
+   "pose": "Start: standing, holding a sturdy support. End: deep squat, heels down, chest tall.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "range"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 30,
+    "rest": 15
+   }
+  },
+  {
+   "id": "towel-shoulder-pass",
+   "name": "Towel overhead raise",
+   "equipment": [
+    "bodyweight",
+    "strap"
+   ],
+   "muscles": [
+    "shoulders",
+    "chest"
+   ],
+   "focus": [
+    "flexibility"
+   ],
+   "why": {
+    "flexibility": "It improves how freely your arms move overhead."
+   },
+   "cues": [
+    "Hold a towel wide with straight arms",
+    "Raise it slowly from your thighs to overhead",
+    "Stop where it feels tight, then lower"
+   ],
+   "mistake": "Arching your back to get your arms higher.",
+   "type": "bodyweight",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "towel-shoulder-pass",
+   "pose": "Start: standing, wide towel at the thighs, arms straight. End: towel overhead, arms straight.",
+   "default": {
+    "sets": 2,
+    "reps": [
+     8,
+     10
+    ],
+    "rest": 10
+   }
+  },
+  {
+   "id": "lunge-rotation",
+   "name": "Lunge with rotation",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "hips",
+    "upper back"
+   ],
+   "focus": [
+    "flexibility"
+   ],
+   "why": {
+    "flexibility": "It warms up your hips and upper back in one move."
+   },
+   "cues": [
+    "Step into a long lunge, both hands inside the front foot",
+    "Reach the arm nearest that foot to the ceiling",
+    "Follow it with your eyes, then return"
+   ],
+   "mistake": "Letting the front knee cave in as you turn.",
+   "type": "bodyweight",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "lunge-rotation",
+   "pose": "Start: long lunge, both hands inside the front foot. End: same-side arm reaching to the ceiling.",
+   "default": {
+    "sets": 1,
+    "reps": [
+     5,
+     6
+    ],
+    "rest": 0
+   }
   }
  ],
  "workouts": [
@@ -2457,6 +3202,290 @@
      ],
      "rest": 30,
      "block": "knee"
+    }
+   ]
+  },
+  {
+   "id": "flex-hips-legs",
+   "name": "Hips and hamstrings",
+   "place": "home",
+   "minutes": 25,
+   "rotation": false,
+   "summary": "Longer holds for your hips, hamstrings, inner thighs and calves.",
+   "items": [
+    {
+     "exercise": "cat-cow",
+     "sets": 1,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "lunge-rotation",
+     "sets": 1,
+     "reps": [
+      5,
+      6
+     ],
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "strap-hamstring-stretch",
+     "sets": 2,
+     "seconds": 45,
+     "rest": 10,
+     "block": "stretch"
+    },
+    {
+     "exercise": "half-kneeling-hip-flexor",
+     "sets": 2,
+     "seconds": 45,
+     "rest": 10,
+     "block": "stretch"
+    },
+    {
+     "exercise": "figure-four",
+     "sets": 2,
+     "seconds": 45,
+     "rest": 10,
+     "block": "stretch"
+    },
+    {
+     "exercise": "butterfly",
+     "sets": 2,
+     "seconds": 45,
+     "rest": 10,
+     "block": "stretch"
+    },
+    {
+     "exercise": "wall-calf-stretch",
+     "sets": 2,
+     "seconds": 45,
+     "rest": 10,
+     "block": "stretch"
+    },
+    {
+     "exercise": "childs-pose",
+     "sets": 1,
+     "seconds": 45,
+     "rest": 0,
+     "block": "stretch"
+    }
+   ]
+  },
+  {
+   "id": "flex-shoulders-spine",
+   "name": "Shoulders and spine",
+   "place": "home",
+   "minutes": 25,
+   "rotation": false,
+   "summary": "Looser shoulders, chest and back, plus a second round for your thighs.",
+   "items": [
+    {
+     "exercise": "cat-cow",
+     "sets": 1,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "open-book",
+     "sets": 2,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 10,
+     "block": "stretch"
+    },
+    {
+     "exercise": "towel-shoulder-pass",
+     "sets": 2,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 10,
+     "block": "stretch"
+    },
+    {
+     "exercise": "wall-chest-stretch",
+     "sets": 2,
+     "seconds": 45,
+     "rest": 10,
+     "block": "stretch"
+    },
+    {
+     "exercise": "sphinx",
+     "sets": 2,
+     "seconds": 30,
+     "rest": 10,
+     "block": "stretch"
+    },
+    {
+     "exercise": "strap-hamstring-stretch",
+     "sets": 2,
+     "seconds": 45,
+     "rest": 10,
+     "block": "stretch"
+    },
+    {
+     "exercise": "side-lying-quad-stretch",
+     "sets": 2,
+     "seconds": 45,
+     "rest": 10,
+     "block": "stretch"
+    },
+    {
+     "exercise": "childs-pose",
+     "sets": 2,
+     "seconds": 45,
+     "rest": 10,
+     "block": "stretch"
+    }
+   ]
+  },
+  {
+   "id": "flex-whole-body",
+   "name": "Whole body flow",
+   "place": "home",
+   "minutes": 25,
+   "rotation": false,
+   "summary": "A bit of everything, with deeper positions for hips and ankles.",
+   "items": [
+    {
+     "exercise": "lunge-rotation",
+     "sets": 1,
+     "reps": [
+      5,
+      6
+     ],
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "hip-90-90",
+     "sets": 1,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "open-book",
+     "sets": 1,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 0,
+     "block": "stretch"
+    },
+    {
+     "exercise": "strap-hamstring-stretch",
+     "sets": 2,
+     "seconds": 45,
+     "rest": 10,
+     "block": "stretch"
+    },
+    {
+     "exercise": "half-kneeling-hip-flexor",
+     "sets": 2,
+     "seconds": 45,
+     "rest": 10,
+     "block": "stretch"
+    },
+    {
+     "exercise": "figure-four",
+     "sets": 2,
+     "seconds": 45,
+     "rest": 10,
+     "block": "stretch"
+    },
+    {
+     "exercise": "deep-squat-hold",
+     "sets": 2,
+     "seconds": 30,
+     "rest": 15,
+     "block": "stretch"
+    },
+    {
+     "exercise": "wall-calf-stretch",
+     "sets": 2,
+     "seconds": 45,
+     "rest": 10,
+     "block": "stretch"
+    },
+    {
+     "exercise": "wall-chest-stretch",
+     "sets": 1,
+     "seconds": 45,
+     "rest": 0,
+     "block": "stretch"
+    }
+   ]
+  },
+  {
+   "id": "flex-quick",
+   "name": "Quick stretch",
+   "place": "home",
+   "minutes": 12,
+   "rotation": false,
+   "addon": true,
+   "withWorkout": "Do it at the end, while you're warm. Long holds just before lifting or jumping can take the edge off your power.",
+   "beforeStart": "If you're doing it by itself, walk around for five minutes first.",
+   "summary": "One hold for each main area, to follow a workout or fill a spare 12 minutes.",
+   "items": [
+    {
+     "exercise": "strap-hamstring-stretch",
+     "sets": 1,
+     "seconds": 45,
+     "rest": 0,
+     "block": "stretch"
+    },
+    {
+     "exercise": "half-kneeling-hip-flexor",
+     "sets": 1,
+     "seconds": 45,
+     "rest": 0,
+     "block": "stretch"
+    },
+    {
+     "exercise": "figure-four",
+     "sets": 1,
+     "seconds": 45,
+     "rest": 0,
+     "block": "stretch"
+    },
+    {
+     "exercise": "wall-calf-stretch",
+     "sets": 1,
+     "seconds": 45,
+     "rest": 0,
+     "block": "stretch"
+    },
+    {
+     "exercise": "wall-chest-stretch",
+     "sets": 1,
+     "seconds": 45,
+     "rest": 0,
+     "block": "stretch"
+    },
+    {
+     "exercise": "childs-pose",
+     "sets": 1,
+     "seconds": 45,
+     "rest": 0,
+     "block": "stretch"
     }
    ]
   }

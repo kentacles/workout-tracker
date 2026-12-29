@@ -40,6 +40,19 @@ function swapTo(ex, area, program, pd, home) {
 const pausing = (p, pd) => (pd.warnings || []).filter(w => (w.level === 'emergency' || w.id === 'arm-exertion') && (p.pains || []).some(x => x.flags?.includes(w.id)));
 const areaName = (pd, a) => (pd.areas.find(x => x.id === a)?.name || a).toLowerCase();
 
+/* Which tracks fit this person's sports and goals. The first is the main plan unless they picked another; the rest offer their add-on. */
+const wants = (p, id) => (p.sports?.[id] || 0) > 0 || p[id] === true;
+function tracksFor(program, p) {
+  const all = program.tracks || [], fit = all.filter(t => t.for.some(id => wants(p, id)));
+  if (!fit.length) return { main: all[0], others: [], fit };
+  const main = fit.find(t => t.id === p.mainTrack) || fit[0];
+  return { main, others: fit.filter(t => t !== main), fit };
+}
+/* Add-ons on offer: knee training, then the short session of each track that isn't the main plan. */
+function addons(program, p) {
+  const get = id => program.workouts.find(w => w.id === id);
+  return [painAreas(p).includes('knee') ? get('knee-care') : null, ...tracksFor(program, p).others.map(t => get(t.addon))].filter(Boolean);
+}
 /* A lift the person entered, as total weight for about 8 to 10 reps. Entered per side means plates on each side of a bar. */
 function liftWeight(p, id, L) {
   const x = p.lifts?.[id]; if (!x?.v) return 0;
@@ -49,8 +62,9 @@ const LIFT = { bench: 'bench press', row: 'row', curl: 'curl', deadlift: 'deadli
 /* Double progression: earn all the reps first, then add weight. Returns {w, r, why}. r is seconds for timed work. */
 function suggest(ex, item, profile, log, { moveUp, pd = { areas: [] }, lifts } = {}) {
   const pain = painFor(ex, profile, log, pd), sore = pain && pain.effect !== 'go', from = sore && `Your ${areaName(pd, pain.area)} ${pain.setup ? 'pain is' : 'was'} ${pain.score}/10${pain.setup ? '' : ' last time'}`;
-  const timed = !!item.seconds, unit = timed ? 'seconds' : 'reps', jump = timed ? 5 : 1, weighted = ex.type === 'weight';
-  const [lo, hi] = timed ? [item.seconds, Math.round(item.seconds * 4 / 15) * 5] : item.reps;
+  const timed = !!item.seconds, unit = timed ? 'seconds' : 'reps', jump = timed ? ex.progress?.addSeconds || 5 : 1, weighted = ex.type === 'weight';
+  const pg = timed && ex.progress;
+  const [lo, hi] = timed ? [item.seconds, pg ? Math.max(item.seconds, pg.maxSeconds) : Math.round(item.seconds * 4 / 15) * 5] : item.reps;
   if (item.block === 'warmup') return { w: 0, r: lo, why: 'Warm-up. Keep it easy.' };
   const all = history(log, ex.id), past = all[0];
   if (!past) {
@@ -62,7 +76,7 @@ function suggest(ex, item, profile, log, { moveUp, pd = { areas: [] }, lifts } =
     if (ex.id === 'pull-up' && lifts && profile.lifts?.pullups) return { w: 0, r: Math.max(1, Math.min(hi, Math.round(profile.lifts.pullups * (lifts.pullUps.find(x => x.exercise === ex.id)?.startRepsFactor || 0.6)))), why: `Based on your best set of ${profile.lifts.pullups}.` };
     let w = weighted ? round((ex.start || 0) * (profile.weight || 160) * (EXP[profile.exp] || 1) * (sore ? 0.8 : 1), ex) : 0;
     if (weighted && ex.start > 0) w = Math.max(w, (ex.equipment || []).includes('barbell') ? 45 : step(ex));
-    return { w, r: lo, why: weighted ? `First time, so this is an estimate${area}. Correct it to what feels right.` : `First time. Aim for ${lo} clean ${unit}.` };
+    return { w, r: lo, why: weighted ? `First time, so this is an estimate${area}. Correct it to what feels right.` : timed ? `First time. Hold for ${lo} seconds and keep breathing.` : `First time. Aim for ${lo} clean ${unit}.` };
   }
   const read = h => { const d = h.sets.filter(s => s.done), w = weighted ? Math.max(...d.map(s => s.w || 0)) : 0, top = weighted ? d.filter(s => (s.w || 0) === w) : d; return { w, worst: Math.min(...top.map(s => s.r || 0)), full: d.length === h.sets.length }; };
   const { w: w0, worst, full } = read(past), clamp = r => Math.max(lo, Math.min(hi, r));
@@ -77,6 +91,7 @@ function suggest(ex, item, profile, log, { moveUp, pd = { areas: [] }, lifts } =
     if (past.felt === 'hard') return { w: w0, r: hi, why: 'All the reps, but it felt hard. Repeat it once more.' };
     if (weighted) return { w: w0 + step(ex), r: lo, why: `You hit ${hi} ${unit} on every set. Up ${step(ex)} lb.` };
     const up = ex.harder && ((ex.focus || []).includes('knee') ? moveUp : true);
+    if (pg && !up) return { w: 0, r: hi, why: 'You reached the longest hold. Go a little deeper instead of longer.' };
     return { w: 0, r: hi, ready: !!up, why: up ? 'Top of the range on every set. You can try the harder version.' : 'Top of the range on every set. Make each one slower and cleaner.' };
   }
   if (!full || past.felt === 'hard') return { w: w0, r: clamp(worst), why: 'Repeat this until it feels solid.' };
@@ -102,7 +117,7 @@ function kneeCheck(program, knee, log, now = new Date()) {
 }
 /* Why today should be a rest day from knee training, or null. Each stage sets its rest days and weekly limit. */
 function kneeRest(program, knee, log, now = new Date()) {
-  const st = program.kneeStages?.[knee.stage - 1], add = new Set(program.workouts.filter(w => w.addon).map(w => w.id)); if (!st) return null;
+  const st = program.kneeStages?.[knee.stage - 1], add = new Set(['knee-care']); if (!st) return null;
   const at = d => { d = new Date(d); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }, today = at(now), days = [...new Set(log.filter(l => add.has(l.workoutId)).map(l => at(l.date)))].filter(d => d < today);
   const gap = today - Math.max(-Infinity, ...days);
   if (st.restDays && gap <= st.restDays) return `Rest day: leave ${st.restDays} day${st.restDays > 1 ? 's' : ''} between sessions in this stage`;
@@ -133,23 +148,27 @@ function planFor(workout, program, p, { knee, log = [], pd = { areas: [] } } = {
       if (!it) break;
     }
     const ex = by[it?.exercise]; if (!ex || seen.has(ex.id)) continue;
-    const f = ex.focus || [], sp = f.filter(x => x === 'surf' || x === 'basketball');
+    const f = ex.focus || [], sports = (program.sports || []).map(x => x.id), sp = f.filter(x => sports.includes(x));
     if (sp.length && sp.length === f.length && !sp.some(s => p.sports[s] > 0)) continue;
     seen.add(ex.id); out.push({ ...it });
   }
   // Fit the time available: trim accessories first, keeping arm work longest for people who asked for it.
   const est = its => its.reduce((t, i) => t + 60 + i.sets * ((i.seconds || 40) * (by[i.exercise].perSide ? 1.7 : 1) + (i.rest || 0)), 0), full = est(workout.items.filter(i => by[i.exercise])) / workout.minutes, limit = (p.minutes || 60) + 3;
-  const rank = i => (i.block === 'accessory' ? (p.arms && by[i.exercise].focus.includes('arms') ? 1 : 0) : i.block === 'main' ? 2 : 3);
+  const rank = i => (i.block === 'accessory' ? (p.arms && by[i.exercise].focus.includes('arms') ? 1 : 0) : i.block === 'main' || i.block === 'stretch' ? 2 : 3);
   while (out.length > 4 && est(out) / full > limit) { const m = Math.min(...out.map(rank)); if (m > 2) break; out.splice(out.map(rank).lastIndexOf(m), 1); }
   return Object.assign(out, { changes, minutes: Math.max(5, Math.round(est(out) / full / 5) * 5) });
 }
-const rotation = (program, p) => { const w = program.workouts.filter(w => w.rotation !== false); return p && p.gym === false ? program.workouts.filter(w => w.id === 'home-dumbbells') : w; };
+const needsGym = (program, p) => tracksFor(program, p).main?.id === 'strength';
+function rotation(program, p) {
+  if (needsGym(program, p) && p.gym === false) return program.workouts.filter(w => w.id === 'home-dumbbells');
+  return tracksFor(program, p).main.rotation.map(id => program.workouts.find(w => w.id === id)).filter(Boolean);
+}
 /* Stand-in workouts record the gym day they replaced, so the rotation moves on from there. */
 const nextWorkout = (program, log, p) => { const w = rotation(program, p); for (let i = log.length - 1; i >= 0; i--) { const k = w.findIndex(x => x.id === (log[i].standsFor || log[i].workoutId)); if (k >= 0) return w[(k + 1) % w.length]; } return w[0]; };
 const counted = log => log.filter(l => l.counts !== false);
 /* Reasons to do an exercise, ordered by what this person cares about most. */
 function reasons(ex, p) {
-  const score = { surf: p.sports.surf || 0, basketball: p.sports.basketball || 0, knee: (p.pains || []).some(x => x.area === 'knee') ? 90 : p.knee ? 60 : 0, physique: p.bigger || p.arms ? 50 : 0 };
+  const score = { ...p.sports, flexibility: p.flexibility ? (p.mainTrack === 'flexibility' ? 95 : 45) : 0, knee: (p.pains || []).some(x => x.area === 'knee') ? 90 : p.knee ? 60 : 0, physique: p.bigger || p.arms ? 50 : 0 };
   const r = Object.entries(ex.why || {}).filter(([k]) => score[k] > 0).sort((a, b) => score[b[0]] - score[a[0]]);
   return r.length ? r : Object.entries(ex.why || {}).slice(0, 1);
 }
@@ -160,5 +179,5 @@ const thisWeek = (log, now = new Date()) => { const m = new Date(now); m.setHour
 const streakWeeks = (log, now = new Date()) => { // consecutive weeks (Mon start) with a workout, allowing the current week to be empty
   const wk = d => { d = new Date(d); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return Math.round((d - new Date(d).getTimezoneOffset() * 6e4) / 6048e5); };
   const s = new Set(log.map(l => wk(l.date))); let w = wk(now), n = 0; if (!s.has(w)) w--; while (s.has(w)) { n++; w--; } return n; };
-Object.assign(WT, { suggest, liftWeight, kneeRest, kneeCheck, rotation, counted, thisWeek, painAreas, areaState, painFor, ruleFor, areaName, swapTo, pausing, planFor, nextWorkout, reasons, progress, rewardSpots, streakWeeks, history, isKnee });
+Object.assign(WT, { suggest, wants, tracksFor, addons, needsGym, liftWeight, kneeRest, kneeCheck, rotation, counted, thisWeek, painAreas, areaState, painFor, ruleFor, areaName, swapTo, pausing, planFor, nextWorkout, reasons, progress, rewardSpots, streakWeeks, history, isKnee });
 }

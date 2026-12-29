@@ -29,7 +29,7 @@ button.pill{min-height:44px;padding:0 16px}button.pill[aria-pressed=true]{backgr
 .fig{width:100%;display:block}.fig polyline,.fig path,.fig line{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .lt,.lm,.ls,.la,.lr,.lf{stroke:var(--limb)}.lt{stroke-width:14}.lt.wide{stroke-width:20}.lm{stroke-width:10.5}.ls{stroke-width:8.5}.la{stroke-width:8}.lr{stroke-width:6.5}.lf{stroke-width:6}
 .fig .far{stroke:var(--far)}.fig .hot{stroke:var(--hot)}.fig .far.hot{stroke:light-dark(#ffc79c,#96572a)}.hd{fill:var(--limb)}.fl{stroke:var(--prop2);stroke-width:2}
-.pr{fill:var(--prop)}.pr2{fill:var(--prop2)}.prl{stroke:var(--prop);stroke-width:7}.prl2{stroke:var(--prop2);stroke-width:4}.wire{stroke:var(--prop2);stroke-width:2.5}.wirec{fill:none;stroke:var(--prop2);stroke-width:3}.fig .band{stroke:var(--wt);stroke-width:4}.wt{fill:var(--wt);stroke:var(--fill);stroke-width:1.5}.hole{fill:var(--fill)}
+.pr{fill:var(--prop)}.pr2{fill:var(--prop2)}.prl{stroke:var(--prop);stroke-width:7}.prl2{stroke:var(--prop2);stroke-width:4}.mat{fill:light-dark(#d3ebe6,#194650)}.cap{fill:var(--soft);font-size:12.5px}.wire{stroke:var(--prop2);stroke-width:2.5}.wirec{fill:none;stroke:var(--prop2);stroke-width:3}.fig .band{stroke:var(--wt);stroke-width:4}.wt{fill:var(--wt);stroke:var(--fill);stroke-width:1.5}.hole{fill:var(--fill)}
 /* workout */
 .top{position:sticky;top:0;z-index:4;background:var(--sea);color:#fff;padding:8px 8px 10px}.top button{color:#fff}
 .dots{display:flex;gap:4px;padding:4px 8px 0}.dots button{flex:1;min-height:24px;padding:9px 0;border-radius:4px}.dots i{display:block;height:6px;border-radius:9px;background:#ffffff4d}.dots .d i{background:#8be8c2}.dots .c i{background:var(--hot)}
