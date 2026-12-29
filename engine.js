@@ -50,6 +50,13 @@ function tracksFor(program, p) {
   const main = fit.find(t => t.id === p.mainTrack) || lead || fit[0];
   return { main, others: fit.filter(t => t !== main), fit };
 }
+/* What the sport log offers: every sport, then every goal with a plan of its own, so new ones appear by themselves. The person's own come first. */
+const ACTIVITY = { muscle: 'Strength training', flexibility: 'Stretching', lean: 'Cardio or conditioning' };
+function activities(program, p) {
+  const own = id => wants(p, id) || (id === 'muscle' && (p.bigger || p.arms) === true), share = id => p.sports?.[id] || 0;
+  const goals = (program.goals || []).filter(g => (program.tracks || []).some(t => t.id === g.id));
+  return [...(program.sports || []), ...goals].map(x => ({ id: x.id, name: ACTIVITY[x.id] || x.name, own: own(x.id) })).sort((a, b) => b.own - a.own || share(b.id) - share(a.id));
+}
 /* Which board to draw: the main plan someone picked, otherwise their biggest sport, otherwise their goal. */
 function boardTheme(program, p) {
   const { main, fit } = tracksFor(program, p), own = fit.some(t => t.id === p.mainTrack) ? main : null;
@@ -207,5 +214,5 @@ const thisWeek = (log, now = new Date()) => { const m = new Date(now); m.setHour
 const streakWeeks = (log, now = new Date()) => { // consecutive weeks (Mon start) with a workout, allowing the current week to be empty
   const wk = d => { d = new Date(d); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return Math.round((d - new Date(d).getTimezoneOffset() * 6e4) / 6048e5); };
   const s = new Set(log.map(l => wk(l.date))); let w = wk(now), n = 0; if (!s.has(w)) w--; while (s.has(w)) { n++; w--; } return n; };
-Object.assign(WT, { flat, total, guideAt, runCheck, suggest, wants, tracksFor, boardTheme, addons, needsGym, liftWeight, kneeRest, kneeCheck, rotation, counted, thisWeek, painAreas, areaState, painFor, ruleFor, areaName, swapTo, pausing, planFor, nextWorkout, reasons, progress, rewardSpots, streakWeeks, history, isKnee });
+Object.assign(WT, { flat, total, guideAt, runCheck, suggest, wants, tracksFor, activities, boardTheme, addons, needsGym, liftWeight, kneeRest, kneeCheck, rotation, counted, thisWeek, painAreas, areaState, painFor, ruleFor, areaName, swapTo, pausing, planFor, nextWorkout, reasons, progress, rewardSpots, streakWeeks, history, isKnee });
 }
