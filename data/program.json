@@ -1,5 +1,53 @@
 {
- "version": 2,
+ "version": 3,
+ "lifts": {
+  "questions": [
+   {
+    "id": "bench",
+    "label": "Barbell bench press, total weight with the bar"
+   },
+   {
+    "id": "row",
+    "label": "Row, total weight"
+   },
+   {
+    "id": "curl",
+    "label": "Dumbbell curl, weight in each hand"
+   },
+   {
+    "id": "deadlift",
+    "label": "Deadlift, total weight with the bar"
+   },
+   {
+    "id": "pullups",
+    "label": "Most pull-ups in one set"
+   }
+  ],
+  "basis": "Enter the weight you use for about 8 to 10 good reps.",
+  "oneRepMaxFactor": 0.75,
+  "barWeight": 45,
+  "rounding": "Round down to the nearest 5 lb, or 2.5 lb where increment is 2.5. Never go below one increment.",
+  "fallback": "If a lift is blank, use start times body weight.",
+  "kneeNote": "Leg press and squat weights are never raised from other lifts. They always begin from start and follow the knee stages.",
+  "pullUps": [
+   {
+    "maxReps": 4,
+    "exercise": "lat-pulldown",
+    "note": "Start with the pulldown and move to pull-ups when you can do 5."
+   },
+   {
+    "maxReps": 11,
+    "exercise": "pull-up",
+    "startRepsFactor": 0.6,
+    "note": "Start each set at about 60% of your best set."
+   },
+   {
+    "maxReps": null,
+    "exercise": "weighted-pull-up",
+    "note": "Add a light weight and keep sets of 4 to 6."
+   }
+  ]
+ },
  "kneeRules": [
   {
    "maxPain": 2,
@@ -275,6 +323,10 @@
      12
     ],
     "rest": 90
+   },
+   "startFrom": {
+    "lift": "row",
+    "factor": 1.0
    }
   },
   {
@@ -405,6 +457,10 @@
      12
     ],
     "rest": 75
+   },
+   "startFrom": {
+    "lift": "row",
+    "factor": 1.0
    }
   },
   {
@@ -448,6 +504,10 @@
      12
     ],
     "rest": 75
+   },
+   "startFrom": {
+    "lift": "row",
+    "factor": 0.37
    }
   },
   {
@@ -492,6 +552,10 @@
      12
     ],
     "rest": 60
+   },
+   "startFrom": {
+    "lift": "row",
+    "factor": 0.45
    }
   },
   {
@@ -536,6 +600,10 @@
      10
     ],
     "rest": 90
+   },
+   "startFrom": {
+    "lift": "bench",
+    "factor": 0.35
    }
   },
   {
@@ -578,6 +646,10 @@
      12
     ],
     "rest": 75
+   },
+   "startFrom": {
+    "lift": "bench",
+    "factor": 0.31
    }
   },
   {
@@ -790,6 +862,10 @@
      10
     ],
     "rest": 75
+   },
+   "startFrom": {
+    "lift": "bench",
+    "factor": 0.23
    }
   },
   {
@@ -828,6 +904,10 @@
      15
     ],
     "rest": 45
+   },
+   "startFrom": {
+    "lift": "bench",
+    "factor": 0.075
    }
   },
   {
@@ -867,6 +947,10 @@
      12
     ],
     "rest": 45
+   },
+   "startFrom": {
+    "lift": "curl",
+    "factor": 1.0
    }
   },
   {
@@ -908,6 +992,10 @@
      12
     ],
     "rest": 45
+   },
+   "startFrom": {
+    "lift": "curl",
+    "factor": 1.1
    }
   },
   {
@@ -948,6 +1036,10 @@
      12
     ],
     "rest": 45
+   },
+   "startFrom": {
+    "lift": "curl",
+    "factor": 0.75
    }
   },
   {
@@ -988,6 +1080,10 @@
      15
     ],
     "rest": 45
+   },
+   "startFrom": {
+    "lift": "bench",
+    "factor": 0.35
    }
   },
   {
@@ -1028,6 +1124,10 @@
      12
     ],
     "rest": 45
+   },
+   "startFrom": {
+    "lift": "bench",
+    "factor": 0.23
    }
   },
   {
@@ -1066,6 +1166,10 @@
      15
     ],
     "rest": 30
+   },
+   "startFrom": {
+    "lift": "bench",
+    "factor": 0.04
    }
   },
   {
@@ -1110,6 +1214,10 @@
      10
     ],
     "rest": 90
+   },
+   "startFrom": {
+    "lift": "deadlift",
+    "factor": 0.75
    }
   },
   {
@@ -1153,6 +1261,10 @@
      12
     ],
     "rest": 75
+   },
+   "startFrom": {
+    "lift": "deadlift",
+    "factor": 0.3
    }
   },
   {
@@ -1197,6 +1309,10 @@
      10
     ],
     "rest": 60
+   },
+   "startFrom": {
+    "lift": "deadlift",
+    "factor": 0.15
    }
   },
   {
@@ -1242,6 +1358,10 @@
      12
     ],
     "rest": 90
+   },
+   "startFrom": {
+    "lift": "deadlift",
+    "factor": 0.9
    }
   },
   {
@@ -2200,7 +2320,7 @@
    "id": "home-dumbbells",
    "name": "Dumbbells at home",
    "place": "home",
-   "minutes": 45,
+   "minutes": 40,
    "rotation": false,
    "summary": "A full-body stand-in for any gym day you can't make.",
    "items": [
@@ -2289,8 +2409,8 @@
   {
    "id": "knee-care",
    "name": "Knee training",
-   "place": "any",
-   "minutes": 15,
+   "place": "home",
+   "minutes": 20,
    "rotation": false,
    "addon": true,
    "summary": "A short knee add-on for any workout, or a session on its own.",

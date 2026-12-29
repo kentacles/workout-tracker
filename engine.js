@@ -40,17 +40,29 @@ function swapTo(ex, area, program, pd, home) {
 const pausing = (p, pd) => (pd.warnings || []).filter(w => (w.level === 'emergency' || w.id === 'arm-exertion') && (p.pains || []).some(x => x.flags?.includes(w.id)));
 const areaName = (pd, a) => (pd.areas.find(x => x.id === a)?.name || a).toLowerCase();
 
+/* A lift the person entered, as total weight for about 8 to 10 reps. Entered per side means plates on each side of a bar. */
+function liftWeight(p, id, L) {
+  const x = p.lifts?.[id]; if (!x?.v) return 0;
+  return (x.side ? x.v * 2 + L.barWeight : x.v) * (p.lifts.basis === 'max' ? L.oneRepMaxFactor : 1);
+}
+const LIFT = { bench: 'bench press', row: 'row', curl: 'curl', deadlift: 'deadlift' };
 /* Double progression: earn all the reps first, then add weight. Returns {w, r, why}. r is seconds for timed work. */
-function suggest(ex, item, profile, log, { moveUp, pd = { areas: [] } } = {}) {
+function suggest(ex, item, profile, log, { moveUp, pd = { areas: [] }, lifts } = {}) {
   const pain = painFor(ex, profile, log, pd), sore = pain && pain.effect !== 'go', from = sore && `Your ${areaName(pd, pain.area)} ${pain.setup ? 'pain is' : 'was'} ${pain.score}/10${pain.setup ? '' : ' last time'}`;
   const timed = !!item.seconds, unit = timed ? 'seconds' : 'reps', jump = timed ? 5 : 1, weighted = ex.type === 'weight';
   const [lo, hi] = timed ? [item.seconds, Math.round(item.seconds * 4 / 15) * 5] : item.reps;
   if (item.block === 'warmup') return { w: 0, r: lo, why: 'Warm-up. Keep it easy.' };
   const all = history(log, ex.id), past = all[0];
   if (!past) {
+    const base = weighted && lifts && ex.startFrom ? liftWeight(profile, ex.startFrom.lift, lifts) * ex.startFrom.factor : 0, area = sore ? `, set lighter for your ${areaName(pd, pain.area)}` : '';
+    if (base > 0) { // rounded down, never below one increment or an empty bar
+      const g = grid(ex), w = Math.max(Math.floor(base * (sore ? 0.8 : 1) / g + 1e-6) * g, (ex.equipment || []).includes('barbell') ? lifts.barWeight : step(ex));
+      return { w, r: lo, why: `Based on your ${LIFT[ex.startFrom.lift]}${area}. Correct it if it feels off.` };
+    }
+    if (ex.id === 'pull-up' && lifts && profile.lifts?.pullups) return { w: 0, r: Math.max(1, Math.min(hi, Math.round(profile.lifts.pullups * (lifts.pullUps.find(x => x.exercise === ex.id)?.startRepsFactor || 0.6)))), why: `Based on your best set of ${profile.lifts.pullups}.` };
     let w = weighted ? round((ex.start || 0) * (profile.weight || 160) * (EXP[profile.exp] || 1) * (sore ? 0.8 : 1), ex) : 0;
     if (weighted && ex.start > 0) w = Math.max(w, (ex.equipment || []).includes('barbell') ? 45 : step(ex));
-    return { w, r: lo, why: weighted ? `First time, so this is an estimate${sore ? `, set lighter for your ${areaName(pd, pain.area)}` : ''}. Correct it to what feels right.` : `First time. Aim for ${lo} clean ${unit}.` };
+    return { w, r: lo, why: weighted ? `First time, so this is an estimate${area}. Correct it to what feels right.` : `First time. Aim for ${lo} clean ${unit}.` };
   }
   const read = h => { const d = h.sets.filter(s => s.done), w = weighted ? Math.max(...d.map(s => s.w || 0)) : 0, top = weighted ? d.filter(s => (s.w || 0) === w) : d; return { w, worst: Math.min(...top.map(s => s.r || 0)), full: d.length === h.sets.length }; };
   const { w: w0, worst, full } = read(past), clamp = r => Math.max(lo, Math.min(hi, r));
@@ -106,6 +118,11 @@ function planFor(workout, program, p, { knee, log = [], pd = { areas: [] } } = {
       const k = st[0].exercises.indexOf(it.exercise), id = k >= 0 && st[knee.stage - 1]?.exercises[k];
       if (id && by[id]) it = { block: 'knee', ...by[id].default, exercise: id };
     }
+    // The pull-up version comes from the person's best set, until they log pull-ups themselves.
+    if (it.exercise === 'pull-up' && p.lifts?.pullups && program.lifts && !history(log, 'pull-up').length) {
+      const v = program.lifts.pullUps.find(x => x.maxReps == null || p.lifts.pullups <= x.maxReps);
+      if (v && v.exercise !== 'pull-up' && by[v.exercise]) it = { block: it.block, ...by[v.exercise].default, exercise: v.exercise };
+    }
     const first = it.exercise, tried = new Set();
     for (;;) { // follow swaps until one is comfortable for every sore area
       const ex = by[it?.exercise], s = ex && painFor(ex, p, log, pd);
@@ -143,5 +160,5 @@ const thisWeek = (log, now = new Date()) => { const m = new Date(now); m.setHour
 const streakWeeks = (log, now = new Date()) => { // consecutive weeks (Mon start) with a workout, allowing the current week to be empty
   const wk = d => { d = new Date(d); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return Math.round((d - new Date(d).getTimezoneOffset() * 6e4) / 6048e5); };
   const s = new Set(log.map(l => wk(l.date))); let w = wk(now), n = 0; if (!s.has(w)) w--; while (s.has(w)) { n++; w--; } return n; };
-Object.assign(WT, { suggest, kneeRest, kneeCheck, rotation, counted, thisWeek, painAreas, areaState, painFor, ruleFor, areaName, swapTo, pausing, planFor, nextWorkout, reasons, progress, rewardSpots, streakWeeks, history, isKnee });
+Object.assign(WT, { suggest, liftWeight, kneeRest, kneeCheck, rotation, counted, thisWeek, painAreas, areaState, painFor, ruleFor, areaName, swapTo, pausing, planFor, nextWorkout, reasons, progress, rewardSpots, streakWeeks, history, isKnee });
 }
