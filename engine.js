@@ -45,10 +45,18 @@ const wants = (p, id) => (p.sports?.[id] || 0) > 0 || p[id] === true;
 function tracksFor(program, p) {
   const all = program.tracks || [], fit = all.filter(t => t.for.some(id => wants(p, id)));
   if (!fit.length) return { main: all[0], others: [], fit };
-  // Without a sport, "build muscle" fits better than the gym plan made for sports.
-  const lead = fit[0].id === 'strength' && !(program.sports || []).some(s => p.sports?.[s.id] > 0) && fit.find(t => t.id === 'muscle');
+  // Without a sport that the gym plan is made for, "build muscle" fits better.
+  const lead = fit[0].id === 'strength' && !(program.sports || []).some(s => p.sports?.[s.id] > 0 && fit[0].for.includes(s.id)) && fit.find(t => t.id === 'muscle');
   const main = fit.find(t => t.id === p.mainTrack) || lead || fit[0];
   return { main, others: fit.filter(t => t !== main), fit };
+}
+/* Yoga used to be a goal. Anyone who picked it gets it as a sport with a fifth of the focus, so their biggest sport keeps its board. */
+function yogaToSport(p) {
+  if (p.yoga !== true) { delete p.yoga; return p; }
+  delete p.yoga; if (p.sports.yoga > 0) return p;
+  const L = Object.entries(p.sports).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]); if (!L.length) { p.sports = { yoga: 100 }; return p; }
+  const rest = L.slice(1).map(([k, v]) => [k, Math.max(10, Math.floor(v * .08) * 10)]), used = rest.reduce((t, x) => t + x[1], 20);
+  p.sports = Object.fromEntries([[L[0][0], 100 - used], ...rest, ['yoga', 20]]); return p;
 }
 /* What the sport log offers: every sport, then every goal with a plan of its own, so new ones appear by themselves. The person's own come first. */
 const ACTIVITY = { muscle: 'Strength training', flexibility: 'Stretching', lean: 'Cardio or conditioning' };
@@ -203,7 +211,7 @@ const nextWorkout = (program, log, p) => { const w = rotation(program, p); for (
 const counted = log => log.filter(l => l.counts !== false);
 /* Reasons to do an exercise, ordered by what this person cares about most. */
 function reasons(ex, p) {
-  const goal = k => p[k] ? (p.mainTrack === k ? 95 : 45) : 0, score = { ...p.sports, flexibility: goal('flexibility'), yoga: goal('yoga'), lean: goal('lean'), muscle: p.muscle ? 55 : 0, knee: (p.pains || []).some(x => x.area === 'knee') ? 90 : p.knee ? 60 : 0, physique: p.bigger || p.arms || p.muscle ? 50 : 0 };
+  const goal = k => p[k] ? (p.mainTrack === k ? 95 : 45) : 0, score = { ...p.sports, flexibility: goal('flexibility'), lean: goal('lean'), muscle: p.muscle ? 55 : 0, knee: (p.pains || []).some(x => x.area === 'knee') ? 90 : p.knee ? 60 : 0, physique: p.bigger || p.arms || p.muscle ? 50 : 0 };
   const r = Object.entries(ex.why || {}).filter(([k]) => score[k] > 0).sort((a, b) => score[b[0]] - score[a[0]]);
   return r.length ? r : Object.entries(ex.why || {}).slice(0, 1);
 }
@@ -214,5 +222,5 @@ const thisWeek = (log, now = new Date()) => { const m = new Date(now); m.setHour
 const streakWeeks = (log, now = new Date()) => { // consecutive weeks (Mon start) with a workout, allowing the current week to be empty
   const wk = d => { d = new Date(d); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return Math.round((d - new Date(d).getTimezoneOffset() * 6e4) / 6048e5); };
   const s = new Set(log.map(l => wk(l.date))); let w = wk(now), n = 0; if (!s.has(w)) w--; while (s.has(w)) { n++; w--; } return n; };
-Object.assign(WT, { flat, total, guideAt, runCheck, suggest, wants, tracksFor, activities, boardTheme, addons, needsGym, liftWeight, kneeRest, kneeCheck, rotation, counted, thisWeek, painAreas, areaState, painFor, ruleFor, areaName, swapTo, pausing, planFor, nextWorkout, reasons, progress, rewardSpots, streakWeeks, history, isKnee });
+Object.assign(WT, { flat, total, guideAt, runCheck, suggest, wants, tracksFor, activities, yogaToSport, boardTheme, addons, needsGym, liftWeight, kneeRest, kneeCheck, rotation, counted, thisWeek, painAreas, areaState, painFor, ruleFor, areaName, swapTo, pausing, planFor, nextWorkout, reasons, progress, rewardSpots, streakWeeks, history, isKnee });
 }

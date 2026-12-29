@@ -2,7 +2,7 @@
 {
 const KEY = 'workout-tracker.v1', $ = (s, r = document) => r.querySelector(s), app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const blank = () => ({ v: 1, ready: false, profile: { name: '', age: '', ft: '', inch: '', weight: '', exp: 'some', sports: {}, bigger: false, arms: false, knee: false, flexibility: false, muscle: false, yoga: false, lean: false, mainTrack: null, pains: [], days: 3, minutes: 60, gym: true, dumbbells: true }, goal: { total: 30, every: 5, from: 0, rewards: {}, claimed: [] }, reached: 0, knee: { stage: 1, since: new Date().toISOString() }, run: null, log: [], active: null, addon: null });
+const blank = () => ({ v: 1, ready: false, profile: { name: '', age: '', ft: '', inch: '', weight: '', exp: 'some', sports: {}, bigger: false, arms: false, knee: false, flexibility: false, muscle: false, lean: false, mainTrack: null, pains: [], days: 3, minutes: 60, gym: true, dumbbells: true }, goal: { total: 30, every: 5, from: 0, rewards: {}, claimed: [] }, reached: 0, knee: { stage: 1, since: new Date().toISOString() }, run: null, log: [], active: null, addon: null });
 let P, PD, S, step = 0, edit = null, wantEdit = null, by = {}, memoryOnly = false;
 const valid = d => d && d.v === 1 && d.profile && d.profile.sports && d.goal && d.goal.total > 0 && d.goal.every > 0 && Array.isArray(d.log) && d.log.every(l => l && l.date && Array.isArray(l.items));
 function load() { const b = blank(); try { const d = JSON.parse(localStorage.getItem(KEY)); if (valid(d)) return { ...b, ...d, profile: { ...b.profile, ...d.profile }, goal: { ...b.goal, ...d.goal } }; } catch { } return b; }
@@ -69,6 +69,7 @@ const openSession = () => { if (inSession()) cur = ses()?.cur || 0; };
 function tidy(d) {
   if (d.active?.workoutId === 'knee-care') { d.addon ||= d.active; d.active = null; }
   for (const k of ['active', 'addon']) if (d[k] && !d[k].items?.every(i => by[i.ex])) d[k] = null;
+  WT.yogaToSport(d.profile);
   if (d.profile.bigger) d.profile.hadBigger = true; // new people pick "Build muscle" instead
   return d;
 }
