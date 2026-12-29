@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "emergency": "Stop and call 911 or your local emergency number if you have chest pain or pressure, faint or nearly faint, or have trouble breathing that doesn't ease with rest.",
  "sharp": "Sharp or worsening pain at any score means you stop that exercise. If it keeps happening, see a physio or doctor.",
  "disclaimer": "This app can't tell you what is causing pain. It adjusts your workout and tells you when to get help.",
@@ -608,7 +608,151 @@
    "ankle",
    "elbow",
    "wrist"
-  ]
+  ],
+  "run": [
+   "knee",
+   "back",
+   "hip",
+   "ankle"
+  ],
+  "cardio": [
+   "knee",
+   "hip",
+   "ankle"
+  ],
+  "goblet-squat": [
+   "knee",
+   "back",
+   "hip",
+   "ankle",
+   "elbow",
+   "wrist"
+  ],
+  "back-squat": [
+   "knee",
+   "shoulder",
+   "back",
+   "hip",
+   "ankle",
+   "wrist",
+   "neck"
+  ],
+  "bench-press": [
+   "shoulder",
+   "elbow",
+   "wrist"
+  ],
+  "incline-dumbbell-press": [
+   "shoulder",
+   "elbow",
+   "wrist"
+  ],
+  "leg-curl": [
+   "knee"
+  ],
+  "reverse-lunge": [
+   "knee",
+   "hip",
+   "ankle",
+   "wrist"
+  ],
+  "push-up": [
+   "shoulder",
+   "elbow",
+   "wrist"
+  ],
+  "plank": [
+   "shoulder",
+   "back",
+   "elbow",
+   "neck"
+  ],
+  "side-plank": [
+   "shoulder",
+   "back",
+   "hip",
+   "elbow",
+   "neck"
+  ],
+  "bird-dog": [
+   "knee",
+   "shoulder",
+   "back",
+   "wrist"
+  ],
+  "bent-knee-calf-raise": [
+   "knee",
+   "ankle",
+   "wrist"
+  ],
+  "downward-dog": [
+   "shoulder",
+   "back",
+   "ankle",
+   "elbow",
+   "wrist",
+   "neck"
+  ],
+  "standing-forward-fold": [
+   "knee",
+   "back",
+   "hip",
+   "neck"
+  ],
+  "warrior-one": [
+   "knee",
+   "shoulder",
+   "back",
+   "hip",
+   "ankle",
+   "neck"
+  ],
+  "warrior-two": [
+   "knee",
+   "shoulder",
+   "hip",
+   "ankle"
+  ],
+  "triangle-pose": [
+   "knee",
+   "shoulder",
+   "back",
+   "hip",
+   "ankle",
+   "neck"
+  ],
+  "tree-pose": [
+   "knee",
+   "hip",
+   "ankle"
+  ],
+  "chair-pose": [
+   "knee",
+   "shoulder",
+   "back",
+   "hip",
+   "ankle"
+  ],
+  "bridge-pose": [
+   "knee",
+   "back",
+   "hip",
+   "neck"
+  ],
+  "seated-twist": [
+   "knee",
+   "back",
+   "hip",
+   "neck"
+  ],
+  "cobra": [
+   "shoulder",
+   "back",
+   "elbow",
+   "wrist",
+   "neck"
+  ],
+  "rest-pose": []
  },
  "gentle": {
   "knee": [
@@ -627,7 +771,15 @@
    "strap-hamstring-stretch",
    "figure-four",
    "butterfly",
-   "wall-calf-stretch"
+   "wall-calf-stretch",
+   "cardio",
+   "leg-curl",
+   "bent-knee-calf-raise",
+   "standing-forward-fold",
+   "triangle-pose",
+   "tree-pose",
+   "bridge-pose",
+   "seated-twist"
   ],
   "shoulder": [
    "cable-row",
@@ -643,7 +795,15 @@
    "sphinx",
    "pigeon",
    "half-split",
-   "side-lying-quad-stretch"
+   "side-lying-quad-stretch",
+   "back-squat",
+   "plank",
+   "bird-dog",
+   "warrior-one",
+   "warrior-two",
+   "triangle-pose",
+   "chair-pose",
+   "cobra"
   ],
   "back": [
    "couch-stretch",
@@ -664,7 +824,16 @@
    "figure-four",
    "pigeon",
    "butterfly",
-   "deep-squat-hold"
+   "deep-squat-hold",
+   "run",
+   "goblet-squat",
+   "plank",
+   "side-plank",
+   "bird-dog",
+   "downward-dog",
+   "warrior-one",
+   "chair-pose",
+   "bridge-pose"
   ],
   "hip": [
    "backward-walk",
@@ -679,7 +848,14 @@
    "half-split",
    "side-lying-quad-stretch",
    "figure-four",
-   "childs-pose"
+   "childs-pose",
+   "cardio",
+   "side-plank",
+   "standing-forward-fold",
+   "tree-pose",
+   "chair-pose",
+   "bridge-pose",
+   "seated-twist"
   ],
   "ankle": [
    "backward-walk",
@@ -695,7 +871,13 @@
    "pigeon",
    "lunge-rotation",
    "half-kneeling-hip-flexor",
-   "half-split"
+   "half-split",
+   "cardio",
+   "goblet-squat",
+   "back-squat",
+   "downward-dog",
+   "triangle-pose",
+   "chair-pose"
   ],
   "elbow": [
    "cable-row",
@@ -712,7 +894,13 @@
    "cat-cow",
    "towel-shoulder-pass",
    "wall-chest-stretch",
-   "lunge-rotation"
+   "lunge-rotation",
+   "goblet-squat",
+   "bench-press",
+   "incline-dumbbell-press",
+   "push-up",
+   "downward-dog",
+   "cobra"
   ],
   "wrist": [
    "lat-pulldown",
@@ -734,7 +922,13 @@
    "medball-rotation-throw",
    "half-split",
    "pigeon",
-   "towel-shoulder-pass"
+   "towel-shoulder-pass",
+   "goblet-squat",
+   "back-squat",
+   "bench-press",
+   "incline-dumbbell-press",
+   "reverse-lunge",
+   "bent-knee-calf-raise"
   ],
   "neck": [
    "lat-pulldown",
@@ -745,7 +939,16 @@
    "cat-cow",
    "open-book",
    "sphinx",
-   "towel-shoulder-pass"
+   "towel-shoulder-pass",
+   "back-squat",
+   "plank",
+   "side-plank",
+   "downward-dog",
+   "standing-forward-fold",
+   "warrior-one",
+   "triangle-pose",
+   "seated-twist",
+   "cobra"
   ]
  },
  "swaps": {
@@ -782,7 +985,23 @@
    "wall-calf-stretch": null,
    "childs-pose": "towel-shoulder-pass",
    "deep-squat-hold": "wall-ankle-rock",
-   "lunge-rotation": "open-book"
+   "lunge-rotation": "open-book",
+   "run": "cardio",
+   "cardio": null,
+   "goblet-squat": "wall-sit",
+   "back-squat": "wall-sit",
+   "leg-curl": "single-leg-glute-bridge",
+   "reverse-lunge": "single-leg-glute-bridge",
+   "bird-dog": "dead-bug",
+   "bent-knee-calf-raise": "standing-calf-raise",
+   "standing-forward-fold": "strap-hamstring-stretch",
+   "warrior-one": "bridge-pose",
+   "warrior-two": "bridge-pose",
+   "triangle-pose": "bridge-pose",
+   "tree-pose": "bridge-pose",
+   "chair-pose": "bridge-pose",
+   "bridge-pose": null,
+   "seated-twist": "open-book"
   },
   "shoulder": {
    "lat-pulldown": "cable-row",
@@ -813,7 +1032,20 @@
    "lunge-rotation": "half-kneeling-hip-flexor",
    "pigeon": "figure-four",
    "half-split": "strap-hamstring-stretch",
-   "side-lying-quad-stretch": "half-kneeling-hip-flexor"
+   "side-lying-quad-stretch": "half-kneeling-hip-flexor",
+   "back-squat": "goblet-squat",
+   "bench-press": "dumbbell-floor-press",
+   "incline-dumbbell-press": "dumbbell-floor-press",
+   "push-up": "incline-push-up",
+   "plank": "dead-bug",
+   "side-plank": "dead-bug",
+   "bird-dog": "dead-bug",
+   "downward-dog": "standing-forward-fold",
+   "warrior-one": "warrior-two",
+   "warrior-two": null,
+   "triangle-pose": "warrior-two",
+   "chair-pose": "warrior-two",
+   "cobra": "sphinx"
   },
   "back": {
    "couch-stretch": "hip-90-90",
@@ -843,7 +1075,21 @@
    "childs-pose": "cat-cow",
    "sphinx": "cat-cow",
    "deep-squat-hold": "wall-ankle-rock",
-   "lunge-rotation": "open-book"
+   "lunge-rotation": "open-book",
+   "run": "cardio",
+   "goblet-squat": "wall-sit",
+   "back-squat": "wall-sit",
+   "plank": "dead-bug",
+   "side-plank": "dead-bug",
+   "bird-dog": "dead-bug",
+   "downward-dog": "cat-cow",
+   "standing-forward-fold": "strap-hamstring-stretch",
+   "warrior-one": "warrior-two",
+   "triangle-pose": "cat-cow",
+   "chair-pose": "bridge-pose",
+   "bridge-pose": null,
+   "seated-twist": "open-book",
+   "cobra": "cat-cow"
   },
   "hip": {
    "backward-walk": null,
@@ -876,7 +1122,21 @@
    "butterfly": null,
    "childs-pose": "cat-cow",
    "deep-squat-hold": "wall-ankle-rock",
-   "lunge-rotation": "open-book"
+   "lunge-rotation": "open-book",
+   "run": "cardio",
+   "cardio": null,
+   "goblet-squat": "wall-sit",
+   "back-squat": "wall-sit",
+   "reverse-lunge": "single-leg-glute-bridge",
+   "side-plank": "dead-bug",
+   "standing-forward-fold": "strap-hamstring-stretch",
+   "warrior-one": "bridge-pose",
+   "warrior-two": "bridge-pose",
+   "triangle-pose": "bridge-pose",
+   "tree-pose": "bridge-pose",
+   "chair-pose": "bridge-pose",
+   "bridge-pose": null,
+   "seated-twist": "open-book"
   },
   "ankle": {
    "backward-walk": null,
@@ -900,7 +1160,19 @@
    "pigeon": "figure-four",
    "lunge-rotation": "open-book",
    "half-kneeling-hip-flexor": "side-lying-quad-stretch",
-   "half-split": "strap-hamstring-stretch"
+   "half-split": "strap-hamstring-stretch",
+   "run": "cardio",
+   "cardio": null,
+   "goblet-squat": "wall-sit",
+   "back-squat": "wall-sit",
+   "reverse-lunge": "wall-sit",
+   "bent-knee-calf-raise": "tibialis-raise",
+   "downward-dog": "standing-forward-fold",
+   "warrior-one": "bridge-pose",
+   "warrior-two": "bridge-pose",
+   "triangle-pose": "bridge-pose",
+   "tree-pose": "bridge-pose",
+   "chair-pose": "bridge-pose"
   },
   "elbow": {
    "lat-pulldown": "cable-row",
@@ -926,7 +1198,15 @@
    "sphinx": "cat-cow",
    "towel-shoulder-pass": null,
    "wall-chest-stretch": null,
-   "lunge-rotation": "half-kneeling-hip-flexor"
+   "lunge-rotation": "half-kneeling-hip-flexor",
+   "goblet-squat": null,
+   "bench-press": "dumbbell-floor-press",
+   "incline-dumbbell-press": "dumbbell-floor-press",
+   "push-up": "incline-push-up",
+   "plank": "dead-bug",
+   "side-plank": "dead-bug",
+   "downward-dog": "standing-forward-fold",
+   "cobra": "cat-cow"
   },
   "wrist": {
    "lat-pulldown": null,
@@ -955,7 +1235,17 @@
    "lunge-rotation": "half-kneeling-hip-flexor",
    "half-split": "strap-hamstring-stretch",
    "pigeon": "figure-four",
-   "towel-shoulder-pass": null
+   "towel-shoulder-pass": null,
+   "goblet-squat": null,
+   "back-squat": "goblet-squat",
+   "bench-press": "dumbbell-floor-press",
+   "incline-dumbbell-press": "dumbbell-floor-press",
+   "reverse-lunge": null,
+   "push-up": "dumbbell-floor-press",
+   "bird-dog": "dead-bug",
+   "downward-dog": "standing-forward-fold",
+   "cobra": "sphinx",
+   "bent-knee-calf-raise": null
   },
   "neck": {
    "lat-pulldown": "cable-row",
@@ -970,7 +1260,17 @@
    "cat-cow": "open-book",
    "open-book": null,
    "sphinx": null,
-   "towel-shoulder-pass": null
+   "towel-shoulder-pass": null,
+   "back-squat": "goblet-squat",
+   "plank": "dead-bug",
+   "side-plank": "dead-bug",
+   "downward-dog": "standing-forward-fold",
+   "standing-forward-fold": "strap-hamstring-stretch",
+   "warrior-one": "warrior-two",
+   "triangle-pose": "warrior-two",
+   "bridge-pose": "single-leg-glute-bridge",
+   "seated-twist": "open-book",
+   "cobra": "sphinx"
   }
  },
  "homeSwaps": {
@@ -1002,7 +1302,21 @@
    "wall-calf-stretch": null,
    "childs-pose": "towel-shoulder-pass",
    "deep-squat-hold": "wall-ankle-rock",
-   "lunge-rotation": "open-book"
+   "lunge-rotation": "open-book",
+   "run": "cardio",
+   "cardio": null,
+   "goblet-squat": "wall-sit",
+   "reverse-lunge": "single-leg-glute-bridge",
+   "bird-dog": "dead-bug",
+   "bent-knee-calf-raise": "standing-calf-raise",
+   "standing-forward-fold": "strap-hamstring-stretch",
+   "warrior-one": "bridge-pose",
+   "warrior-two": "bridge-pose",
+   "triangle-pose": "bridge-pose",
+   "tree-pose": "bridge-pose",
+   "chair-pose": "bridge-pose",
+   "bridge-pose": null,
+   "seated-twist": "open-book"
   },
   "shoulder": {
    "one-arm-row": null,
@@ -1023,7 +1337,17 @@
    "lunge-rotation": "half-kneeling-hip-flexor",
    "pigeon": "figure-four",
    "half-split": "strap-hamstring-stretch",
-   "side-lying-quad-stretch": "half-kneeling-hip-flexor"
+   "side-lying-quad-stretch": "half-kneeling-hip-flexor",
+   "push-up": "incline-push-up",
+   "plank": "dead-bug",
+   "side-plank": "dead-bug",
+   "bird-dog": "dead-bug",
+   "downward-dog": "standing-forward-fold",
+   "warrior-one": "warrior-two",
+   "warrior-two": null,
+   "triangle-pose": "warrior-two",
+   "chair-pose": "warrior-two",
+   "cobra": "sphinx"
   },
   "back": {
    "couch-stretch": "hip-90-90",
@@ -1047,7 +1371,20 @@
    "childs-pose": "cat-cow",
    "sphinx": "cat-cow",
    "deep-squat-hold": "wall-ankle-rock",
-   "lunge-rotation": "open-book"
+   "lunge-rotation": "open-book",
+   "run": "cardio",
+   "goblet-squat": "wall-sit",
+   "plank": "dead-bug",
+   "side-plank": "dead-bug",
+   "bird-dog": "dead-bug",
+   "downward-dog": "cat-cow",
+   "standing-forward-fold": "strap-hamstring-stretch",
+   "warrior-one": "warrior-two",
+   "triangle-pose": "cat-cow",
+   "chair-pose": "bridge-pose",
+   "bridge-pose": null,
+   "seated-twist": "open-book",
+   "cobra": "cat-cow"
   },
   "hip": {
    "backward-walk": null,
@@ -1075,7 +1412,20 @@
    "butterfly": null,
    "childs-pose": "cat-cow",
    "deep-squat-hold": "wall-ankle-rock",
-   "lunge-rotation": "open-book"
+   "lunge-rotation": "open-book",
+   "run": "cardio",
+   "cardio": null,
+   "goblet-squat": "wall-sit",
+   "reverse-lunge": "single-leg-glute-bridge",
+   "side-plank": "dead-bug",
+   "standing-forward-fold": "strap-hamstring-stretch",
+   "warrior-one": "bridge-pose",
+   "warrior-two": "bridge-pose",
+   "triangle-pose": "bridge-pose",
+   "tree-pose": "bridge-pose",
+   "chair-pose": "bridge-pose",
+   "bridge-pose": null,
+   "seated-twist": "open-book"
   },
   "ankle": {
    "backward-walk": null,
@@ -1097,7 +1447,18 @@
    "pigeon": "figure-four",
    "lunge-rotation": "open-book",
    "half-kneeling-hip-flexor": "side-lying-quad-stretch",
-   "half-split": "strap-hamstring-stretch"
+   "half-split": "strap-hamstring-stretch",
+   "run": "cardio",
+   "cardio": null,
+   "goblet-squat": "wall-sit",
+   "reverse-lunge": "wall-sit",
+   "bent-knee-calf-raise": "tibialis-raise",
+   "downward-dog": "standing-forward-fold",
+   "warrior-one": "bridge-pose",
+   "warrior-two": "bridge-pose",
+   "triangle-pose": "bridge-pose",
+   "tree-pose": "bridge-pose",
+   "chair-pose": "bridge-pose"
   },
   "elbow": {
    "one-arm-row": null,
@@ -1112,7 +1473,13 @@
    "sphinx": "cat-cow",
    "towel-shoulder-pass": null,
    "wall-chest-stretch": null,
-   "lunge-rotation": "half-kneeling-hip-flexor"
+   "lunge-rotation": "half-kneeling-hip-flexor",
+   "goblet-squat": null,
+   "push-up": "incline-push-up",
+   "plank": "dead-bug",
+   "side-plank": "dead-bug",
+   "downward-dog": "standing-forward-fold",
+   "cobra": "cat-cow"
   },
   "wrist": {
    "one-arm-row": null,
@@ -1129,7 +1496,14 @@
    "lunge-rotation": "half-kneeling-hip-flexor",
    "half-split": "strap-hamstring-stretch",
    "pigeon": "figure-four",
-   "towel-shoulder-pass": null
+   "towel-shoulder-pass": null,
+   "goblet-squat": null,
+   "reverse-lunge": null,
+   "push-up": "dumbbell-floor-press",
+   "bird-dog": "dead-bug",
+   "downward-dog": "standing-forward-fold",
+   "cobra": "sphinx",
+   "bent-knee-calf-raise": null
   },
   "neck": {
    "dumbbell-shoulder-press": "dumbbell-floor-press",
@@ -1140,7 +1514,16 @@
    "cat-cow": "open-book",
    "open-book": null,
    "sphinx": null,
-   "towel-shoulder-pass": null
+   "towel-shoulder-pass": null,
+   "plank": "dead-bug",
+   "side-plank": "dead-bug",
+   "downward-dog": "standing-forward-fold",
+   "standing-forward-fold": "strap-hamstring-stretch",
+   "warrior-one": "warrior-two",
+   "triangle-pose": "warrior-two",
+   "bridge-pose": "single-leg-glute-bridge",
+   "seated-twist": "open-book",
+   "cobra": "sphinx"
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "sports": [
   {
    "id": "surf",
@@ -8,6 +8,10 @@
   {
    "id": "basketball",
    "name": "Basketball"
+  },
+  {
+   "id": "running",
+   "name": "Running"
   }
  ],
  "goals": [
@@ -30,6 +34,21 @@
    "id": "flexibility",
    "name": "Get more flexible",
    "hint": "Move and reach more easily"
+  },
+  {
+   "id": "muscle",
+   "name": "Build muscle",
+   "hint": "Four gym days that rotate upper and lower body"
+  },
+  {
+   "id": "yoga",
+   "name": "Yoga",
+   "hint": "Strength, balance and calm"
+  },
+  {
+   "id": "lean",
+   "name": "Stay lean",
+   "hint": "Strength plus cardio, with no diet plan"
   }
  ],
  "tracks": [
@@ -46,6 +65,8 @@
     2,
     3
    ],
+   "needs": "gym",
+   "homeStandIn": "home-dumbbells",
    "for": [
     "surf",
     "basketball",
@@ -54,8 +75,1332 @@
    ]
   },
   {
+   "id": "running",
+   "name": "Running",
+   "rotation": [
+    "run-one",
+    "runner-strength-a",
+    "run-two",
+    "runner-strength-b",
+    "run-three"
+   ],
+   "addon": "run-short",
+   "perWeek": [
+    4,
+    5
+   ],
+   "needs": "home",
+   "homeStandIn": null,
+   "for": [
+    "running"
+   ],
+   "tips": [
+    "Leave a day between runs when you can. Strength can go on the days between.",
+    "Run slowly enough to talk. Most new runners go too fast.",
+    "Short on time? Keep the three runs and do one strength session.",
+    "Repeat a level as often as you like."
+   ],
+   "stop": "Stop running and walk home if pain is sharp, makes you limp or gets worse as you go.",
+   "longestRunRule": "Keep any single run within about 10% of your longest run in the last 30 days.",
+   "startAt": [
+    {
+     "question": "I'm new to running, or coming back after a break",
+     "level": 0
+    },
+    {
+     "question": "I can run for 10 minutes without stopping",
+     "level": 7
+    },
+    {
+     "question": "I already run for 30 minutes, three times a week",
+     "level": 12
+    }
+   ],
+   "askFirst": [
+    {
+     "id": "heart-long-gap",
+     "question": "You have a heart condition, get chest pain or faint, or a doctor has told you to limit exercise",
+     "advice": "Talk to your doctor before you start running."
+    }
+   ],
+   "levels": [
+    {
+     "name": "Run 1 min, walk 2",
+     "minRuns": 3,
+     "runs": {
+      "run-one": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 8,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 60
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-two": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 8,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 60
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-three": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 8,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 60
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ]
+     }
+    },
+    {
+     "name": "Run 1.5 min, walk 2",
+     "minRuns": 3,
+     "runs": {
+      "run-one": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 7,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 90
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-two": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 7,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 90
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-three": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 7,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 90
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ]
+     }
+    },
+    {
+     "name": "Run 2 min, walk 2",
+     "minRuns": 3,
+     "runs": {
+      "run-one": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 6,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 120
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-two": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 6,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 120
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-three": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 6,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 120
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ]
+     }
+    },
+    {
+     "name": "Run 3 min, walk 2",
+     "minRuns": 3,
+     "runs": {
+      "run-one": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 5,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 180
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-two": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 5,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 180
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-three": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 5,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 180
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ]
+     }
+    },
+    {
+     "name": "Run 4 min, walk 2",
+     "minRuns": 3,
+     "runs": {
+      "run-one": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 4,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 240
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-two": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 4,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 240
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-three": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 4,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 240
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ]
+     }
+    },
+    {
+     "name": "Run 5 min, walk 2",
+     "minRuns": 3,
+     "runs": {
+      "run-one": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 4,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 300
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-two": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 4,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 300
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-three": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 4,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 300
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ]
+     }
+    },
+    {
+     "name": "Run 7 min, walk 2",
+     "minRuns": 3,
+     "runs": {
+      "run-one": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 3,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 420
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-two": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 3,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 420
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-three": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 3,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 420
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ]
+     }
+    },
+    {
+     "name": "Run 8 min, walk 2",
+     "minRuns": 3,
+     "runs": {
+      "run-one": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 3,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 480
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-two": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 3,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 480
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-three": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 3,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 480
+         },
+         {
+          "kind": "walk",
+          "seconds": 120
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ]
+     }
+    },
+    {
+     "name": "Run 12 min, walk 1.5",
+     "minRuns": 3,
+     "runs": {
+      "run-one": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 2,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 720
+         },
+         {
+          "kind": "walk",
+          "seconds": 90
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-two": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 2,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 720
+         },
+         {
+          "kind": "walk",
+          "seconds": 90
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-three": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 2,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 720
+         },
+         {
+          "kind": "walk",
+          "seconds": 90
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ]
+     }
+    },
+    {
+     "name": "Run 14 min, walk 1",
+     "minRuns": 3,
+     "runs": {
+      "run-one": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 2,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 840
+         },
+         {
+          "kind": "walk",
+          "seconds": 60
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-two": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 2,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 840
+         },
+         {
+          "kind": "walk",
+          "seconds": 60
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-three": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "repeat": 2,
+        "of": [
+         {
+          "kind": "easy",
+          "seconds": 840
+         },
+         {
+          "kind": "walk",
+          "seconds": 60
+         }
+        ]
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ]
+     }
+    },
+    {
+     "name": "Run 28 min",
+     "minRuns": 3,
+     "runs": {
+      "run-one": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "kind": "easy",
+        "seconds": 1680
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-two": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "kind": "easy",
+        "seconds": 1680
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-three": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "kind": "easy",
+        "seconds": 1680
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ]
+     }
+    },
+    {
+     "name": "Run 30 min",
+     "minRuns": 3,
+     "runs": {
+      "run-one": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "kind": "easy",
+        "seconds": 1800
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-two": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "kind": "easy",
+        "seconds": 1800
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-three": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "kind": "easy",
+        "seconds": 1800
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ]
+     }
+    },
+    {
+     "name": "Longest run 33 min",
+     "minRuns": 6,
+     "runs": {
+      "run-one": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "kind": "easy",
+        "seconds": 1800
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-two": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "kind": "easy",
+        "seconds": 600
+       },
+       {
+        "repeat": 5,
+        "of": [
+         {
+          "kind": "fast",
+          "seconds": 60
+         },
+         {
+          "kind": "easy",
+          "seconds": 90
+         }
+        ]
+       },
+       {
+        "kind": "easy",
+        "seconds": 300
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-three": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "kind": "easy",
+        "seconds": 1980
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ]
+     }
+    },
+    {
+     "name": "Longest run 36 min",
+     "minRuns": 6,
+     "runs": {
+      "run-one": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "kind": "easy",
+        "seconds": 1800
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-two": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "kind": "easy",
+        "seconds": 600
+       },
+       {
+        "repeat": 6,
+        "of": [
+         {
+          "kind": "fast",
+          "seconds": 60
+         },
+         {
+          "kind": "easy",
+          "seconds": 90
+         }
+        ]
+       },
+       {
+        "kind": "easy",
+        "seconds": 300
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-three": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "kind": "easy",
+        "seconds": 2160
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ]
+     }
+    },
+    {
+     "name": "Longest run 39 min",
+     "minRuns": 6,
+     "runs": {
+      "run-one": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "kind": "easy",
+        "seconds": 1800
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-two": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "kind": "easy",
+        "seconds": 600
+       },
+       {
+        "repeat": 6,
+        "of": [
+         {
+          "kind": "fast",
+          "seconds": 60
+         },
+         {
+          "kind": "easy",
+          "seconds": 90
+         }
+        ]
+       },
+       {
+        "kind": "easy",
+        "seconds": 300
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-three": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "kind": "easy",
+        "seconds": 2340
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ]
+     }
+    },
+    {
+     "name": "Longest run 42 min",
+     "minRuns": 6,
+     "runs": {
+      "run-one": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "kind": "easy",
+        "seconds": 1800
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-two": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "kind": "easy",
+        "seconds": 600
+       },
+       {
+        "repeat": 7,
+        "of": [
+         {
+          "kind": "fast",
+          "seconds": 60
+         },
+         {
+          "kind": "easy",
+          "seconds": 90
+         }
+        ]
+       },
+       {
+        "kind": "easy",
+        "seconds": 300
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-three": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "kind": "easy",
+        "seconds": 2520
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ]
+     }
+    },
+    {
+     "name": "Longest run 45 min",
+     "minRuns": 6,
+     "runs": {
+      "run-one": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "kind": "easy",
+        "seconds": 1800
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-two": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "kind": "easy",
+        "seconds": 600
+       },
+       {
+        "repeat": 8,
+        "of": [
+         {
+          "kind": "fast",
+          "seconds": 60
+         },
+         {
+          "kind": "easy",
+          "seconds": 90
+         }
+        ]
+       },
+       {
+        "kind": "easy",
+        "seconds": 300
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ],
+      "run-three": [
+       {
+        "kind": "walk",
+        "seconds": 300
+       },
+       {
+        "kind": "easy",
+        "seconds": 2700
+       },
+       {
+        "kind": "walk",
+        "seconds": 300
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "muscle",
+   "name": "Build muscle",
+   "rotation": [
+    "muscle-upper-a",
+    "muscle-lower-a",
+    "muscle-upper-b",
+    "muscle-lower-b"
+   ],
+   "addon": "muscle-arms-shoulders",
+   "perWeek": [
+    3,
+    4
+   ],
+   "needs": "gym",
+   "homeStandIn": "home-dumbbells",
+   "for": [
+    "muscle"
+   ],
+   "tips": [
+    "Do one or two lighter warm-up sets before your first big lift.",
+    "Stop most sets with one to three good reps left. You don't need to go to failure.",
+    "Add weight when every set reaches the top of its rep range.",
+    "Sleep and enough food, protein included, matter as much as the lifting."
+   ],
+   "stop": "Stop a lift if you feel sharp pain, and set the safety bars for squats and bench press."
+  },
+  {
+   "id": "lean",
+   "name": "Stay lean",
+   "rotation": [
+    "lean-circuit-a",
+    "lean-steady",
+    "lean-circuit-b",
+    "lean-intervals"
+   ],
+   "addon": "lean-finisher",
+   "perWeek": [
+    3,
+    4
+   ],
+   "needs": "home",
+   "homeStandIn": null,
+   "for": [
+    "lean"
+   ],
+   "tips": [
+    "Lift with effort. Strength work helps you keep muscle.",
+    "Steady cardio and intervals work about equally well, so do the one you enjoy.",
+    "Everyday walking counts too.",
+    "Judge progress by how you feel and what you can do, not only by the scale."
+   ],
+   "stop": "Stop if you feel dizzy, sick or get sharp pain.",
+   "askFirst": [
+    {
+     "id": "talk-first",
+     "question": "You're pregnant, under 18, or have had an eating disorder",
+     "advice": "Talk to a doctor before you start this plan. Building strength or flexibility may be a better goal for now."
+    },
+    {
+     "id": "heart",
+     "question": "You have a heart condition, get chest pain or faint, or a doctor has told you to limit exercise",
+     "advice": "Talk to your doctor before you start, especially before the intervals."
+    }
+   ]
+  },
+  {
+   "id": "yoga",
+   "name": "Yoga",
+   "rotation": [
+    "yoga-ground",
+    "yoga-strong",
+    "yoga-balance"
+   ],
+   "addon": "yoga-wind-down",
+   "perWeek": [
+    2,
+    4
+   ],
+   "needs": "home",
+   "homeStandIn": null,
+   "for": [
+    "yoga"
+   ],
+   "tips": [
+    "Move with your breath, and never hold it.",
+    "A pose should feel like effort or a mild stretch, not pain.",
+    "Use a wall, a cushion or books to make a pose easier.",
+    "If you're new, a class or two with a teacher helps you learn the shapes."
+   ],
+   "stop": "Come out of a pose if you feel sharp pain, dizziness, tingling or numbness.",
+   "askFirst": [
+    {
+     "id": "yoga-health",
+     "question": "You're pregnant, or have glaucoma, severe high blood pressure, balance problems or a back condition",
+     "advice": "Ask your doctor first, and look for a teacher who can adapt the poses for you."
+    }
+   ]
+  },
+  {
    "id": "flexibility",
    "name": "Flexibility",
+   "needs": "home",
+   "homeStandIn": null,
    "rotation": [
     "flex-hips-legs",
     "flex-shoulders-spine",
@@ -263,13 +1608,19 @@
     "surf",
     "basketball",
     "knee",
-    "flexibility"
+    "flexibility",
+    "running",
+    "lean",
+    "size"
    ],
    "why": {
     "surf": "Looser ankles help you stay low over the board.",
     "basketball": "Ankle bend helps you load and land your shot evenly.",
     "knee": "When your ankle bends well, your knee has less to make up for.",
-    "flexibility": "Ankles that bend well make squatting and stairs easier."
+    "flexibility": "Ankles that bend well make squatting and stairs easier.",
+    "running": "Good ankle bend helps you land and push off smoothly.",
+    "lean": "It gets your ankles ready to squat.",
+    "physique": "Better ankle bend lets you squat deeper with control."
    },
    "cues": [
     "Stand facing a wall with one foot a few inches back",
@@ -307,11 +1658,15 @@
    "focus": [
     "mobility",
     "surf",
-    "flexibility"
+    "flexibility",
+    "running",
+    "size"
    ],
    "why": {
     "surf": "Hips that rotate freely make it easier to bring your front foot through on the pop-up and to turn.",
-    "flexibility": "It helps your hips rotate freely in both directions."
+    "flexibility": "It helps your hips rotate freely in both directions.",
+    "running": "It loosens your hips before you load them.",
+    "physique": "It loosens your hips before heavy leg work."
    },
    "cues": [
     "Sit with both knees bent about 90 degrees, feet wide",
@@ -621,11 +1976,13 @@
    "focus": [
     "surf",
     "size",
-    "arms"
+    "arms",
+    "lean"
    ],
    "why": {
     "surf": "Pulling one arm at a time matches the way you paddle.",
-    "physique": "It builds your lats and arms with just a dumbbell."
+    "physique": "It builds your lats and arms with just a dumbbell.",
+    "lean": "It trains your back and arms to balance all the pushing."
    },
    "cues": [
     "Put one hand and the same knee on a bench or chair",
@@ -931,11 +2288,13 @@
    "focus": [
     "size",
     "arms",
-    "basketball"
+    "basketball",
+    "lean"
    ],
    "why": {
     "basketball": "Stronger shoulders help you keep the same shot form when you are tired.",
-    "physique": "It builds your shoulders and triceps."
+    "physique": "It builds your shoulders and triceps.",
+    "lean": "It adds overhead strength to a full-body session."
    },
    "cues": [
     "Sit tall with dumbbells at shoulder height",
@@ -1287,7 +2646,8 @@
    "why": {
     "surf": "It builds the hips and hamstrings that hold you in a low stance.",
     "basketball": "Strong hips share the work of jumping and landing.",
-    "knee": "It trains your legs hard with only a small knee bend."
+    "knee": "It trains your legs hard with only a small knee bend.",
+    "physique": "It builds your hamstrings and glutes."
    },
    "cues": [
     "Stand tall with the bar at your thighs, knees soft",
@@ -1329,12 +2689,14 @@
    "focus": [
     "surf",
     "basketball",
-    "size"
+    "size",
+    "lean"
    ],
    "why": {
     "surf": "It builds the hips and hamstrings that hold you in a low stance.",
     "basketball": "Strong hips share the work of jumping and landing.",
-    "knee": "It trains your legs with only a small knee bend."
+    "knee": "It trains your legs with only a small knee bend.",
+    "lean": "It works the big muscles on the back of your body."
    },
    "cues": [
     "Stand tall with dumbbells at your thighs, knees soft",
@@ -1377,12 +2739,16 @@
    "focus": [
     "surf",
     "basketball",
-    "knee"
+    "knee",
+    "running",
+    "size"
    ],
    "why": {
     "surf": "It trains balance and hip control on one leg.",
     "basketball": "It steadies the leg you push off and land on.",
-    "knee": "Hip control helps keep your knee in line."
+    "knee": "Hip control helps keep your knee in line.",
+    "running": "It builds hip control on one leg, the position you land in on every step.",
+    "physique": "It builds your hamstrings and glutes one side at a time."
    },
    "cues": [
     "Stand on one leg with a soft knee",
@@ -1426,12 +2792,15 @@
     "surf",
     "basketball",
     "knee",
-    "size"
+    "size",
+    "running"
    ],
    "why": {
     "surf": "Strong glutes drive your turns.",
     "basketball": "It builds hip drive for jumping.",
-    "knee": "Hip strengthening is part of the recommended care for pain around the kneecap."
+    "knee": "Hip strengthening is part of the recommended care for pain around the kneecap.",
+    "running": "Strong glutes help push you forward.",
+    "physique": "It builds your glutes with little strain elsewhere."
    },
    "cues": [
     "Rest your upper back on a bench, padded bar on your hips",
@@ -1472,11 +2841,13 @@
    ],
    "focus": [
     "knee",
-    "surf"
+    "surf",
+    "running"
    ],
    "why": {
     "surf": "It builds hip strength you can train anywhere.",
-    "knee": "It strengthens your hip with little load on the front of the knee."
+    "knee": "It strengthens your hip with little load on the front of the knee.",
+    "running": "It strengthens your glutes one side at a time, as running does."
    },
    "cues": [
     "Lie on your back, one foot flat, other leg lifted",
@@ -1936,12 +3307,14 @@
    "focus": [
     "basketball",
     "knee",
-    "mobility"
+    "mobility",
+    "running"
    ],
    "why": {
     "basketball": "Your calves add spring to your shot and jumps.",
     "knee": "Strong calves help absorb landings before they reach your knee.",
-    "physique": "It builds your lower legs."
+    "physique": "It builds your lower legs.",
+    "running": "Your calves take a lot of load when you run, so they need to be strong."
    },
    "cues": [
     "Stand with the balls of your feet on a step",
@@ -2019,10 +3392,14 @@
    ],
    "focus": [
     "core",
-    "surf"
+    "surf",
+    "running",
+    "lean"
    ],
    "why": {
-    "surf": "It trains your trunk to stay firm while your arms and legs move."
+    "surf": "It trains your trunk to stay firm while your arms and legs move.",
+    "running": "It trains your trunk to stay steady while your legs move.",
+    "lean": "It trains your trunk while you catch your breath."
    },
    "cues": [
     "Lie on your back, arms up, knees over hips",
@@ -2142,10 +3519,12 @@
     "spine"
    ],
    "focus": [
-    "flexibility"
+    "flexibility",
+    "yoga"
    ],
    "why": {
-    "flexibility": "It gently moves your whole spine, so it's a good way to loosen up before longer holds."
+    "flexibility": "It gently moves your whole spine, so it's a good way to loosen up before longer holds.",
+    "yoga": "It links your breath to movement and warms up your spine."
    },
    "cues": [
     "Start on your hands and knees",
@@ -2301,10 +3680,12 @@
     "hip flexors"
    ],
    "focus": [
-    "flexibility"
+    "flexibility",
+    "yoga"
    ],
    "why": {
-    "flexibility": "It opens the front of your hips, which stay shortened when you sit for long stretches."
+    "flexibility": "It opens the front of your hips, which stay shortened when you sit for long stretches.",
+    "yoga": "It's a low lunge that opens the front of your hips."
    },
    "cues": [
     "Kneel on one knee, on a cushion or folded towel",
@@ -2384,10 +3765,12 @@
     "hips"
    ],
    "focus": [
-    "flexibility"
+    "flexibility",
+    "yoga"
    ],
    "why": {
-    "flexibility": "It loosens the outside and back of your hips, with your back supported."
+    "flexibility": "It loosens the outside and back of your hips, with your back supported.",
+    "yoga": "It opens your hips while your back rests."
    },
    "cues": [
     "Lie on your back and cross one ankle over the other knee",
@@ -2425,10 +3808,12 @@
     "hips"
    ],
    "focus": [
-    "flexibility"
+    "flexibility",
+    "yoga"
    ],
    "why": {
-    "flexibility": "It's a deeper hip stretch for when figure four feels easy."
+    "flexibility": "It's a deeper hip stretch for when figure four feels easy.",
+    "yoga": "It opens your hips deeply near the end of a session."
    },
    "cues": [
     "From hands and knees, bring one shin forward on the floor",
@@ -2465,10 +3850,12 @@
     "inner thighs"
    ],
    "focus": [
-    "flexibility"
+    "flexibility",
+    "yoga"
    ],
    "why": {
-    "flexibility": "It stretches your inner thighs, which helps with sitting cross-legged and squatting deep."
+    "flexibility": "It stretches your inner thighs, which helps with sitting cross-legged and squatting deep.",
+    "yoga": "It loosens your inner thighs for sitting poses."
    },
    "cues": [
     "Sit tall with the soles of your feet together",
@@ -2548,10 +3935,12 @@
     "shoulders"
    ],
    "focus": [
-    "flexibility"
+    "flexibility",
+    "yoga"
    ],
    "why": {
-    "flexibility": "It stretches your back and the sides of your upper body in a restful position."
+    "flexibility": "It stretches your back and the sides of your upper body in a restful position.",
+    "yoga": "It's a resting pose you can return to at any time."
    },
    "cues": [
     "Start on your hands and knees",
@@ -2714,10 +4103,12 @@
     "chest"
    ],
    "focus": [
-    "flexibility"
+    "flexibility",
+    "size"
    ],
    "why": {
-    "flexibility": "It improves how freely your arms move overhead."
+    "flexibility": "It improves how freely your arms move overhead.",
+    "physique": "It gets your shoulders ready to press."
    },
    "cues": [
     "Hold a towel wide with straight arms",
@@ -2753,10 +4144,12 @@
     "upper back"
    ],
    "focus": [
-    "flexibility"
+    "flexibility",
+    "lean"
    ],
    "why": {
-    "flexibility": "It warms up your hips and upper back in one move."
+    "flexibility": "It warms up your hips and upper back in one move.",
+    "lean": "It warms up your hips and back in one move."
    },
    "cues": [
     "Step into a long lunge, both hands inside the front foot",
@@ -2778,6 +4171,1029 @@
      5,
      6
     ],
+    "rest": 0
+   }
+  },
+  {
+   "id": "run",
+   "name": "Run",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "legs",
+    "heart and lungs"
+   ],
+   "focus": [
+    "running"
+   ],
+   "why": {
+    "running": "This is the main work: regular easy running builds your fitness and gets your legs used to the impact."
+   },
+   "cues": [
+    "Keep easy parts slow enough to talk in full sentences",
+    "Take short, light steps and stay tall",
+    "On fast parts, run quicker but stay in control"
+   ],
+   "mistake": "Running the easy parts too fast.",
+   "type": "run",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": "cardio",
+   "harder": null,
+   "homeSwap": "run",
+   "pose": "Start: standing tall, mid-stride. End: running, one foot landing under the hips, opposite arm forward.",
+   "default": {
+    "sets": 1,
+    "segments": [
+     {
+      "kind": "walk",
+      "seconds": 300
+     },
+     {
+      "repeat": 8,
+      "of": [
+       {
+        "kind": "easy",
+        "seconds": 60
+       },
+       {
+        "kind": "walk",
+        "seconds": 120
+       }
+      ]
+     },
+     {
+      "kind": "walk",
+      "seconds": 300
+     }
+    ],
+    "rest": 0
+   }
+  },
+  {
+   "id": "cardio",
+   "name": "Steady cardio",
+   "equipment": [
+    "bodyweight",
+    "machine"
+   ],
+   "muscles": [
+    "heart and lungs",
+    "legs"
+   ],
+   "focus": [
+    "lean",
+    "running"
+   ],
+   "why": {
+    "lean": "Cardio uses energy and builds fitness, which works well alongside strength training.",
+    "running": "It keeps your fitness up with less impact than running."
+   },
+   "cues": [
+    "Pick a brisk walk, bike, rower, elliptical or swim",
+    "On easy parts, you should be able to talk",
+    "On fast parts, a few words is all you can manage"
+   ],
+   "mistake": "Starting so hard that you have to stop early.",
+   "type": "run",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "cardio",
+   "pose": "Start: standing. End: brisk walking stride, arms swinging.",
+   "default": {
+    "sets": 1,
+    "segments": [
+     {
+      "kind": "walk",
+      "seconds": 300
+     },
+     {
+      "kind": "easy",
+      "seconds": 1800
+     },
+     {
+      "kind": "walk",
+      "seconds": 300
+     }
+    ],
+    "rest": 0
+   }
+  },
+  {
+   "id": "goblet-squat",
+   "name": "Goblet squat",
+   "equipment": [
+    "dumbbell"
+   ],
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "focus": [
+    "lean",
+    "running",
+    "size"
+   ],
+   "why": {
+    "running": "Stronger legs share the work of each stride.",
+    "lean": "It works a lot of muscle at once.",
+    "physique": "It builds your thighs and glutes."
+   },
+   "cues": [
+    "Hold one dumbbell at your chest",
+    "Sit down between your knees",
+    "Go as deep as feels comfortable, then stand"
+   ],
+   "mistake": "Letting your knees cave in or your heels lift.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.15,
+   "increment": 5,
+   "easier": null,
+   "harder": "back-squat",
+   "homeSwap": "goblet-squat",
+   "pose": "Start: standing, dumbbell at the chest. End: thighs level, torso upright.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     10,
+     15
+    ],
+    "rest": 90
+   }
+  },
+  {
+   "id": "back-squat",
+   "name": "Barbell back squat",
+   "equipment": [
+    "barbell"
+   ],
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "focus": [
+    "size"
+   ],
+   "why": {
+    "physique": "It loads your thighs and glutes heavily, which helps them grow."
+   },
+   "cues": [
+    "Rest the bar on your upper back, set the safety bars",
+    "Sit down and slightly back",
+    "Drive up through your whole foot"
+   ],
+   "mistake": "Adding weight before your depth is steady.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.45,
+   "increment": 10,
+   "easier": "goblet-squat",
+   "harder": null,
+   "homeSwap": "goblet-squat",
+   "pose": "Start: standing, bar on the upper back. End: thighs level, back flat.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     6,
+     10
+    ],
+    "rest": 150
+   }
+  },
+  {
+   "id": "bench-press",
+   "name": "Barbell bench press",
+   "equipment": [
+    "barbell",
+    "bench"
+   ],
+   "muscles": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "focus": [
+    "size"
+   ],
+   "why": {
+    "physique": "It lets you load your chest, shoulders and triceps together."
+   },
+   "cues": [
+    "Set your feet and pull your shoulder blades back",
+    "Lower the bar to your mid chest",
+    "Press up until your arms are straight"
+   ],
+   "mistake": "Lifting heavy with no spotter or safety bars.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.5,
+   "increment": 5,
+   "easier": "dumbbell-bench-press",
+   "harder": null,
+   "homeSwap": "dumbbell-floor-press",
+   "pose": "Start: on a bench, bar at mid chest. End: arms straight above the chest.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     6,
+     10
+    ],
+    "rest": 120
+   },
+   "startFrom": {
+    "lift": "bench",
+    "factor": 1.0
+   }
+  },
+  {
+   "id": "incline-dumbbell-press",
+   "name": "Incline dumbbell press",
+   "equipment": [
+    "dumbbell",
+    "bench"
+   ],
+   "muscles": [
+    "chest",
+    "shoulders",
+    "triceps"
+   ],
+   "focus": [
+    "size"
+   ],
+   "why": {
+    "physique": "It puts more of the work on your upper chest and shoulders."
+   },
+   "cues": [
+    "Set the bench to a low incline",
+    "Lower the dumbbells to your upper chest",
+    "Press up and slightly in"
+   ],
+   "mistake": "Setting the bench so steep that it becomes a shoulder press.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.18,
+   "increment": 5,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "dumbbell-floor-press",
+   "pose": "Start: reclined at 30 degrees, dumbbells at the chest. End: arms straight up.",
+   "default": {
+    "sets": 2,
+    "reps": [
+     8,
+     12
+    ],
+    "rest": 90
+   },
+   "startFrom": {
+    "lift": "bench",
+    "factor": 0.3
+   }
+  },
+  {
+   "id": "leg-curl",
+   "name": "Leg curl",
+   "equipment": [
+    "machine"
+   ],
+   "muscles": [
+    "hamstrings"
+   ],
+   "focus": [
+    "size"
+   ],
+   "why": {
+    "physique": "It trains your hamstrings by bending the knee, which deadlifts don't do."
+   },
+   "cues": [
+    "Line your knees up with the machine's pivot",
+    "Pull your heels toward you",
+    "Return slowly"
+   ],
+   "mistake": "Letting the weight drop back.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.3,
+   "increment": 10,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "single-leg-glute-bridge",
+   "pose": "Start: seated in the machine, legs straight. End: heels pulled under the seat.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     10,
+     15
+    ],
+    "rest": 60
+   }
+  },
+  {
+   "id": "reverse-lunge",
+   "name": "Reverse lunge",
+   "equipment": [
+    "dumbbell"
+   ],
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "focus": [
+    "lean",
+    "running",
+    "size"
+   ],
+   "why": {
+    "running": "Running is a series of one-leg landings, and this builds strength one leg at a time.",
+    "lean": "It works your legs and balance together.",
+    "physique": "It builds your thighs and glutes one side at a time."
+   },
+   "cues": [
+    "Stand tall with dumbbells at your sides",
+    "Step back and lower until both knees are bent",
+    "Push through the front foot to stand"
+   ],
+   "mistake": "Pushing off the back foot.",
+   "type": "weight",
+   "perSide": true,
+   "start": 0.09,
+   "increment": 5,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "reverse-lunge",
+   "pose": "Start: standing, dumbbells at the sides. End: one foot back, both knees near 90 degrees.",
+   "default": {
+    "sets": 2,
+    "reps": [
+     8,
+     12
+    ],
+    "rest": 75
+   }
+  },
+  {
+   "id": "push-up",
+   "name": "Push-up",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "focus": [
+    "lean",
+    "size"
+   ],
+   "why": {
+    "lean": "It trains your upper body and trunk with no gear.",
+    "physique": "It adds chest and triceps work anywhere."
+   },
+   "cues": [
+    "Set your hands just wider than your shoulders",
+    "Lower until your chest is near the floor",
+    "Push up with your body in one line"
+   ],
+   "mistake": "Letting your hips sag.",
+   "type": "bodyweight",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": "incline-push-up",
+   "harder": "explosive-push-up",
+   "homeSwap": "push-up",
+   "pose": "Start: straight plank, hands under the shoulders. End: chest near the floor.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     8,
+     15
+    ],
+    "rest": 40
+   }
+  },
+  {
+   "id": "plank",
+   "name": "Plank",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "core"
+   ],
+   "focus": [
+    "lean",
+    "running",
+    "size",
+    "yoga"
+   ],
+   "why": {
+    "running": "A steady trunk helps you hold your form when you tire.",
+    "lean": "It trains your trunk to stay firm while the rest of you works.",
+    "yoga": "It builds the strength to move between poses with control.",
+    "physique": "It trains your trunk to brace under heavy lifts."
+   },
+   "cues": [
+    "Rest on your forearms, elbows under shoulders",
+    "Squeeze your glutes and brace your belly",
+    "Breathe and keep one straight line"
+   ],
+   "mistake": "Holding longer with sagging hips.",
+   "type": "time",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "plank",
+   "pose": "Start and end: on forearms, body straight from head to heels.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "keep"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 30,
+    "rest": 30
+   }
+  },
+  {
+   "id": "side-plank",
+   "name": "Side plank",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "core",
+    "hips"
+   ],
+   "focus": [
+    "running",
+    "size"
+   ],
+   "why": {
+    "running": "Hip and core training before runs cut injuries among new runners in a large trial.",
+    "physique": "It trains the sides of your trunk."
+   },
+   "cues": [
+    "Lie on your side, elbow under your shoulder",
+    "Lift your hips into a straight line",
+    "Bend your knees if it's too hard"
+   ],
+   "mistake": "Letting your hips drop or roll back.",
+   "type": "time",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "side-plank",
+   "pose": "Start and end: on one forearm, feet stacked, body straight.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "keep"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 20,
+    "rest": 30
+   }
+  },
+  {
+   "id": "bird-dog",
+   "name": "Bird dog",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "core",
+    "glutes"
+   ],
+   "focus": [
+    "running"
+   ],
+   "why": {
+    "running": "It trains your hips and trunk to stay level as your arms and legs move."
+   },
+   "cues": [
+    "Start on your hands and knees",
+    "Reach one arm and the opposite leg out",
+    "Pause without tipping, then switch"
+   ],
+   "mistake": "Lifting the leg so high that your back arches.",
+   "type": "bodyweight",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "bird-dog",
+   "pose": "Start: hands and knees. End: opposite arm and leg level with the back.",
+   "default": {
+    "sets": 2,
+    "reps": [
+     8,
+     10
+    ],
+    "rest": 20
+   }
+  },
+  {
+   "id": "bent-knee-calf-raise",
+   "name": "Bent-knee calf raise",
+   "equipment": [
+    "dumbbell"
+   ],
+   "muscles": [
+    "calves"
+   ],
+   "focus": [
+    "running"
+   ],
+   "why": {
+    "running": "It targets the deep calf muscle that works hard in every running step."
+   },
+   "cues": [
+    "Hold dumbbells and bend your knees a little",
+    "Rise onto your toes without straightening your knees",
+    "Lower slowly"
+   ],
+   "mistake": "Straightening your knees to help.",
+   "type": "weight",
+   "perSide": false,
+   "start": 0.09,
+   "increment": 5,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "bent-knee-calf-raise",
+   "pose": "Start: knees bent 30 degrees, heels down. End: heels high, same knee bend.",
+   "default": {
+    "sets": 3,
+    "reps": [
+     10,
+     15
+    ],
+    "rest": 45
+   }
+  },
+  {
+   "id": "downward-dog",
+   "name": "Downward dog",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "hamstrings",
+    "calves",
+    "shoulders"
+   ],
+   "focus": [
+    "yoga"
+   ],
+   "why": {
+    "yoga": "It stretches the backs of your legs while your shoulders hold you up."
+   },
+   "cues": [
+    "From hands and knees, lift your hips high",
+    "Press the floor away and lengthen your back",
+    "Bend your knees as much as you need"
+   ],
+   "mistake": "Forcing your heels down with a rounded back.",
+   "type": "time",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "downward-dog",
+   "pose": "Start: hands and knees. End: hips high, arms and legs straight, inverted V.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "keep"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 30,
+    "rest": 10
+   }
+  },
+  {
+   "id": "standing-forward-fold",
+   "name": "Standing forward fold",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "hamstrings",
+    "back"
+   ],
+   "focus": [
+    "yoga"
+   ],
+   "why": {
+    "yoga": "It lengthens the backs of your legs and gives you a moment to slow down."
+   },
+   "cues": [
+    "Stand with your feet hip width",
+    "Fold from your hips with soft knees",
+    "Let your head and arms hang, then roll up slowly"
+   ],
+   "mistake": "Locking your knees, or standing up fast.",
+   "type": "time",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "standing-forward-fold",
+   "pose": "Start: standing. End: folded at the hips, hands toward the floor, soft knees.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "keep"
+   },
+   "default": {
+    "sets": 1,
+    "seconds": 45,
+    "rest": 0
+   }
+  },
+  {
+   "id": "warrior-one",
+   "name": "Warrior one",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "legs",
+    "hip flexors",
+    "shoulders"
+   ],
+   "focus": [
+    "yoga"
+   ],
+   "why": {
+    "yoga": "It builds leg strength while it opens the front of your back hip."
+   },
+   "cues": [
+    "Step one foot well back, heel down",
+    "Bend the front knee over the ankle",
+    "Reach your arms up and breathe"
+   ],
+   "mistake": "Letting the front knee fall inward.",
+   "type": "time",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "warrior-one",
+   "pose": "Start and end: long stance, front knee bent, arms overhead.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "keep"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 30,
+    "rest": 5
+   }
+  },
+  {
+   "id": "warrior-two",
+   "name": "Warrior two",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "legs",
+    "hips",
+    "shoulders"
+   ],
+   "focus": [
+    "yoga"
+   ],
+   "why": {
+    "yoga": "It builds stamina in your legs and steadiness in your stance."
+   },
+   "cues": [
+    "Take a wide stance, front foot forward, back foot side-on",
+    "Bend the front knee over the ankle",
+    "Reach both arms out level and look ahead"
+   ],
+   "mistake": "Leaning toward the front leg.",
+   "type": "time",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "warrior-two",
+   "pose": "Start and end: wide stance, front knee bent, arms level front and back.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "keep"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 30,
+    "rest": 5
+   }
+  },
+  {
+   "id": "triangle-pose",
+   "name": "Triangle",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "hamstrings",
+    "inner thighs",
+    "side body"
+   ],
+   "focus": [
+    "yoga"
+   ],
+   "why": {
+    "yoga": "It stretches your legs and the sides of your body together."
+   },
+   "cues": [
+    "Take a wide stance with straight legs",
+    "Reach forward over the front leg, then tip down",
+    "Rest your hand on your shin and reach the other up"
+   ],
+   "mistake": "Dropping your chest to reach the floor.",
+   "type": "time",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "triangle-pose",
+   "pose": "Start: wide stance, legs straight. End: tipped over the front leg, one hand to the shin, the other up.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "keep"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 30,
+    "rest": 5
+   }
+  },
+  {
+   "id": "tree-pose",
+   "name": "Tree pose",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "balance",
+    "ankles",
+    "hips"
+   ],
+   "focus": [
+    "yoga"
+   ],
+   "why": {
+    "yoga": "It trains balance and focus on one leg."
+   },
+   "cues": [
+    "Stand on one leg near a wall",
+    "Place the other foot on your calf or thigh, never on the knee",
+    "Fix your eyes on one spot and breathe"
+   ],
+   "mistake": "Pressing your foot into the side of your knee.",
+   "type": "time",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "tree-pose",
+   "pose": "Start and end: on one leg, other foot on the calf, palms together.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "keep"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 30,
+    "rest": 5
+   }
+  },
+  {
+   "id": "chair-pose",
+   "name": "Chair pose",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "quads",
+    "glutes",
+    "shoulders"
+   ],
+   "focus": [
+    "yoga"
+   ],
+   "why": {
+    "yoga": "It builds leg strength and warms you up quickly."
+   },
+   "cues": [
+    "Stand with your feet hip width",
+    "Sit your hips back as if into a chair",
+    "Reach your arms up and keep breathing"
+   ],
+   "mistake": "Letting your heels lift.",
+   "type": "time",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "chair-pose",
+   "pose": "Start: standing. End: knees bent, hips back, arms up.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "keep"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 30,
+    "rest": 15
+   }
+  },
+  {
+   "id": "bridge-pose",
+   "name": "Bridge pose",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "glutes",
+    "hip flexors",
+    "back"
+   ],
+   "focus": [
+    "yoga"
+   ],
+   "why": {
+    "yoga": "It opens the front of your hips and strengthens the back of your body."
+   },
+   "cues": [
+    "Lie on your back, feet flat near your hips",
+    "Press through your feet and lift your hips",
+    "Keep your neck still and look up"
+   ],
+   "mistake": "Turning your head while your hips are up.",
+   "type": "time",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "bridge-pose",
+   "pose": "Start: on back, knees bent. End: hips up, shoulders down.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "keep"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 30,
+    "rest": 15
+   }
+  },
+  {
+   "id": "seated-twist",
+   "name": "Seated twist",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "spine",
+    "hips"
+   ],
+   "focus": [
+    "yoga"
+   ],
+   "why": {
+    "yoga": "It helps your spine turn comfortably in both directions."
+   },
+   "cues": [
+    "Sit tall and cross one foot over the other leg",
+    "Turn toward the raised knee",
+    "Grow taller as you breathe in, turn as you breathe out"
+   ],
+   "mistake": "Pulling yourself round with your arms.",
+   "type": "time",
+   "perSide": true,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "seated-twist",
+   "pose": "Start: seated, one foot over the other leg. End: torso turned toward that knee.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "keep"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 30,
+    "rest": 5
+   }
+  },
+  {
+   "id": "cobra",
+   "name": "Cobra",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "spine",
+    "chest"
+   ],
+   "focus": [
+    "yoga"
+   ],
+   "why": {
+    "yoga": "It strengthens your back as it opens your chest."
+   },
+   "cues": [
+    "Lie face down with your hands by your chest",
+    "Lift your chest using your back, not your arms",
+    "Keep your hips down and elbows bent"
+   ],
+   "mistake": "Pushing up until your lower back pinches.",
+   "type": "time",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": "sphinx",
+   "harder": null,
+   "homeSwap": "cobra",
+   "pose": "Start: face down, hands by the chest. End: chest lifted, elbows bent.",
+   "progress": {
+    "addSeconds": 5,
+    "maxSeconds": 60,
+    "then": "keep"
+   },
+   "default": {
+    "sets": 2,
+    "seconds": 20,
+    "rest": 10
+   }
+  },
+  {
+   "id": "rest-pose",
+   "name": "Resting pose",
+   "equipment": [
+    "bodyweight"
+   ],
+   "muscles": [
+    "breathing"
+   ],
+   "focus": [
+    "yoga"
+   ],
+   "why": {
+    "yoga": "It gives you a few quiet minutes to let your body settle."
+   },
+   "cues": [
+    "Lie on your back with your arms by your sides",
+    "Put a cushion under your knees if your back likes it",
+    "Let your breath slow down"
+   ],
+   "mistake": "Skipping it because it looks like doing nothing.",
+   "type": "time",
+   "perSide": false,
+   "start": 0,
+   "increment": 0,
+   "easier": null,
+   "harder": null,
+   "homeSwap": "rest-pose",
+   "pose": "Start and end: flat on back, arms at the sides.",
+   "default": {
+    "sets": 1,
+    "seconds": 180,
     "rest": 0
    }
   }
@@ -3486,6 +5902,1217 @@
      "seconds": 45,
      "rest": 0,
      "block": "stretch"
+    }
+   ]
+  },
+  {
+   "id": "muscle-upper-a",
+   "name": "Upper body A",
+   "place": "gym",
+   "minutes": 50,
+   "rotation": false,
+   "summary": "Chest and back first, then shoulders and arms.",
+   "items": [
+    {
+     "exercise": "towel-shoulder-pass",
+     "sets": 1,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "bench-press",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "rest": 120,
+     "block": "main"
+    },
+    {
+     "exercise": "cable-row",
+     "sets": 3,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 90,
+     "block": "main"
+    },
+    {
+     "exercise": "incline-dumbbell-press",
+     "sets": 2,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 90,
+     "block": "main"
+    },
+    {
+     "exercise": "lat-pulldown",
+     "sets": 3,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 90,
+     "block": "main"
+    },
+    {
+     "exercise": "lateral-raise",
+     "sets": 3,
+     "reps": [
+      12,
+      15
+     ],
+     "rest": 45,
+     "block": "accessory"
+    },
+    {
+     "exercise": "dumbbell-curl",
+     "sets": 2,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 45,
+     "block": "accessory"
+    },
+    {
+     "exercise": "triceps-pushdown",
+     "sets": 2,
+     "reps": [
+      10,
+      15
+     ],
+     "rest": 45,
+     "block": "accessory"
+    }
+   ]
+  },
+  {
+   "id": "muscle-lower-a",
+   "name": "Lower body A",
+   "place": "gym",
+   "minutes": 50,
+   "rotation": false,
+   "summary": "Squats and deadlifts, then single-leg work, hamstrings and calves.",
+   "items": [
+    {
+     "exercise": "wall-ankle-rock",
+     "sets": 1,
+     "reps": [
+      10,
+      15
+     ],
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "back-squat",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "rest": 150,
+     "block": "main"
+    },
+    {
+     "exercise": "romanian-deadlift",
+     "sets": 3,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 120,
+     "block": "main"
+    },
+    {
+     "exercise": "reverse-lunge",
+     "sets": 2,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 75,
+     "block": "main"
+    },
+    {
+     "exercise": "leg-curl",
+     "sets": 3,
+     "reps": [
+      10,
+      15
+     ],
+     "rest": 60,
+     "block": "accessory"
+    },
+    {
+     "exercise": "standing-calf-raise",
+     "sets": 3,
+     "reps": [
+      10,
+      15
+     ],
+     "rest": 45,
+     "block": "accessory"
+    },
+    {
+     "exercise": "plank",
+     "sets": 2,
+     "seconds": 30,
+     "rest": 30,
+     "block": "accessory"
+    }
+   ]
+  },
+  {
+   "id": "muscle-upper-b",
+   "name": "Upper body B",
+   "place": "gym",
+   "minutes": 50,
+   "rotation": false,
+   "summary": "Pull-ups and presses, with extra shoulder and arm work.",
+   "items": [
+    {
+     "exercise": "towel-shoulder-pass",
+     "sets": 1,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "pull-up",
+     "sets": 3,
+     "reps": [
+      5,
+      8
+     ],
+     "rest": 120,
+     "block": "main"
+    },
+    {
+     "exercise": "incline-dumbbell-press",
+     "sets": 3,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 90,
+     "block": "main"
+    },
+    {
+     "exercise": "chest-supported-row",
+     "sets": 3,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 75,
+     "block": "main"
+    },
+    {
+     "exercise": "dumbbell-shoulder-press",
+     "sets": 3,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 75,
+     "block": "main"
+    },
+    {
+     "exercise": "incline-curl",
+     "sets": 3,
+     "reps": [
+      10,
+      12
+     ],
+     "rest": 45,
+     "block": "accessory"
+    },
+    {
+     "exercise": "overhead-triceps-extension",
+     "sets": 3,
+     "reps": [
+      10,
+      12
+     ],
+     "rest": 45,
+     "block": "accessory"
+    }
+   ]
+  },
+  {
+   "id": "muscle-lower-b",
+   "name": "Lower body B",
+   "place": "gym",
+   "minutes": 50,
+   "rotation": false,
+   "summary": "Glutes first, then squats, hamstrings, calves and core.",
+   "items": [
+    {
+     "exercise": "hip-90-90",
+     "sets": 1,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "hip-thrust",
+     "sets": 3,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 90,
+     "block": "main"
+    },
+    {
+     "exercise": "goblet-squat",
+     "sets": 3,
+     "reps": [
+      10,
+      15
+     ],
+     "rest": 90,
+     "block": "main"
+    },
+    {
+     "exercise": "single-leg-rdl",
+     "sets": 2,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 60,
+     "block": "main"
+    },
+    {
+     "exercise": "leg-curl",
+     "sets": 3,
+     "reps": [
+      10,
+      15
+     ],
+     "rest": 60,
+     "block": "accessory"
+    },
+    {
+     "exercise": "standing-calf-raise",
+     "sets": 3,
+     "reps": [
+      10,
+      15
+     ],
+     "rest": 45,
+     "block": "accessory"
+    },
+    {
+     "exercise": "side-plank",
+     "sets": 2,
+     "seconds": 20,
+     "rest": 30,
+     "block": "accessory"
+    }
+   ]
+  },
+  {
+   "id": "muscle-arms-shoulders",
+   "name": "Arms and shoulders",
+   "place": "home",
+   "minutes": 15,
+   "rotation": false,
+   "addon": true,
+   "withWorkout": "Do it at the end, up to twice a week. Skip it if the workout already had three arm exercises.",
+   "summary": "Extra shoulder, biceps and triceps work after another session.",
+   "items": [
+    {
+     "exercise": "lateral-raise",
+     "sets": 3,
+     "reps": [
+      12,
+      15
+     ],
+     "rest": 30,
+     "block": "accessory"
+    },
+    {
+     "exercise": "dumbbell-curl",
+     "sets": 3,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 30,
+     "block": "accessory"
+    },
+    {
+     "exercise": "overhead-triceps-extension",
+     "sets": 3,
+     "reps": [
+      10,
+      12
+     ],
+     "rest": 30,
+     "block": "accessory"
+    }
+   ]
+  },
+  {
+   "id": "run-one",
+   "name": "Run 1",
+   "place": "home",
+   "minutes": 35,
+   "rotation": false,
+   "summary": "An easy run at a pace where you can talk.",
+   "items": [
+    {
+     "exercise": "run",
+     "sets": 1,
+     "segments": [
+      {
+       "kind": "walk",
+       "seconds": 300
+      },
+      {
+       "repeat": 8,
+       "of": [
+        {
+         "kind": "easy",
+         "seconds": 60
+        },
+        {
+         "kind": "walk",
+         "seconds": 120
+        }
+       ]
+      },
+      {
+       "kind": "walk",
+       "seconds": 300
+      }
+     ],
+     "rest": 0,
+     "block": "main"
+    }
+   ]
+  },
+  {
+   "id": "runner-strength-a",
+   "name": "Runner strength A",
+   "place": "home",
+   "minutes": 30,
+   "rotation": false,
+   "summary": "Leg, calf and core strength for running.",
+   "items": [
+    {
+     "exercise": "wall-ankle-rock",
+     "sets": 1,
+     "reps": [
+      10,
+      15
+     ],
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "goblet-squat",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "rest": 75,
+     "block": "main"
+    },
+    {
+     "exercise": "single-leg-rdl",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "rest": 60,
+     "block": "main"
+    },
+    {
+     "exercise": "standing-calf-raise",
+     "sets": 3,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 45,
+     "block": "main"
+    },
+    {
+     "exercise": "side-plank",
+     "sets": 2,
+     "seconds": 20,
+     "rest": 20,
+     "block": "accessory"
+    },
+    {
+     "exercise": "dead-bug",
+     "sets": 2,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 20,
+     "block": "accessory"
+    }
+   ]
+  },
+  {
+   "id": "run-two",
+   "name": "Run 2",
+   "place": "home",
+   "minutes": 35,
+   "rotation": false,
+   "summary": "The same as Run 1 at first. Later, this is where short faster stretches come in.",
+   "items": [
+    {
+     "exercise": "run",
+     "sets": 1,
+     "segments": [
+      {
+       "kind": "walk",
+       "seconds": 300
+      },
+      {
+       "repeat": 8,
+       "of": [
+        {
+         "kind": "easy",
+         "seconds": 60
+        },
+        {
+         "kind": "walk",
+         "seconds": 120
+        }
+       ]
+      },
+      {
+       "kind": "walk",
+       "seconds": 300
+      }
+     ],
+     "rest": 0,
+     "block": "main"
+    }
+   ]
+  },
+  {
+   "id": "runner-strength-b",
+   "name": "Runner strength B",
+   "place": "home",
+   "minutes": 30,
+   "rotation": false,
+   "summary": "One-leg strength, glutes, deep calves and core.",
+   "items": [
+    {
+     "exercise": "hip-90-90",
+     "sets": 1,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "reverse-lunge",
+     "sets": 3,
+     "reps": [
+      6,
+      10
+     ],
+     "rest": 60,
+     "block": "main"
+    },
+    {
+     "exercise": "single-leg-glute-bridge",
+     "sets": 3,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 45,
+     "block": "main"
+    },
+    {
+     "exercise": "bent-knee-calf-raise",
+     "sets": 3,
+     "reps": [
+      10,
+      15
+     ],
+     "rest": 45,
+     "block": "main"
+    },
+    {
+     "exercise": "plank",
+     "sets": 2,
+     "seconds": 30,
+     "rest": 20,
+     "block": "accessory"
+    },
+    {
+     "exercise": "bird-dog",
+     "sets": 2,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 20,
+     "block": "accessory"
+    }
+   ]
+  },
+  {
+   "id": "run-three",
+   "name": "Run 3",
+   "place": "home",
+   "minutes": 35,
+   "rotation": false,
+   "summary": "The same as Run 1 at first. Later, this becomes your longest run.",
+   "items": [
+    {
+     "exercise": "run",
+     "sets": 1,
+     "segments": [
+      {
+       "kind": "walk",
+       "seconds": 300
+      },
+      {
+       "repeat": 8,
+       "of": [
+        {
+         "kind": "easy",
+         "seconds": 60
+        },
+        {
+         "kind": "walk",
+         "seconds": 120
+        }
+       ]
+      },
+      {
+       "kind": "walk",
+       "seconds": 300
+      }
+     ],
+     "rest": 0,
+     "block": "main"
+    }
+   ]
+  },
+  {
+   "id": "run-short",
+   "name": "Short easy run",
+   "place": "home",
+   "minutes": 25,
+   "rotation": false,
+   "addon": true,
+   "withWorkout": "Do it after a strength session or on a separate day, at most twice a week. Keep it easy enough to talk.",
+   "summary": "A light run to add to another plan.",
+   "items": [
+    {
+     "exercise": "run",
+     "sets": 1,
+     "segments": [
+      {
+       "kind": "walk",
+       "seconds": 300
+      },
+      {
+       "repeat": 5,
+       "of": [
+        {
+         "kind": "easy",
+         "seconds": 60
+        },
+        {
+         "kind": "walk",
+         "seconds": 120
+        }
+       ]
+      },
+      {
+       "kind": "walk",
+       "seconds": 300
+      }
+     ],
+     "rest": 0,
+     "block": "main"
+    }
+   ]
+  },
+  {
+   "id": "yoga-ground",
+   "name": "Slow and grounded",
+   "place": "home",
+   "minutes": 25,
+   "rotation": false,
+   "summary": "Gentle floor poses to loosen your spine and hips.",
+   "items": [
+    {
+     "exercise": "cat-cow",
+     "sets": 1,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "downward-dog",
+     "sets": 2,
+     "seconds": 30,
+     "rest": 10,
+     "block": "main"
+    },
+    {
+     "exercise": "half-kneeling-hip-flexor",
+     "sets": 2,
+     "seconds": 30,
+     "rest": 5,
+     "block": "stretch"
+    },
+    {
+     "exercise": "cobra",
+     "sets": 2,
+     "seconds": 20,
+     "rest": 10,
+     "block": "main"
+    },
+    {
+     "exercise": "childs-pose",
+     "sets": 1,
+     "seconds": 45,
+     "rest": 0,
+     "block": "stretch"
+    },
+    {
+     "exercise": "bridge-pose",
+     "sets": 2,
+     "seconds": 30,
+     "rest": 15,
+     "block": "main"
+    },
+    {
+     "exercise": "seated-twist",
+     "sets": 2,
+     "seconds": 30,
+     "rest": 5,
+     "block": "stretch"
+    },
+    {
+     "exercise": "butterfly",
+     "sets": 1,
+     "seconds": 45,
+     "rest": 0,
+     "block": "stretch"
+    },
+    {
+     "exercise": "figure-four",
+     "sets": 1,
+     "seconds": 45,
+     "rest": 0,
+     "block": "stretch"
+    },
+    {
+     "exercise": "rest-pose",
+     "sets": 1,
+     "seconds": 180,
+     "rest": 0,
+     "block": "stretch"
+    }
+   ]
+  },
+  {
+   "id": "yoga-strong",
+   "name": "Standing strong",
+   "place": "home",
+   "minutes": 25,
+   "rotation": false,
+   "summary": "Standing poses that build strength and stamina.",
+   "items": [
+    {
+     "exercise": "cat-cow",
+     "sets": 1,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "downward-dog",
+     "sets": 2,
+     "seconds": 30,
+     "rest": 10,
+     "block": "main"
+    },
+    {
+     "exercise": "chair-pose",
+     "sets": 2,
+     "seconds": 30,
+     "rest": 15,
+     "block": "main"
+    },
+    {
+     "exercise": "warrior-one",
+     "sets": 2,
+     "seconds": 30,
+     "rest": 5,
+     "block": "main"
+    },
+    {
+     "exercise": "warrior-two",
+     "sets": 2,
+     "seconds": 30,
+     "rest": 5,
+     "block": "main"
+    },
+    {
+     "exercise": "plank",
+     "sets": 2,
+     "seconds": 20,
+     "rest": 15,
+     "block": "main"
+    },
+    {
+     "exercise": "cobra",
+     "sets": 2,
+     "seconds": 20,
+     "rest": 10,
+     "block": "main"
+    },
+    {
+     "exercise": "standing-forward-fold",
+     "sets": 1,
+     "seconds": 45,
+     "rest": 0,
+     "block": "stretch"
+    },
+    {
+     "exercise": "childs-pose",
+     "sets": 1,
+     "seconds": 45,
+     "rest": 0,
+     "block": "stretch"
+    },
+    {
+     "exercise": "rest-pose",
+     "sets": 1,
+     "seconds": 180,
+     "rest": 0,
+     "block": "stretch"
+    }
+   ]
+  },
+  {
+   "id": "yoga-balance",
+   "name": "Balance and open hips",
+   "place": "home",
+   "minutes": 25,
+   "rotation": false,
+   "summary": "Balance work, side stretches and longer hip poses.",
+   "items": [
+    {
+     "exercise": "cat-cow",
+     "sets": 1,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "standing-forward-fold",
+     "sets": 1,
+     "seconds": 30,
+     "rest": 0,
+     "block": "stretch"
+    },
+    {
+     "exercise": "warrior-two",
+     "sets": 2,
+     "seconds": 30,
+     "rest": 5,
+     "block": "main"
+    },
+    {
+     "exercise": "triangle-pose",
+     "sets": 2,
+     "seconds": 30,
+     "rest": 5,
+     "block": "main"
+    },
+    {
+     "exercise": "tree-pose",
+     "sets": 2,
+     "seconds": 30,
+     "rest": 5,
+     "block": "main"
+    },
+    {
+     "exercise": "downward-dog",
+     "sets": 1,
+     "seconds": 30,
+     "rest": 0,
+     "block": "main"
+    },
+    {
+     "exercise": "pigeon",
+     "sets": 1,
+     "seconds": 45,
+     "rest": 0,
+     "block": "stretch"
+    },
+    {
+     "exercise": "seated-twist",
+     "sets": 1,
+     "seconds": 45,
+     "rest": 0,
+     "block": "stretch"
+    },
+    {
+     "exercise": "bridge-pose",
+     "sets": 1,
+     "seconds": 30,
+     "rest": 10,
+     "block": "main"
+    },
+    {
+     "exercise": "rest-pose",
+     "sets": 1,
+     "seconds": 180,
+     "rest": 0,
+     "block": "stretch"
+    }
+   ]
+  },
+  {
+   "id": "yoga-wind-down",
+   "name": "Yoga wind-down",
+   "place": "home",
+   "minutes": 12,
+   "rotation": false,
+   "addon": true,
+   "withWorkout": "Do it at the end, when you're ready to slow down.",
+   "summary": "A short, calm sequence for after a workout or before bed.",
+   "items": [
+    {
+     "exercise": "cat-cow",
+     "sets": 1,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "childs-pose",
+     "sets": 1,
+     "seconds": 60,
+     "rest": 0,
+     "block": "stretch"
+    },
+    {
+     "exercise": "half-kneeling-hip-flexor",
+     "sets": 1,
+     "seconds": 30,
+     "rest": 0,
+     "block": "stretch"
+    },
+    {
+     "exercise": "figure-four",
+     "sets": 1,
+     "seconds": 45,
+     "rest": 0,
+     "block": "stretch"
+    },
+    {
+     "exercise": "seated-twist",
+     "sets": 1,
+     "seconds": 30,
+     "rest": 0,
+     "block": "stretch"
+    },
+    {
+     "exercise": "rest-pose",
+     "sets": 1,
+     "seconds": 180,
+     "rest": 0,
+     "block": "stretch"
+    }
+   ]
+  },
+  {
+   "id": "lean-circuit-a",
+   "name": "Strength circuit A",
+   "place": "home",
+   "minutes": 30,
+   "rotation": false,
+   "summary": "Full-body strength with short rests.",
+   "items": [
+    {
+     "exercise": "wall-ankle-rock",
+     "sets": 1,
+     "reps": [
+      10,
+      15
+     ],
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "goblet-squat",
+     "sets": 3,
+     "reps": [
+      10,
+      15
+     ],
+     "rest": 40,
+     "block": "main"
+    },
+    {
+     "exercise": "push-up",
+     "sets": 3,
+     "reps": [
+      8,
+      15
+     ],
+     "rest": 40,
+     "block": "main"
+    },
+    {
+     "exercise": "dumbbell-rdl",
+     "sets": 3,
+     "reps": [
+      10,
+      15
+     ],
+     "rest": 40,
+     "block": "main"
+    },
+    {
+     "exercise": "one-arm-row",
+     "sets": 3,
+     "reps": [
+      10,
+      15
+     ],
+     "rest": 30,
+     "block": "main"
+    },
+    {
+     "exercise": "plank",
+     "sets": 3,
+     "seconds": 30,
+     "rest": 30,
+     "block": "accessory"
+    }
+   ]
+  },
+  {
+   "id": "lean-steady",
+   "name": "Steady cardio",
+   "place": "home",
+   "minutes": 40,
+   "rotation": false,
+   "summary": "A comfortable pace that you could keep up while talking.",
+   "items": [
+    {
+     "exercise": "cardio",
+     "sets": 1,
+     "segments": [
+      {
+       "kind": "walk",
+       "seconds": 300
+      },
+      {
+       "kind": "easy",
+       "seconds": 1800
+      },
+      {
+       "kind": "walk",
+       "seconds": 300
+      }
+     ],
+     "rest": 0,
+     "block": "main"
+    }
+   ]
+  },
+  {
+   "id": "lean-circuit-b",
+   "name": "Strength circuit B",
+   "place": "home",
+   "minutes": 30,
+   "rotation": false,
+   "summary": "A second full-body session with different moves.",
+   "items": [
+    {
+     "exercise": "lunge-rotation",
+     "sets": 1,
+     "reps": [
+      5,
+      6
+     ],
+     "rest": 0,
+     "block": "warmup"
+    },
+    {
+     "exercise": "reverse-lunge",
+     "sets": 3,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 40,
+     "block": "main"
+    },
+    {
+     "exercise": "dumbbell-shoulder-press",
+     "sets": 3,
+     "reps": [
+      8,
+      12
+     ],
+     "rest": 45,
+     "block": "main"
+    },
+    {
+     "exercise": "dumbbell-rdl",
+     "sets": 3,
+     "reps": [
+      10,
+      15
+     ],
+     "rest": 40,
+     "block": "main"
+    },
+    {
+     "exercise": "one-arm-row",
+     "sets": 3,
+     "reps": [
+      10,
+      15
+     ],
+     "rest": 30,
+     "block": "main"
+    },
+    {
+     "exercise": "dead-bug",
+     "sets": 2,
+     "reps": [
+      8,
+      10
+     ],
+     "rest": 30,
+     "block": "accessory"
+    }
+   ]
+  },
+  {
+   "id": "lean-intervals",
+   "name": "Cardio intervals",
+   "place": "home",
+   "minutes": 30,
+   "rotation": false,
+   "summary": "Short, faster efforts with easy recovery between them.",
+   "items": [
+    {
+     "exercise": "cardio",
+     "sets": 1,
+     "segments": [
+      {
+       "kind": "walk",
+       "seconds": 300
+      },
+      {
+       "repeat": 8,
+       "of": [
+        {
+         "kind": "fast",
+         "seconds": 60
+        },
+        {
+         "kind": "easy",
+         "seconds": 90
+        }
+       ]
+      },
+      {
+       "kind": "walk",
+       "seconds": 300
+      }
+     ],
+     "rest": 0,
+     "block": "main"
+    }
+   ]
+  },
+  {
+   "id": "lean-finisher",
+   "name": "Cardio finisher",
+   "place": "home",
+   "minutes": 12,
+   "rotation": false,
+   "addon": true,
+   "withWorkout": "Do it at the end, up to twice a week.",
+   "summary": "A short set of intervals to finish a workout.",
+   "items": [
+    {
+     "exercise": "cardio",
+     "sets": 1,
+     "segments": [
+      {
+       "kind": "easy",
+       "seconds": 120
+      },
+      {
+       "repeat": 6,
+       "of": [
+        {
+         "kind": "fast",
+         "seconds": 30
+        },
+        {
+         "kind": "easy",
+         "seconds": 60
+        }
+       ]
+      },
+      {
+       "kind": "walk",
+       "seconds": 60
+      }
+     ],
+     "rest": 0,
+     "block": "main"
     }
    ]
   }

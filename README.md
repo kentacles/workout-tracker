@@ -1,6 +1,6 @@
 # Workout tracker
 
-A phone app that builds workouts from your sports and goals, such as surfing, basketball, muscle and flexibility. Check off sets in the gym, see a diagram of each exercise, and move a character along a game board with your own rewards. It installs from Chrome and works offline.
+A phone app that builds workouts from your sports and goals, such as surfing, basketball, running, building muscle, yoga, staying lean and flexibility. Check off sets in the gym, see a diagram of each exercise, and move a character along a game board with your own rewards. It installs from Chrome and works offline.
 
 ## Privacy
 

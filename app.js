@@ -2,7 +2,7 @@
 {
 const KEY = 'workout-tracker.v1', $ = (s, r = document) => r.querySelector(s), app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const blank = () => ({ v: 1, ready: false, profile: { name: '', age: '', ft: '', inch: '', weight: '', exp: 'some', sports: {}, bigger: false, arms: false, knee: false, flexibility: false, mainTrack: null, pains: [], days: 3, minutes: 60, gym: true, dumbbells: true }, goal: { total: 30, every: 5, from: 0, rewards: {}, claimed: [] }, reached: 0, knee: { stage: 1, since: new Date().toISOString() }, log: [], active: null, addon: null });
+const blank = () => ({ v: 1, ready: false, profile: { name: '', age: '', ft: '', inch: '', weight: '', exp: 'some', sports: {}, bigger: false, arms: false, knee: false, flexibility: false, muscle: false, yoga: false, lean: false, mainTrack: null, pains: [], days: 3, minutes: 60, gym: true, dumbbells: true }, goal: { total: 30, every: 5, from: 0, rewards: {}, claimed: [] }, reached: 0, knee: { stage: 1, since: new Date().toISOString() }, run: null, log: [], active: null, addon: null });
 let P, PD, S, step = 0, edit = null, wantEdit = null, by = {}, memoryOnly = false;
 const valid = d => d && d.v === 1 && d.profile && d.profile.sports && d.goal && d.goal.total > 0 && d.goal.every > 0 && Array.isArray(d.log) && d.log.every(l => l && l.date && Array.isArray(l.items));
 function load() { const b = blank(); try { const d = JSON.parse(localStorage.getItem(KEY)); if (valid(d)) return { ...b, ...d, profile: { ...b.profile, ...d.profile }, goal: { ...b.goal, ...d.goal } }; } catch { } return b; }
@@ -20,9 +20,10 @@ let view = 'home', cur = 0, timer = null, tick = null, wake = null, trend = null
 function toast(t) { $('.toast')?.remove(); const e = document.createElement('div'); e.className = 'toast'; e.role = 'status'; e.textContent = t; document.body.append(e); setTimeout(() => e.remove(), 3200); }
 function dialog(html, cls = '') { $('dialog')?.remove(); const d = document.createElement('dialog'); d.className = cls; d.innerHTML = html; document.body.append(d); d.addEventListener('close', () => d.remove()); d.addEventListener('click', e => { if (e.target === d) d.close(); }); d.showModal(); return d; }
 const go = v => { if (location.hash.slice(1) === v) { view = v; render(); } else location.hash = v; };
-const fitPlan = w => WT.planFor(w, P, S.profile, { knee: S.knee, log: S.log, pd: PD });
+const fitPlan = w => WT.planFor(w, P, S.profile, { knee: S.knee, run: S.run, log: S.log, pd: PD });
 const an = a => esc(WT.areaName(PD, a)), cap = t => t[0].toUpperCase() + t.slice(1);
 const nextW = () => WT.nextWorkout(P, S.log, S.profile);
+const mainT = () => WT.tracksFor(P, S.profile).main, rc = () => mainT().levels ? WT.runCheck(P, S.run, S.profile, S.log, PD) : null;
 const kc = () => WT.kneeCheck(P, S.knee, S.log);
 
 // ---------- home
@@ -41,19 +42,21 @@ function home() {
 const backupDue = () => S.log.length > 0 && Date.now() - new Date(S.lastBackup || Math.min(...S.log.map(l => +l.id || +new Date(l.date)))) > 30 * 864e5;
 const pendingMorning = () => { const today = new Date().toDateString(); for (const area of WT.painAreas(S.profile)) { const l = [...S.log].reverse().find(x => x.pains?.[area] != null); if (l && !l.morning?.[area] && new Date(l.date).toDateString() !== today) return { area, log: l }; } return null; };
 // ---------- plan
-const amount = it => it.seconds ? (it.seconds >= 120 ? `${it.seconds / 60} min` : `${it.sets} × ${it.seconds} s`) : `${it.sets} × ${it.reps[0]} to ${it.reps[1]}`;
-const wrow = w => `<button class="item" data-a="preview" data-id="${w.id}"><span class="g"><b>${esc(w.name)}</b><br><span class="soft sm">${esc(w.summary)}</span></span><span class="soft sm">${w.minutes} min</span></button>`;
+const low = t => t[0].toLowerCase() + t.slice(1);
+const amount = it => it.seconds ? (it.seconds >= 120 || it.segments ? `${it.seconds / 60} min` : `${it.sets} × ${it.seconds} s`) : `${it.sets} × ${it.reps[0]} to ${it.reps[1]}`;
+const wrow = w => `<button class="item" data-a="preview" data-id="${w.id}"><span class="g"><b>${esc(w.name)}</b><br><span class="soft sm">${esc(w.summary)}</span></span><span class="soft sm">${w.items.some(i => i.segments) ? fitPlan(w).minutes : w.minutes} min</span></button>`;
 function plan() {
-  const k = kc(), nx = nextW().id, kneeOn = WT.painAreas(S.profile).includes('knee');
-  return `<div class="pad stackv"><h1>Your plan</h1><section><h2>${strength() && S.profile.gym ? 'Gym days' : esc(WT.tracksFor(P, S.profile).main.name)}</h2><p class="soft sm">Done in turn. Next up: ${esc(P.workouts.find(w => w.id === nx).name)}.</p>${WT.rotation(P, S.profile).map(wrow).join('')}${WT.tracksFor(P, S.profile).main.tips ? `<ul class="sm" style="margin-top:10px">${WT.tracksFor(P, S.profile).main.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</section>
-  ${strength() && S.profile.gym && S.profile.dumbbells ? `<section><h2>When you can't get to the gym</h2>${wrow(P.workouts.find(w => w.id === 'home-dumbbells'))}</section>` : ''}
+  const k = kc(), rn = rc(), nx = nextW().id, kneeOn = WT.painAreas(S.profile).includes('knee');
+  return `<div class="pad stackv"><h1>Your plan</h1><section><h2>${mainT().id === 'strength' && S.profile.gym ? 'Gym days' : esc(WT.tracksFor(P, S.profile).main.name)}</h2><p class="soft sm">Done in turn. Next up: ${esc(P.workouts.find(w => w.id === nx).name)}.</p>${WT.rotation(P, S.profile).map(wrow).join('')}${WT.tracksFor(P, S.profile).main.tips ? `<ul class="sm" style="margin-top:10px">${WT.tracksFor(P, S.profile).main.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</section>
+  ${rn ? `<div class="note stackv"><h3>Level ${rn.level} of ${rn.of}: ${esc(rn.cur.name)}</h3>${rn.next ? `<div><b>Before level ${rn.level + 1}, ${esc(low(rn.next.name))}:</b><ul class="sm" style="list-style:none;padding:0;margin-top:6px">${rn.tests.map(t => `<li>${t[1] ? '✓' : '○'} ${esc(t[0])}</li>`).join('')}</ul></div>` : '<p class="sm">This is the last level. Keep it up.</p>'}<p class="sm">${esc(rn.track.longestRunRule || '')}</p><div class="row">${rn.ok ? '<button class="primary" data-a="runlv" data-d="1">Move up</button>' : ''}${rn.level > 1 ? '<button class="text" data-a="runlv" data-d="-1">Go back a level</button>' : ''}</div></div>` : ''}
+  ${strength() && S.profile.gym && S.profile.dumbbells ? `<section><h2>When you can't get to the gym</h2>${wrow(P.workouts.find(w => w.id === mainT().homeStandIn))}</section>` : ''}
   ${WT.addons(P, S.profile).filter(w => w.id !== 'knee-care').map(w => `<section class="stackv"><h2>${esc(w.name)}</h2><p class="soft sm">${esc(w.summary)} It doesn't move you along the board.</p>${addonCard(w)}</section>`).join('')}
   ${kneeOn && k.cur ? `<section class="stackv"><h2>Knee training</h2><p class="soft sm">A short add-on. Do it with a workout or on its own. It has its own stages and doesn't move you along the board.</p>${addonCard(P.workouts.find(w => w.id === 'knee-care'))}<div class="note stackv"><h3>Stage ${S.knee.stage} of ${P.kneeStages.length}: ${esc(k.cur.name)}</h3><p class="sm">${k.cur.exercises.map(i => esc(by[i].name)).join(', ')}</p>${k.next ? `<div><b>To reach stage ${S.knee.stage + 1}, ${esc(k.next.name.toLowerCase())}:</b><ul class="sm" style="list-style:none;padding:0;margin-top:6px">${k.tests.map(t => `<li>${t[1] ? '✓' : '○'} ${esc(t[0])}</li>`).join('')}</ul></div>` : '<p class="sm">This is the last stage. Keep it up.</p>'}<div class="row">${k.ok ? '<button class="primary" data-a="stage" data-d="1">Move up</button>' : ''}${S.knee.stage > 1 ? '<button class="text" data-a="stage" data-d="-1">Go back a stage</button>' : ''}</div></div><p class="sm">${esc(P.kneeSharpPain)}</p><p class="sm"><b>${esc(P.kneeUrgent)}</b></p></section>` : ''}
   <section><h2>All exercises</h2>${P.exercises.map(e => `<button class="item" data-a="info" data-id="${e.id}"><span class="g"><b>${esc(e.name)}</b><br><span class="soft sm">${esc(e.muscles.join(', '))}</span></span></button>`).join('')}</section></div>`;
 }
 const painNotes = () => `<div class="sm stackv" style="gap:8px"><p>${esc(PD.sharp)}</p><p><b>${esc(PD.emergency)}</b></p></div>`;
 const warningsFor = a => PD.warnings.filter(w => w.areas === 'all' || w.areas.includes(a));
-const LAB = { surf: 'Surfing', basketball: 'Basketball', knee: 'Knees', physique: 'Physique', flexibility: 'Flexibility' };
+const LAB = { surf: 'Surfing', basketball: 'Basketball', knee: 'Knees', physique: 'Physique', flexibility: 'Flexibility', running: 'Running', yoga: 'Yoga', lean: 'Staying lean', muscle: 'Building muscle' };
 const why = ex => WT.reasons(ex, S.profile).map(([k, t]) => `<p><b>${LAB[k] || k}:</b> ${esc(t)}</p>`).join('');
 const about = ex => `<div class="stackv"><div class="stackv" style="gap:8px">${why(ex)}</div><div><h3>How to do it</h3><ol>${ex.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ol></div><p><b>Avoid:</b> ${esc(ex.mistake)}</p></div>`;
 
@@ -66,6 +69,7 @@ const openSession = () => { if (inSession()) cur = ses()?.cur || 0; };
 function tidy(d) {
   if (d.active?.workoutId === 'knee-care') { d.addon ||= d.active; d.active = null; }
   for (const k of ['active', 'addon']) if (d[k] && !d[k].items?.every(i => by[i.ex])) d[k] = null;
+  if (d.profile.bigger) d.profile.hadBigger = true; // new people pick "Build muscle" instead
   return d;
 }
 /* Next to a workout, the add-on leaves out warm-ups that workout already has. */
@@ -77,28 +81,30 @@ function addonCard(w) {
 }
 const addonCards = () => WT.addons(P, S.profile).map(addonCard).join('');
 function makeItem(it) {
+  if (it.segments) it = { ...it, seconds: WT.total(it.segments) };
   const ex = by[it.exercise], s = WT.suggest(ex, it, S.profile, S.log, { moveUp: kc().ok, pd: PD, lifts: P.lifts });
   return { ex: ex.id, block: it.block, plan: it, tip: (it.swapped ? `Swapped in because of your ${WT.areaName(PD, it.swapped)}. ` : '') + s.why, ready: s.ready, ease: s.ease, target: { w: s.w, r: s.r }, sets: Array.from({ length: it.sets }, () => ({ w: s.w, r: s.r, done: false })), note: '', felt: null };
 }
 function start(id) {
   const w = P.workouts.find(x => x.id === id);
   const add = isAddon(w);
-  S[add ? 'addon' : 'active'] = { workoutId: id, name: w.name, counts: !add, standsFor: id === 'home-dumbbells' && strength() && S.profile.gym ? nextW().id : undefined, started: new Date().toISOString(), pains: {}, sharp: [], items: sessionPlan(w).map(makeItem) };
+  S[add ? 'addon' : 'active'] = { workoutId: id, name: w.name, counts: !add, standsFor: id === mainT().homeStandIn && strength() && S.profile.gym ? nextW().id : undefined, started: new Date().toISOString(), pains: {}, sharp: [], items: sessionPlan(w).map(makeItem) };
   cur = 0; save(); go(add ? 'knee' : 'go');
 }
 function workout() {
   const a = ses(); if (!a) return '';
   cur = Math.max(0, Math.min(cur, a.items.length - 1)); if (a.cur !== cur) { a.cur = cur; save(); }
-  const it = a.items[cur], ex = by[it.ex], timed = !!it.plan.seconds, weighted = ex.type === 'weight', long = it.plan.seconds >= 120, u = long ? 'min' : timed ? 'sec' : 'reps', past = WT.history(S.log, ex.id)[0], last = cur === a.items.length - 1;
+  const it = a.items[cur], ex = by[it.ex], timed = !!it.plan.seconds, weighted = ex.type === 'weight', run = ex.type === 'run', long = run || it.plan.seconds >= 120, u = long ? 'min' : timed ? 'sec' : 'reps', past = WT.history(S.log, ex.id)[0], last = cur === a.items.length - 1;
   const perHand = weighted && ex.equipment.includes('dumbbell') && !ex.equipment.includes('machine') && !/goblet|overhead-triceps|weighted-pull|external|one-arm/.test(ex.id);
   const stepper = (k, i, v, l, d) => `<div class="step"><button data-a="bump" data-k="${k}" data-i="${i}" data-d="${-d}" aria-label="Less ${l}, set ${i + 1}">−</button><label>${l}<input id="s-${ex.id}-${i}-${k}" type="number" inputmode="decimal" min="0" step="any" value="${k === 'r' && long ? v / 60 : v}" data-k="${k}" data-i="${i}"></label><button data-a="bump" data-k="${k}" data-i="${i}" data-d="${d}" aria-label="More ${l}, set ${i + 1}">+</button></div>`;
   return `<header class="top"><div class="row"><button data-a="leave" aria-label="Back to home">←</button><b class="g">${esc(a.name)}</b><button data-a="finish" style="font-weight:800">Finish</button></div><div class="dots">${a.items.map((x, i) => `<button data-a="jump" data-i="${i}" class="${x.sets.every(s => s.done) ? 'd' : ''} ${i === cur ? 'c' : ''}" aria-label="${esc(by[x.ex].name)}"><i></i></button>`).join('')}</div></header>
   <div class="pad stackv"><div><h1 style="font-size:28px">${esc(ex.name)}</h1><p class="soft">${ex.perSide ? 'Each side. ' : ''}${long ? '' : it.plan.rest ? `Rest ${it.plan.rest} seconds.` : ''}${perHand ? ' Weight is per dumbbell.' : ''}</p></div>
   ${WT.diagram(ex)}
   <div class="note sm"><b>${weighted ? `${it.target.w} lb × ` : ''}${long ? it.target.r / 60 : it.target.r} ${u}.</b> ${esc(it.tip)}${it.ready ? ` <button class="text" data-a="swap" data-id="${ex.harder}">Try ${esc(by[ex.harder].name)}</button>` : ''}${it.ease && easeTo(ex) ? ` <button class="text" data-a="swap" data-id="${easeTo(ex)}">Switch to ${esc(by[easeTo(ex)].name)}</button>` : ''}</div>
-  ${it.block === 'stretch' && trackOf({ id: a.workoutId })?.stop ? `<p class="sm">${esc(trackOf({ id: a.workoutId }).stop)}</p>` : ''}
+  ${(it.block === 'stretch' || run || ex.focus?.includes('yoga')) && trackOf({ id: a.workoutId })?.stop ? `<p class="sm">${esc(trackOf({ id: a.workoutId }).stop)}</p>` : ''}
+  ${run ? guideBox(it) : ''}
   <div class="stackv" style="gap:8px">${it.sets.map((s, i) => `<div class="set ${s.done ? 'done' : ''} ${weighted ? '' : 'nw'}"><b>${i + 1}</b>${weighted ? stepper('w', i, s.w, 'lb', Math.min(5, ex.increment || 5)) : ''}${stepper('r', i, s.r, u, long ? 60 : timed ? 5 : 1)}<button class="chk" data-a="check" data-i="${i}" aria-pressed="${s.done}" aria-label="Set ${i + 1} done">${CHECK}</button></div>`).join('')}</div>
-  <div class="row" style="flex-wrap:wrap">${timed ? `<button class="second" data-a="hold">Start timer</button>` : ''}<button class="text" data-a="addset">Add a set</button>${it.sets.length > 1 ? '<button class="text" data-a="dropset">Remove a set</button>' : ''}<button class="text" data-a="alts">Swap</button><button class="text danger" data-a="hurt">Something hurts</button></div>
+  <div class="row" style="flex-wrap:wrap">${timed && !run ? `<button class="second" data-a="hold">Start timer</button>` : ''}${run ? '' : '<button class="text" data-a="addset">Add a set</button>'}${it.sets.length > 1 ? '<button class="text" data-a="dropset">Remove a set</button>' : ''}<button class="text" data-a="alts">Swap</button><button class="text danger" data-a="hurt">Something hurts</button></div>
   ${past ? `<p class="soft sm">Last time, ${day(past.date)}: ${past.sets.filter(s => s.done).map(s => (weighted ? `${s.w}×` : '') + (long ? s.r / 60 : s.r)).join(', ')} ${weighted ? '' : u}${past.note ? `. “${esc(past.note)}”` : ''}</p>` : ''}
   <div><h3>How did it feel?</h3><div class="pills" style="margin-top:6px">${[['easy', 'Easy'], ['right', 'About right'], ['hard', 'Hard']].map(([v, l]) => `<button class="pill" data-a="felt" data-v="${v}" aria-pressed="${it.felt === v}">${l}</button>`).join('')}</div></div>
   <label class="field">Comment<textarea id="note-${ex.id}" data-note placeholder="How did the sets go?">${esc(it.note)}</textarea></label>
@@ -108,18 +114,40 @@ function workout() {
 }
 const easeTo = (ex, area) => { const a = area || WT.painFor(ex, S.profile, S.log, PD)?.area, id = a && WT.swapTo(ex, a, P, PD, P.workouts.find(w => w.id === ses().workoutId)?.place === 'home'); return id && by[id] && !ses().items.some(i => i.ex === id) ? id : null; };
 function check(i, viaTimer) {
-  const it = ses().items[cur], s = it.sets[i]; s.done = !s.done; save(); render(true);
+  const it = ses().items[cur]; delete it.guide; const s = it.sets[i]; s.done = !s.done; save(); render(true);
   if (s.done) { navigator.vibrate?.(30); if (it.sets.some(x => !x.done) && it.plan.rest) runTimer(it.plan.rest, 'Rest'); else if (!viaTimer) stopTimer(); } else stopTimer();
 }
+/* Guided runs. Only the start time is saved, so the run keeps its place if the page reloads. */
+const KIND = { run: { walk: 'Walk', easy: 'Run easy', fast: 'Run fast' }, cardio: { walk: 'Slow', easy: 'Easy', fast: 'Fast' } };
+const kindOf = (it, k) => (KIND[it.ex] || KIND.cardio)[k], span = n => (n < 60 ? `${n} seconds` : `${+(n / 60).toFixed(1)} min`), clock = n => `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, '0')}`;
+const part = (it, x) => (x.of ? `<li><b>${x.repeat} times:</b> ${x.of.map(y => `${kindOf(it, y.kind).toLowerCase()} ${span(y.seconds)}`).join(', then ')}</li>` : `<li><b>${kindOf(it, x.kind)}</b> ${span(x.seconds)}</li>`);
+const spent = g => (g.held ?? (Date.now() - g.t0) / 1000);
+function guideBox(it) {
+  const g = it.guide; if (it.sets[0].done && !g) return `<ol class="sm" style="margin:0">${it.plan.segments.map(x => part(it, x)).join('')}</ol>`;
+  if (!g) return `<div class="note stackv"><ol style="margin:0">${it.plan.segments.map(x => part(it, x)).join('')}</ol><button class="second" style="background:var(--bg)" data-a="guide">Start guided timer</button><p class="sm">One low tone means ${kindOf(it, 'walk').toLowerCase()}, two mean ${kindOf(it, 'easy').toLowerCase()}, and three mean ${kindOf(it, 'fast').toLowerCase()}. Keep this screen on to hear them.</p></div>`;
+  return `<div class="guide stackv" id="guide"><b id="gk" role="status"></b><span id="gt" class="big"></span><p id="gn"></p><div class="bar"><i id="gb"></i></div><div class="row"><button class="second g" data-a="gpause">${g.held != null ? 'Continue' : 'Pause'}</button><button class="second g" data-a="gskip">Skip part</button><button class="second g" data-a="gstop">Stop</button></div></div>`;
+}
+let gtick = null;
+function runGuide() {
+  clearInterval(gtick); if (!inSession() || !ses()) return; const it = ses().items[cur]; if (!it?.guide) return;
+  const f = () => {
+    const g = it.guide, box = $('#guide'); if (!g || !box) return clearInterval(gtick);
+    const segs = it.plan.segments, at = WT.guideAt(segs, spent(g));
+    if (at.done) { clearInterval(gtick); it.sets[0].r = WT.total(segs) - (g.cut || 0); cue('walk'); if (it.sets[0].done) { delete it.guide; save(); render(true); } else check(0, true); toast('Done. Nice work.'); return; }
+    if (at.i !== g.i) { g.i = at.i; save(); cue(at.kind); }
+    $('#gk').textContent = kindOf(it, at.kind); $('#gt').textContent = clock(Math.ceil(at.left)); $('#gn').textContent = `${at.next ? `Next: ${kindOf(it, at.next.kind).toLowerCase()}, ${span(at.next.seconds)}. ` : 'Last part. '}${clock(Math.ceil(at.leftAll))} left in total.`; $('#gb').style.width = `${100 - at.leftAll / WT.total(segs) * 100}%`;
+  }; f(); if (it.guide && it.guide.held == null) gtick = setInterval(f, 250);
+}
+function cue(kind) { const n = { walk: 1, easy: 2, fast: 3 }[kind]; navigator.vibrate?.(Array.from({ length: n * 2 - 1 }, (_, i) => (i % 2 ? 120 : n === 1 ? 500 : 220))); for (let i = 0; i < n; i++) beep(n === 1 ? 440 : 880, i * .32, n === 1 ? .6 : .2); }
 function runTimer(sec, label, onEnd) {
   stopTimer(); timer = { end: Date.now() + sec * 1000, label, onEnd };
   const b = document.createElement('div'); b.className = 'rest'; b.innerHTML = `<div class="row"><b class="big"></b><b class="g">${label}</b><button data-a="more">+15 s</button><button data-a="skip">${onEnd ? 'Cancel' : 'Skip'}</button></div>`; document.body.append(b);
   const f = () => { const l = Math.ceil((timer.end - Date.now()) / 1000); if (l <= 0) { const t = timer; stopTimer(); navigator.vibrate?.([200, 100, 200]); beep(); if (t.onEnd) t.onEnd(); else toast('Rest is over. Next set.'); } else $('.big', b).textContent = `${Math.floor(l / 60)}:${String(l % 60).padStart(2, '0')}`; }; f(); tick = setInterval(f, 250);
 }
 function stopTimer() { clearInterval(tick); timer = null; $('.rest')?.remove(); }
-let ac; function beep() { try { ac ||= new AudioContext(); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; g.gain.value = .15; o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + .25); } catch { } }
+let ac; function beep(hz = 880, wait = 0, len = .25) { try { ac ||= new AudioContext(); ac.resume(); const at = ac.currentTime + wait, o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = hz; g.gain.value = .15; o.connect(g).connect(ac.destination); o.start(at); o.stop(at + len); } catch { } }
 async function keepAwake(on) { try { if (on && !wake && document.visibilityState === 'visible') { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => wake = null); } else if (!on && wake) await wake.release(); } catch { } }
-function swap(id) { const a = ses(), it = a.items[cur], ex = by[id]; a.items[cur] = makeItem({ block: it.block, ...(it.plan.from?.[id] || ex.default || { sets: it.plan.sets, reps: [8, 12], rest: 60 }), exercise: id, from: { ...it.plan.from, [it.ex]: { ...it.plan, from: undefined } } }); stopTimer(); save(); $('dialog')?.close(); render(); toast(`Switched to ${ex.name}`); }
+function swap(id) { const a = ses(), it = a.items[cur], ex = by[id]; a.items[cur] = makeItem({ block: it.block, ...(it.plan.from?.[id] || ex.default || { sets: it.plan.sets, reps: [8, 12], rest: 60 }), ...(ex.type === 'run' && it.plan.segments ? { segments: it.plan.segments } : {}), exercise: id, from: { ...it.plan.from, [it.ex]: { ...it.plan, from: undefined } } }); stopTimer(); save(); $('dialog')?.close(); render(); toast(`Switched to ${ex.name}`); }
 const SETUP = { go: 'Mild. Your plan goes ahead as normal.', hold: 'Your plan holds steady on exercises that load it until this settles.', ease: 'Exercises that load it start about 20% lighter.', swap: 'Harder exercises for this area get swapped out.' };
 const NEXT = { go: 'You can progress next time if it feels normal in the morning.', hold: 'Same weight and reps next time.', ease: 'About 20% lighter next time, with a swap offered.', swap: "Harder exercises for it get swapped out next time. If it hasn't settled by tomorrow, see a physio or doctor." };
 const painBox = (v, mode, sharp) => `<div class="row"><b class="big" style="font-size:34px;min-width:54px">${v}</b><p class="sm">${esc(sharp ? PD.sharp : mode ? (mode === 'setup' ? SETUP : NEXT)[WT.ruleFor(PD, v).effect] : WT.ruleFor(PD, v).action)}</p></div>`;
@@ -175,12 +203,12 @@ function log() {
   if (!L.length) return `<div class="pad stackv"><h1>History</h1><p>Finished workouts and sport sessions show up here, with your weights over time and your comments.</p><button class="primary" data-a="home">Go to your next workout</button><button class="second" data-a="sportlog">Log a sport session</button></div>`;
   trend = used.some(e => e.id === trend) ? trend : (used.find(e => e.type === 'weight') || used[0])?.id;
   return `<div class="pad stackv"><h1>History</h1><p>${S.log.length} session${S.log.length > 1 ? 's' : ''} in total, ${mon} this month.</p><button class="second" data-a="sportlog">Log a sport session</button>${used.length ? `<section class="stackv"><label class="field">Progress on<select class="in" id="trend">${used.map(e => `<option value="${e.id}" ${e.id === trend ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}</select></label>${chart(trend)}</section>` : ''}
-  <section>${L.map(l => `<details style="border-bottom:1px solid var(--line)"><summary><span style="flex:1">${esc(l.name)}<br><span class="soft sm" style="font-weight:500">${[day(l.date), l.minutes && `${l.minutes} min`, l.kind === 'sport' && (l.counts ? 'counted on the board' : 'not counted')].filter(Boolean).join(', ')}${Object.entries(l.pains || {}).filter(x => x[1] > 0).map(([k, v]) => `, ${an(k)} ${v}/10`).join('')}</span></span></summary><div class="stackv sm" style="padding-bottom:14px">${l.items.filter(i => i.sets.some(s => s.done)).map(i => `<div><b>${esc(by[i.ex]?.name || i.ex)}</b><br>${i.sets.filter(s => s.done).map(s => (s.w ? `${s.w} lb × ` : '') + s.r).join(', ')}${i.note ? `<br><span class="soft">“${esc(i.note)}”</span>` : ''}</div>`).join('')}${l.kind === 'sport' ? `<p style="white-space:pre-wrap">${l.note ? esc(l.note) : '<span class="soft">No comment</span>'}</p>` : ''}<div>${l.kind === 'sport' ? `<button class="text" data-a="sportlog" data-id="${esc(l.id)}">Edit</button> ` : ''}<button class="text danger" data-a="del" data-id="${esc(l.id)}">Delete</button></div></div></details>`).join('')}</section></div>`;
+  <section>${L.map(l => `<details style="border-bottom:1px solid var(--line)"><summary><span style="flex:1">${esc(l.name)}<br><span class="soft sm" style="font-weight:500">${[day(l.date), l.minutes && `${l.minutes} min`, l.kind === 'sport' && (l.counts ? 'counted on the board' : 'not counted')].filter(Boolean).join(', ')}${Object.entries(l.pains || {}).filter(x => x[1] > 0).map(([k, v]) => `, ${an(k)} ${v}/10`).join('')}</span></span></summary><div class="stackv sm" style="padding-bottom:14px">${l.items.filter(i => i.sets.some(s => s.done)).map(i => `<div><b>${esc(by[i.ex]?.name || i.ex)}</b><br>${i.sets.filter(s => s.done).map(s => (s.w ? `${s.w} lb × ` : '') + (by[i.ex]?.type === 'run' ? `${+(s.r / 60).toFixed(1)} min` : s.r)).join(', ')}${i.note ? `<br><span class="soft">“${esc(i.note)}”</span>` : ''}</div>`).join('')}${l.kind === 'sport' ? `<p style="white-space:pre-wrap">${l.note ? esc(l.note) : '<span class="soft">No comment</span>'}</p>` : ''}<div>${l.kind === 'sport' ? `<button class="text" data-a="sportlog" data-id="${esc(l.id)}">Edit</button> ` : ''}<button class="text danger" data-a="del" data-id="${esc(l.id)}">Delete</button></div></div></details>`).join('')}</section></div>`;
 }
 function chart(id) {
-  const ex = by[id], wt = ex.type === 'weight', h = WT.history(S.log, id).reverse().slice(-20), v = h.map(x => Math.max(...x.sets.filter(s => s.done).map(s => wt ? s.w || 0 : s.r || 0))), u = wt ? 'lb' : ex.type === 'time' ? 'seconds' : 'reps';
+  const ex = by[id], wt = ex.type === 'weight', rn = ex.type === 'run', h = WT.history(S.log, id).reverse().slice(-20), v = h.map(x => Math.max(...x.sets.filter(s => s.done).map(s => wt ? s.w || 0 : rn ? +((s.r || 0) / 60).toFixed(1) : s.r || 0))), u = wt ? 'lb' : rn ? 'min' : ex.type === 'time' ? 'seconds' : 'reps';
   const lo = Math.min(...v), hi = Math.max(...v), X = i => v.length < 2 ? 160 : 14 + i * 292 / (v.length - 1), Y = n => hi === lo ? 60 : 96 - (n - lo) / (hi - lo) * 66;
-  return `<div class="note"><p><b>${v.at(-1)} ${u}</b> best set last time${v.length > 1 && v.at(-1) !== v[0] ? `, ${v.at(-1) > v[0] ? 'up' : 'down'} from ${v[0]}` : ''}</p><svg class="chart" viewBox="0 0 320 124" role="img" aria-label="Best set by session: ${v.join(', ')} ${u}"><path d="M8,106H312" stroke="var(--line)" stroke-width="2"/><polyline points="${v.map((n, i) => `${X(i)},${Y(n)}`).join(' ')}" fill="none" stroke="var(--link)" stroke-width="3" stroke-linejoin="round"/>${v.map((n, i) => `<circle cx="${X(i)}" cy="${Y(n)}" r="5" fill="${i === v.length - 1 ? 'var(--hot)' : 'var(--link)'}"/>`).join('')}<g fill="var(--soft)" font-size="13"><text x="8" y="121">${day(h[0].date, { month: 'short', day: 'numeric' })}</text>${h.length > 1 ? `<text x="312" y="121" text-anchor="end">${day(h.at(-1).date, { month: 'short', day: 'numeric' })}</text>` : ''}</g></svg></div>`;
+  return `<div class="note"><p><b>${v.at(-1)} ${u}</b> ${rn ? 'last time' : 'best set last time'}${v.length > 1 && v.at(-1) !== v[0] ? `, ${v.at(-1) > v[0] ? 'up' : 'down'} from ${v[0]}` : ''}</p><svg class="chart" viewBox="0 0 320 124" role="img" aria-label="Best set by session: ${v.join(', ')} ${u}"><path d="M8,106H312" stroke="var(--line)" stroke-width="2"/><polyline points="${v.map((n, i) => `${X(i)},${Y(n)}`).join(' ')}" fill="none" stroke="var(--link)" stroke-width="3" stroke-linejoin="round"/>${v.map((n, i) => `<circle cx="${X(i)}" cy="${Y(n)}" r="5" fill="${i === v.length - 1 ? 'var(--hot)' : 'var(--link)'}"/>`).join('')}<g fill="var(--soft)" font-size="13"><text x="8" y="121">${day(h[0].date, { month: 'short', day: 'numeric' })}</text>${h.length > 1 ? `<text x="312" y="121" text-anchor="end">${day(h.at(-1).date, { month: 'short', day: 'numeric' })}</text>` : ''}</g></svg></div>`;
 }
 // ---------- profile and first run
 const num = (id, l, v, x = '') => `<label class="field">${l}<input class="in" id="${id}" type="number" inputmode="numeric" min="0" value="${esc(v)}" ${x}></label>`;
@@ -190,7 +218,9 @@ const balance = p => { const L = picked(p); return L.length === 2 ? `<div><label
 // Safety questions some plans ask before the first session.
 const trackOf = w => P.tracks.find(t => t.rotation.includes(w.id) || t.addon === w.id), askHits = t => (t?.askFirst || []).filter(q => S.profile.ask?.[q.id]);
 const askFirst = p => WT.tracksFor(P, p).fit.filter(t => t.askFirst?.length).map(t => `<div class="note"><b>${esc(t.name)}: do any of these apply?</b>${t.askFirst.map(q => box(`ask-${q.id}`, q.question, p.ask?.[q.id], `data-ask="${q.id}"`)).join('')}${askHits(t).map(q => `<p class="sm" style="margin-top:6px"><b>${esc(q.advice)}</b></p>`).join('')}</div>`).join('');
-const mainPick = p => { const f = WT.tracksFor(P, p); return f.fit.length > 1 ? `<div class="stackv" style="gap:6px"><b>Main plan</b><div class="pills">${f.fit.map(t => pill('main', t.id, t.name, t === f.main)).join('')}</div><p class="soft sm">Your main plan moves you along the board. ${f.others.map(t => esc(P.workouts.find(w => w.id === t.addon)?.name)).join(' and ')} is offered as a short add-on.</p></div>` : ''; };
+const mainPick = p => { const f = WT.tracksFor(P, p); return f.fit.length > 1 ? `<div class="stackv" style="gap:6px"><b>Main plan</b><div class="pills">${f.fit.map(t => pill('main', t.id, t.name, t === f.main)).join('')}</div><p class="soft sm">Your main plan moves you along the board. ${f.others.filter(t => t.addon).map(t => `${esc(t.name)} adds an optional short session, ${esc(low(P.workouts.find(w => w.id === t.addon).name))}.`).join(' ')}${f.others.some(t => !t.addon) ? ` ${f.others.filter(t => !t.addon).map(t => esc(t.name)).join(' and ')} waits until you make it your main plan.` : ''}</p></div>` : ''; };
+const runStart = p => { const t = WT.tracksFor(P, p).main; return t?.startAt && (!S.run || !S.ready) ? `<div class="stackv" style="gap:6px"><b>How much do you run now?</b>${t.startAt.map(x => `<label class="row" style="min-height:44px"><input type="radio" name="runlv" data-run="${x.level}" id="run-${x.level}" ${(S.run?.level || 0) === x.level ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--sea);flex:none"><span class="g">${esc(x.question)}</span></label>`).join('')}</div>` : ''; };
+const usesWeights = p => WT.tracksFor(P, p).fit.some(t => [...t.rotation, t.addon].some(id => P.workouts.find(w => w.id === id)?.items.some(i => by[i.exercise].type === 'weight')));
 const pill = (act, v, l, on, x = '') => `<button type="button" class="pill" data-a="${act}" data-v="${v}" ${x} aria-pressed="${!!on}">${esc(l)}</button>`;
 const box = (id, l, on, x = '') => `<label class="row sm" style="min-height:44px"><input type="checkbox" id="${id}" ${on ? 'checked' : ''} ${x} style="width:22px;height:22px;accent-color:var(--sea);flex:none"><span class="g">${esc(l)}</span></label>`;
 function painCard(p) {
@@ -203,10 +233,10 @@ function painCard(p) {
   <div class="stackv sm" id="adv-${a}" role="status">${advice(p, hit)}</div></div>`;
 }
 const advice = (p, hit = warningsFor(p.area).filter(w => p.flags.includes(w.id))) => hit.length ? hit.map(w => `<p><b>${esc(w.advice)}</b></p>`).join('') + `<p>Until you've had it checked, your plan leaves out exercises that load your ${an(p.area)}.</p>` : '';
-const STEPS = [['goals', 'Sports and goals', p => `<p>Pick a sport, a goal or both. Your plan is built from these.</p><div><b>Sports</b><div class="pills" style="margin-top:6px">${P.sports.map(x => pill('sport', x.id, x.name, p.sports[x.id] > 0)).join('')}</div></div>${balance(p)}<div><b>Goals</b>${P.goals.map(g => `<label class="row" style="min-height:52px"><input type="checkbox" id="g-${g.id}" data-goal="${g.id}" ${p[g.id] ? 'checked' : ''} style="width:24px;height:24px;accent-color:var(--sea);flex:none"><span class="g"><b>${esc(g.name)}</b><br><span class="soft sm">${esc(g.hint || '')}</span></span></label>`).join('')}</div>${mainPick(p)}${askFirst(p)}`],
+const STEPS = [['goals', 'Sports and goals', p => `<p>Pick a sport, a goal or both. Your plan is built from these.</p><div><b>Sports</b><div class="pills" style="margin-top:6px">${P.sports.map(x => pill('sport', x.id, x.name, p.sports[x.id] > 0)).join('')}</div></div>${balance(p)}<div><b>Goals</b>${P.goals.filter(g => g.id !== 'bigger' || p.bigger || p.hadBigger).map(g => `<label class="row" style="min-height:52px"><input type="checkbox" id="g-${g.id}" data-goal="${g.id}" ${p[g.id] ? 'checked' : ''} style="width:24px;height:24px;accent-color:var(--sea);flex:none"><span class="g"><b>${esc(g.name)}</b><br><span class="soft sm">${esc(g.hint || '')}</span></span></label>`).join('')}</div>${mainPick(p)}${runStart(p)}${askFirst(p)}`],
 ['look', 'Your character', p => { const l = p.look || {}, L = WT.lookOf(l), sw = k => `<div><b>${{ skin: 'Skin tone', color: 'Hair color' }[k]}</b><div class="pills" style="margin-top:6px">${WT.LOOK[k].map(([v, n, c]) => `<button type="button" class="swatch" data-a="look" data-k="${k}" data-v="${v}" aria-label="${n}" title="${n}" aria-pressed="${L[k] === v}" style="background:${c}"></button>`).join('')}</div></div>`;
   return `<p>Make the character look like you. This doesn't change your exercises or weights, and you can skip it.</p><div class="looks">${[[0, 'Now'], [1, 'At 30 workouts']].map(([t, n]) => `<figure>${WT.avatar(S.ready && !t ? fit() : t, S.ready && !t ? gear() : 0, false, l)}<figcaption>${n}</figcaption></figure>`).join('')}</div><div><b>Character</b><div class="pills" style="margin-top:6px">${[['m', 'Male'], ['f', 'Female']].map(([v, n]) => pill('look', v, n, l.sex === v, 'data-k="sex"')).join('')}</div></div>${sw('skin')}<div><b>Hair style</b><div class="pills" style="margin-top:6px">${WT.LOOK.hair.map(([v, n]) => pill('look', v, n, L.hair === v, 'data-k="hair"')).join('')}</div></div>${L.hair === 'none' ? '' : sw('color')}`; }],
-['about', 'About you', p => `<label class="field">Name (optional)<input class="in" id="name" value="${esc(p.name)}" autocomplete="off" maxlength="40"></label><div class="two">${num('age', 'Age', p.age, 'max="110"')}${num('weight', 'Weight (lb)', p.weight, 'min="60" max="600" ' + (strength() ? 'required' : ''))}${num('ft', 'Height (ft)', p.ft, 'max="8"')}${num('inch', 'Inches', p.inch, 'max="11"')}</div>
+['about', 'About you', p => `<label class="field">Name (optional)<input class="in" id="name" value="${esc(p.name)}" autocomplete="off" maxlength="40"></label><div class="two">${num('age', 'Age', p.age, 'max="110"')}${num('weight', 'Weight (lb)', p.weight, 'min="60" max="600" ' + (usesWeights(p) ? 'required' : ''))}${num('ft', 'Height (ft)', p.ft, 'max="8"')}${num('inch', 'Inches', p.inch, 'max="11"')}</div>
   <label class="field">Lifting experience<select class="in" id="exp">${[['new', 'New to it'], ['some', 'A decent amount'], ['lots', 'Years of steady training']].map(([v, l]) => `<option value="${v}" ${p.exp === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`],
 ['lifts', 'Current lifts', p => { const L = p.lifts || {}; return `<p>Optional. Your starting weights come from these. Leave blank any lift you don't do or don't know.</p>
   <label class="field">The weights below are what I use for<select class="in" id="basis"><option value="reps">About 8 to 10 good reps</option><option value="max" ${L.basis === 'max' ? 'selected' : ''}>One rep, my max</option></select></label>
@@ -240,13 +270,18 @@ function render(keep) {
   if (inSession() && !ses()) view = 'home';
   app.innerHTML = !S.ready ? welcome() : ({ home, plan, log, me, go: workout, knee: workout }[view] || home)();
   let n = $('nav'); if (S.ready && !inSession()) { if (!n) { n = document.createElement('nav'); document.body.append(n); } n.innerHTML = `<div>${TABS.map(([k, l]) => `<button data-a="${k}" ${view === k ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>${l}</button>`).join('')}</div>`; } else n?.remove();
-  scrollTo(0, keep ? y : 0); keepAwake(inSession());
+  scrollTo(0, keep ? y : 0); keepAwake(inSession()); runGuide();
 }
 const A = {
   home: () => go('home'), plan: () => go('plan'), log: () => go('log'), me: () => { edit = null; if (view === 'me') render(); else go('me'); }, edit: d => { edit = d.i; render(); }, stepback: () => { step--; render(); },
   area: d => { const L = S.profile.pains, i = L.findIndex(x => x.area === d.v); if (i >= 0) L.splice(i, 1); else L.push({ area: d.v, feel: 'achy', triggers: [], score: 3, since: 'weeks', flags: [] }); save(); render(true); },
   // Sports share 100%. Adding or removing one splits it evenly again.
   sport: d => { const p = S.profile, on = picked(p).map(x => x.id), L = on.includes(d.v) ? on.filter(x => x !== d.v) : [...on, d.v], e = Math.floor(100 / L.length / 10) * 10; p.sports = Object.fromEntries(L.map((k, i) => [k, i ? e : 100 - e * (L.length - 1)])); save(); render(true); },
+  runlv: d => { S.run = { level: Math.max(0, Math.min(rc().of - 1, rc().level - 1 + +d.d)), since: new Date().toISOString() }; save(); render(true); toast(`Level ${S.run.level + 1}: ${rc().cur.name}`); },
+  guide: () => { ses().items[cur].guide = { t0: Date.now(), i: -1 }; save(); render(true); $('#guide')?.scrollIntoView({ block: 'center' }); },
+  gpause: () => { const g = ses().items[cur].guide; if (g.held != null) { g.t0 = Date.now() - g.held * 1000; delete g.held; } else g.held = spent(g); save(); render(true); },
+  gskip: () => { const it = ses().items[cur], g = it.guide, at = WT.guideAt(it.plan.segments, spent(g)); g.cut = (g.cut || 0) + Math.round(at.left); if (g.held != null) g.held += at.left; else g.t0 -= at.left * 1000; save(); render(true); },
+  gstop: () => { const it = ses().items[cur], done = Math.round((spent(it.guide) - (it.guide.cut || 0)) / 30) * 30; delete it.guide; if (done > 0) it.sets[0].r = done; save(); render(true); toast(done > 0 ? 'Stopped. Check it off to save what you did.' : 'Stopped.'); },
   look: d => { const l = S.profile.look = { ...S.profile.look }; if (d.k === 'sex' && l.sex === d.v) delete l.sex; else l[d.k] = d.v; save(); render(true); },
   main: d => pick('mainTrack', d.v),
   feel: d => { painOf(d.area).feel = d.v; save(); render(true); }, days: d => pick('days', +d.v), minutes: d => pick('minutes', +d.v), gym: () => place('gym'), dumbbells: () => place('dumbbells'),
@@ -313,6 +348,7 @@ document.addEventListener('change', e => {
   if (t.id === 'sharp') { $('#hurtok').hidden = t.checked; const x = $('dialog [data-pain]'); x.closest('label').nextElementSibling.innerHTML = painBox(+x.value, '', t.checked); }
   const tog = (L, id) => t.checked ? [...L, id] : L.filter(x => x !== id);
   if (t.dataset.ask) { S.profile.ask = { ...S.profile.ask, [t.dataset.ask]: t.checked }; save(); render(true); }
+  if (t.dataset.run) { S.run = { level: +t.dataset.run, since: new Date().toISOString() }; save(); }
   if (t.dataset.goal) { S.profile[t.dataset.goal] = t.checked; save(); render(true); }
   if (t.dataset.trig) { const p = painOf(t.dataset.area); p.triggers = tog(p.triggers, t.dataset.trig); save(); }
   if (t.dataset.flag) { const p = painOf(t.dataset.area); p.flags = tog(p.flags, t.dataset.flag); save(); $('#adv-' + p.area).innerHTML = advice(p); }
