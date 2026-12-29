@@ -78,7 +78,7 @@ const POSES = {
   plank: [{ t: 80, n: [-80, -80], an: [0, 90], fn: 20, at: ['footN', 24, 110] }, { t: 80, n: [-80, -80], an: [0, 90], fn: 20, at: ['footN', 24, 110] }],
   sideplank: [{ t: 80, n: [-64, -90], an: [0, 80], fn: -90, at: ['kneeN', 44, 114] }, { t: 74, n: [-76, -76], an: [0, 80], af: [180, 180], fn: 20, at: ['footN', 24, 111] }],
   deadbug: [{ t: -90, n: [180, 90], an: [180, 180], fn: 180, at: ['hip', 72, 111] }, { t: -90, n: [98, 96], f: [180, 90], an: [180, 180], af: [250, 256], fn: 180, ff: 180, at: ['hip', 72, 111] }],
-  birddog: [{ t: 84, n: [0, -88], an: [0, 0], fn: -90, at: ['kneeN', 54, 114] }, { t: 84, n: [0, -88], f: [-94, -94], an: [0, 0], af: [96, 96], fn: -90, ff: 0, at: ['kneeN', 54, 114] }],
+  birddog: [{ t: 84, n: [0, -88], an: [0, 0], fn: -90, at: ['kneeN', 62, 114] }, { t: 84, n: [0, -88], f: [-94, -94], an: [0, 0], af: [96, 96], fn: -90, ff: 0, at: ['kneeN', 62, 114] }],
   pallof: [{ t: 0, n: [14, -10], an: [10, 110], p: [['cableside']] }, { t: 0, n: [14, -10], an: [86, 90], p: [['cableside']] }],
   chop: [{ t: 0, n: [14, -10], an: [140, 146], p: [['cable', 142, -20]], at: ['footN', 60, 114] }, { t: 30, n: [36, -18], an: [10, 4], p: [['cable', 142, -20]], at: ['footN', 60, 114] }],
   slam: [{ t: -4, n: [0, 0], an: [172, 184] }, { t: 48, n: [56, -24], an: [22, 12] }, 'ball'],
@@ -113,7 +113,7 @@ const POSES = {
   stepcalf: [{ t: 0, n: [0, 0], fn: 118, an: [0, 0], p: [['box', 74, 40, 16]], at: ['footN', 68, 102] }, { t: 0, n: [0, 0], fn: 42, an: [0, 0], p: [['box', 74, 40, 16]], at: ['footN', 70, 92] }, 'db2'],
   backwalk: [{ t: 0, n: [2, 0], f: [-2, -2], an: [0, 20] }, { t: 2, n: [16, 4], f: [-26, -28], ff: 60, an: [24, 40], af: [-20, 0] }],
   hipswitch: [{ t: -24, n: [132, 28], an: [-24, -6], at: ['hip', 60, 110] }, { t: -14, n: [98, 72], f: [64, 100], fn: 80, ff: 80, an: [-34, -6], at: ['hip', 60, 109] }],
-  slbridge: [{ t: -90, n: [136, 10], f: [136, 136], ff: 200, an: [90, 90], at: ['footN', 92, 114] }, { t: -62, n: [112, 2], f: [116, 116], ff: 200, an: [70, 80], at: ['footN', 92, 114] }],
+  slbridge: [{ t: -90, n: [136, 10], f: [136, 136], ff: 200, an: [90, 90], at: ['footN', 92, 114] }, { t: -112, hd: -84, n: [112, 2], f: [116, 116], ff: 200, an: [88, 90], at: ['footN', 92, 114] }],
   ohext2: [{ t: 0, n: [0, 0], an: [174, 180] }, { t: 0, n: [0, 0], an: [168, 330] }, 'db1'],
   // ---- flexibility. top: seen from above, on a mat. hd: head angle when it differs from the torso.
   catcow2: [{ t: 84, hd: 135, n: [0, -88], an: [0, 0], fn: -90, bow: -9, at: ['kneeN', 54, 114] }, { t: 84, hd: 55, n: [0, -88], an: [0, 0], fn: -90, bow: 8, at: ['kneeN', 54, 114] }],
@@ -131,6 +131,24 @@ const POSES = {
   sphinx: [{ t: 90, n: [-90, -90], an: [98, 94], fn: -90, at: ['hip', 58, 111] }, { t: 56, hd: 20, n: [-90, -90], an: [2, 88], fn: -90, at: ['hip', 58, 111] }],
   squathold: [{ t: 0, n: [4, 0], an: [76, 88], p: [['pole', 104]] }, { t: 20, n: [118, -34], an: [72, 110], p: [['pole', 104]] }],
   towelpass: [{ front: 1, legs: [[-6, -3], [6, 3]], arms: [[-26, -24], [26, 24]], towel: 1 }, { front: 1, legs: [[-6, -3], [6, 3]], arms: [[-152, -154], [152, 154]], towel: 1 }],
+  // ---- muscle, running and yoga
+  inclinepress: [{ t: -48, n: [84, -4], an: [26, 180], p: [['incline', 26, 68, 100]], at: ['hip', 66, 94] }, { t: -48, n: [84, -4], an: [178, 180], p: [['incline', 26, 68, 100]], at: ['hip', 66, 94] }, 'press'],
+  seatcurl: [{ t: -10, n: [90, 84], fn: 170, an: [-6, 20], p: [['seat', 30, 44, 88]], at: ['hip', 46, 81] }, { t: -10, n: [90, -24], fn: 60, an: [-6, 20], p: [['seat', 30, 44, 88]], at: ['hip', 46, 81] }, 'legpad'],
+  bentcalf: [{ t: 6, n: [30, -26], an: [0, 0] }, { t: 6, n: [30, -26], fn: 35, an: [0, 0], at: ['footN', 68, 106] }, 'db2'],
+  plank2: [{ t: 80, n: [-64, -90], an: [0, 90], fn: -90, at: ['kneeN', 44, 114] }, { t: 80, n: [-80, -80], an: [0, 90], fn: 20, at: ['footN', 24, 110] }],
+  downdog: [{ t: 84, n: [0, -88], an: [0, 0], fn: -90, at: ['kneeN', 54, 114] }, { t: 130, n: [-26, -26], an: [50, 50], at: ['hip', 62, 65] }],
+  fold: [{ t: 0, n: [4, -4], an: [6, 10] }, { t: 130, hd: 160, n: [2, -6], an: [-34, 20], at: ['footN', 58, 114] }],
+  warrior1: [{ t: 0, n: [4, -4], an: [6, 10] }, { t: 0, n: [70, 0], f: [-47, -49], ff: 60, an: [176, 180], at: ['footN', 102, 114] }],
+  warrior2: [{ t: 0, n: [32, 32], f: [-32, -32], ff: 60, an: [90, 90], af: [-90, -90], at: ['footN', 104, 114] }, { t: 0, n: [76, 0], f: [-50, -53], ff: 60, an: [90, 90], af: [-90, -90], at: ['footN', 102, 114] }],
+  triangle: [{ t: 0, n: [32, 32], f: [-32, -32], ff: 60, an: [90, 90], af: [-90, -90], at: ['footN', 104, 114] }, { t: 72, n: [32, 32], f: [-32, -32], ff: 60, an: [0, 0], af: [180, 180], at: ['footN', 98, 114] }],
+  tree: [{ front: 1, legs: [[-4, -2], [4, 2]], arms: [[-10, -4], [10, 4]] }, { front: 1, legs: [[3, 1], [45, -63]], toes: [-70, -30], arms: [[-25, 105], [25, -105]] }],
+  chair: [{ t: 0, n: [4, -4], an: [6, 10] }, { t: 30, n: [66, -30], an: [152, 154] }],
+  bridgepose: [{ t: -90, n: [136, 10], an: [90, 90], at: ['footN', 92, 114] }, { t: -112, hd: -84, n: [112, 2], an: [88, 90], at: ['footN', 92, 114] }],
+  twist: [{ t: 0, n: [128, 14], f: [86, 90], ff: 180, an: [50, 120], at: ['hip', 58, 106] }, { t: 0, hd: -14, n: [128, 14], f: [86, 90], ff: 180, an: [62, 60], af: [-40, -14], at: ['hip', 58, 106] }],
+  cobra: [{ t: 90, n: [-90, -90], an: [-120, 30], fn: -90, at: ['hip', 72, 111] }, { t: 58, hd: 30, n: [-90, -90], an: [-60, 30], fn: -90, at: ['hip', 72, 111] }],
+  restpose: [{ t: -90, n: [136, 10], an: [90, 90], at: ['hip', 66, 111] }, { t: -90, n: [90, 90], fn: 150, an: [86, 92], at: ['hip', 66, 111] }],
+  run: [{ t: 8, n: [30, -10], f: [-24, -62], ff: 10, an: [-40, 40], af: [30, 120], at: ['footN', 78, 114] }, { t: 10, n: [2, -28], f: [58, -22], ff: 80, fn: 45, an: [30, 120], af: [-46, 34], at: ['footN', 64, 110] }],
+  walk: [{ t: 0, n: [2, 0], f: [-2, -2], an: [0, 10] }, { t: 4, n: [24, 8], f: [-16, -28], ff: 60, an: [-26, -6], af: [24, 50], at: ['footN', 88, 114] }],
   generic: [{ t: 0, n: [4, -4], an: [6, 10] }, { t: 0, n: [4, -4], an: [6, 10] }],
 };
 function joints(p) {
@@ -141,7 +159,7 @@ function joints(p) {
       const s = i ? 1 : -1, h = [hip[0] + s * 5, hip[1]], a = [sh[0] + s * 10, sh[1] + 3];
       J['h' + k] = h; J['s' + k] = a;
       J['knee' + k] = go(h, p.legs[i][0], L.thigh); J['foot' + k] = go(J['knee' + k], p.legs[i][1], L.shin);
-      J['toe' + k] = go(J['foot' + k], s * 70, 7);
+      J['toe' + k] = go(J['foot' + k], p.toes?.[i] ?? s * 70, 7);
       J['elbow' + k] = go(a, p.arms[i][0], L.upper); J['hand' + k] = go(J['elbow' + k], p.arms[i][1], L.fore);
     });
     const dy = 114 - Math.max(J.footN[1], J.footF[1]);
@@ -205,14 +223,14 @@ function figure(p, load, eq, hot, name) {
   const c = J.front ? '' : 'far', band = p.towel ? line('band', J.handF, J.handN) : p.band ? line('band', [J.kneeF[0], J.kneeF[1] - 5], [J.kneeN[0], J.kneeN[1] - 5]) : '';
   return `<svg class="fig" viewBox="0 -30 152 156" role="img" aria-label="${name}">${p.top ? '<rect class="mat" x="6" y="8" width="140" height="92" rx="8"/><text class="cap" x="76" y="117" text-anchor="middle">Seen from above</text>' : '<line class="fl" x1="4" x2="148" y1="121.5" y2="121.5"/>'}${props}${leg('F', c)}${arm('F', c)}${torso}<circle class="hd" cx="${f1(J.head[0])}" cy="${f1(J.head[1])}" r="${L.head}"/>${leg('N', '')}${loadS}${arm('N', '')}${band}</svg>`;
 }
-const FIG = { 'cat-cow': 'catcow2', 'open-book': 'openbook2', 'strap-hamstring-stretch': 'straphams', 'half-split': 'halfsplit', 'half-kneeling-hip-flexor': 'hipflex', 'side-lying-quad-stretch': 'sidequad', 'figure-four': 'figfour', pigeon: 'pigeon', butterfly: 'butterfly', 'wall-calf-stretch': 'wallcalf2', 'childs-pose': 'childs', 'wall-chest-stretch': 'wallchest', sphinx: 'sphinx', 'deep-squat-hold': 'squathold', 'towel-shoulder-pass': 'towelpass', 'lunge-rotation': 'worldsgreat', 'backward-walk': 'backwalk', 'wall-ankle-rock': 'wallankle', 'hip-90-90': 'hipswitch', 'couch-stretch': 'couch', 'lat-pulldown': 'pulldown', 'pull-up': 'pullup', 'weighted-pull-up': 'pullup', 'cable-row': 'cablerow', 'chest-supported-row': 'chestrow', 'one-arm-row': 'onearmrow', 'dumbbell-bench-press': 'dbbench', 'dumbbell-floor-press': 'floorpress', 'incline-push-up': 'inclinepush', 'explosive-push-up': 'plyopush', dip: 'dip', 'assisted-dip': 'dip', 'dumbbell-shoulder-press': 'seatedohp', 'lateral-raise': 'lateral', 'dumbbell-curl': 'curl', 'hammer-curl': 'curl', 'incline-curl': 'inclinecurl', 'triceps-pushdown': 'pushdown', 'overhead-triceps-extension': 'ohext2', 'external-rotation': 'extrot', 'romanian-deadlift': 'rdl', 'dumbbell-rdl': 'rdl', 'single-leg-rdl': 'slrdl', 'hip-thrust': 'hipthrust', 'single-leg-glute-bridge': 'slbridge', 'wall-sit': 'wallsit', 'leg-press': 'legpress', 'heels-up-goblet-squat': 'wedgesquat', 'lateral-band-walk': 'bandwalk', 'step-down': 'stepdown', 'heel-raised-step-up': 'heelstep', 'split-squat-hold': 'splithold', 'raised-split-squat': 'atgsplit', 'deep-split-squat': 'deepsplit', 'tibialis-raise': 'tib', 'standing-calf-raise': 'stepcalf', 'medball-rotation-throw': 'rotthrow', 'dead-bug': 'deadbug', 'pogo-hop': 'pogo', 'box-jump': 'boxjump' };
+const FIG = { run: 'run', cardio: 'walk', 'goblet-squat': 'squat', 'back-squat': 'backsquat', 'bench-press': 'dbbench', 'incline-dumbbell-press': 'inclinepress', 'leg-curl': 'seatcurl', 'reverse-lunge': 'lunge', 'push-up': 'pushup', plank: 'plank2', 'side-plank': 'sideplank', 'bird-dog': 'birddog', 'bent-knee-calf-raise': 'bentcalf', 'downward-dog': 'downdog', 'standing-forward-fold': 'fold', 'warrior-one': 'warrior1', 'warrior-two': 'warrior2', 'triangle-pose': 'triangle', 'tree-pose': 'tree', 'chair-pose': 'chair', 'bridge-pose': 'bridgepose', 'seated-twist': 'twist', cobra: 'cobra', 'rest-pose': 'restpose', 'cat-cow': 'catcow2', 'open-book': 'openbook2', 'strap-hamstring-stretch': 'straphams', 'half-split': 'halfsplit', 'half-kneeling-hip-flexor': 'hipflex', 'side-lying-quad-stretch': 'sidequad', 'figure-four': 'figfour', pigeon: 'pigeon', butterfly: 'butterfly', 'wall-calf-stretch': 'wallcalf2', 'childs-pose': 'childs', 'wall-chest-stretch': 'wallchest', sphinx: 'sphinx', 'deep-squat-hold': 'squathold', 'towel-shoulder-pass': 'towelpass', 'lunge-rotation': 'worldsgreat', 'backward-walk': 'backwalk', 'wall-ankle-rock': 'wallankle', 'hip-90-90': 'hipswitch', 'couch-stretch': 'couch', 'lat-pulldown': 'pulldown', 'pull-up': 'pullup', 'weighted-pull-up': 'pullup', 'cable-row': 'cablerow', 'chest-supported-row': 'chestrow', 'one-arm-row': 'onearmrow', 'dumbbell-bench-press': 'dbbench', 'dumbbell-floor-press': 'floorpress', 'incline-push-up': 'inclinepush', 'explosive-push-up': 'plyopush', dip: 'dip', 'assisted-dip': 'dip', 'dumbbell-shoulder-press': 'seatedohp', 'lateral-raise': 'lateral', 'dumbbell-curl': 'curl', 'hammer-curl': 'curl', 'incline-curl': 'inclinecurl', 'triceps-pushdown': 'pushdown', 'overhead-triceps-extension': 'ohext2', 'external-rotation': 'extrot', 'romanian-deadlift': 'rdl', 'dumbbell-rdl': 'rdl', 'single-leg-rdl': 'slrdl', 'hip-thrust': 'hipthrust', 'single-leg-glute-bridge': 'slbridge', 'wall-sit': 'wallsit', 'leg-press': 'legpress', 'heels-up-goblet-squat': 'wedgesquat', 'lateral-band-walk': 'bandwalk', 'step-down': 'stepdown', 'heel-raised-step-up': 'heelstep', 'split-squat-hold': 'splithold', 'raised-split-squat': 'atgsplit', 'deep-split-squat': 'deepsplit', 'tibialis-raise': 'tib', 'standing-calf-raise': 'stepcalf', 'medball-rotation-throw': 'rotthrow', 'dead-bug': 'deadbug', 'pogo-hop': 'pogo', 'box-jump': 'boxjump' };
 WT.FIG = FIG; WT.POSES = POSES;
 WT.diagram = (ex) => {
   const key = POSES[ex.fig || FIG[ex.id]] ? ex.fig || FIG[ex.id] : 'generic', raw = POSES[key];
   const load = typeof raw.at(-1) === 'string' ? raw.at(-1) : null, frames = raw.filter(x => typeof x !== 'string');
   const noLoad = ex.type !== 'weight' && !/dumbbell|barbell|medball/.test((ex.equipment || []).join());
   const hot = new Set(HOT.filter(([, re]) => (ex.muscles || []).some(m => re.test(m))).map(x => x[0]));
-  const lab = frames.length > 2 ? ['Start', 'Middle', 'Finish'] : ex.type === 'time' && key.match(/plank|hang/) ? ['Set up', 'Hold'] : ex.type === 'time' && ex.focus?.includes('flexibility') ? ['Set up', 'Stretch'] : ['Start', 'Finish'];
+  const lab = frames.length > 2 ? ['Start', 'Middle', 'Finish'] : ex.type === 'run' ? ['Start', 'Moving'] : ex.type === 'time' && key.match(/plank|hang/) ? ['Set up', 'Hold'] : ex.type === 'time' && ex.focus?.includes('yoga') ? ['Set up', 'Hold'] : ex.type === 'time' && ex.focus?.includes('flexibility') ? ['Set up', 'Stretch'] : ['Start', 'Finish'];
   const keep = load && ['legpad', 'platform', 'strap', 'landmine', 'ball'].includes(load);
   return `<div class="dia n${frames.length}">${frames.map((f, i) => `<figure>${figure(f, noLoad && !keep ? null : load, (ex.equipment || []).join(), hot, `${ex.name.replace(/[<>"&]/g, '')}, ${lab[i].toLowerCase()} position`)}<figcaption>${lab[i]}</figcaption></figure>`).join('')}</div>`;
 };

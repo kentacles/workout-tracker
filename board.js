@@ -3,30 +3,53 @@ var WT = globalThis.WT = globalThis.WT || {};
 {
 const mix = (a, b, t) => +(a + (b - a) * t).toFixed(1);
 WT.GEAR = ['Headband', 'Sunglasses', 'Surfboard', 'Basketball', 'Gold chain', 'Crown'];
-WT.avatar = (fit, gear, inner) => {
-  const t = Math.max(0, Math.min(1, fit)), sh = mix(19, 34, t), wa = mix(20, 18, t), arm = mix(8, 17, t), leg = mix(11, 17, t), skin = '#e3a877', dk = '#c98856', c = 60;
+/* How the character looks. Every part is optional: with nothing chosen it is the original character. */
+WT.LOOK = {
+  skin: [['porcelain', 'Very light', '#fbdcc4', '#e2ac8a'], ['light', 'Light', '#f0c09a', '#d49a70'], ['tan', 'Tan', '#e3a877', '#c98856'], ['olive', 'Medium brown', '#c68a58', '#a26a3c'], ['brown', 'Brown', '#96603a', '#734423'], ['deep', 'Deep brown', '#653d27', '#472716']],
+  hair: [['short', 'Short'], ['buzz', 'Buzz cut'], ['curly', 'Curly'], ['afro', 'Afro'], ['bob', 'Chin length'], ['long', 'Long'], ['ponytail', 'Ponytail'], ['bun', 'Bun'], ['none', 'Bald']],
+  color: [['black', 'Black', '#17141a'], ['darkbrown', 'Dark brown', '#33211a'], ['brown', 'Brown', '#6f4427'], ['red', 'Red', '#b14a22'], ['blond', 'Blond', '#e2b54f'], ['gray', 'Gray', '#a9adb3']],
+};
+const cloud = (pts, h) => pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${h}"/>`).join('');
+/* Hair in two layers: [behind the head and body, over the forehead]. The head is centered on 60 and spans about 20 to 75. */
+const HAIR = {
+  short: h => ['', `<path d="M31,44 Q27,14 56,13 Q68,7 80,16 Q93,24 88,44 Q82,30 68,31 Q52,36 42,30 Q34,34 31,44Z" fill="${h}"/>`],
+  buzz: h => ['', `<path d="M32.5,42 Q32,18 60,18 Q88,18 87.5,42 Q84,31 74,29 Q60,26 46,29 Q36,31 32.5,42Z" fill="${h}" fill-opacity=".85"/>`],
+  curly: h => ['', cloud([[33, 38, 7], [36, 27, 8], [45, 19, 9], [57, 15, 10], [70, 17, 9.5], [81, 24, 9], [87, 36, 7], [48, 29, 6], [60, 27, 7], [72, 28, 6]], h)],
+  afro: h => [cloud([[60, 32, 36], [30, 44, 12], [90, 44, 12]], h), `<path d="M32,42 Q33,16 60,15 Q87,16 88,42 Q82,30 60,29 Q38,30 32,42Z" fill="${h}"/>`],
+  bob: h => [`<path d="M28,44 Q26,11 60,11 Q94,11 92,44 L93,70 Q88,77 78,73 H42 Q32,77 27,70Z" fill="${h}"/>`, `<path d="M31,52 Q27,15 60,13 Q93,15 89,52 Q86,36 72,27 Q56,38 38,36 Q33,42 31,52Z" fill="${h}"/>`],
+  long: h => [`<path d="M28,44 Q26,11 60,11 Q94,11 92,44 Q92,76 97,97 Q84,104 75,96 H45 Q36,104 23,97 Q28,76 28,44Z" fill="${h}"/>`, `<path d="M31,54 Q27,15 60,13 Q93,15 89,54 Q85,38 66,24 Q52,38 36,40 Q33,44 31,54Z" fill="${h}"/>`],
+  ponytail: h => [`<path d="M80,20 Q106,14 107,44 Q108,68 98,84 Q92,72 94,54 Q94,38 80,34Z" fill="${h}"/>`, `<path d="M31.5,44 Q28,14 60,13 Q92,14 88.5,44 Q82,27 60,27 Q38,27 31.5,44Z" fill="${h}"/>`],
+  bun: h => [`<circle cx="60" cy="8" r="11" fill="${h}"/>`, `<path d="M31.5,44 Q28,14 60,13 Q92,14 88.5,44 Q82,27 60,27 Q38,27 31.5,44Z" fill="${h}"/>`],
+  none: () => ['', ''],
+};
+WT.lookOf = (l = {}) => ({ sex: l.sex, skin: l.skin || 'tan', hair: l.hair || (l.sex === 'f' ? 'long' : 'short'), color: l.color || 'darkbrown' });
+WT.avatar = (fit, gear, inner, look) => {
+  const l = WT.lookOf(look), fem = l.sex === 'f', [, , skin, dk] = WT.LOOK.skin.find(x => x[0] === l.skin) || WT.LOOK.skin[2], hc = (WT.LOOK.color.find(x => x[0] === l.color) || WT.LOOK.color[1])[2], [back, front] = (HAIR[l.hair] || HAIR.short)(hc);
+  const t = Math.max(0, Math.min(1, fit)), sh = fem ? mix(17, 27, t) : mix(19, 34, t), wa = fem ? mix(17, 16, t) : mix(20, 18, t), arm = fem ? mix(7.5, 13.5, t) : mix(8, 17, t), leg = mix(11, fem ? 16 : 17, t), c = 60;
   const ay = 84, arms = [-1, 1].map(s => {
     const x = c + s * sh, ex = c + s * (sh + mix(7, 13, t)), hx = c + s * (sh + mix(5, 6, t));
     return `<path d="M${x},${ay} L${ex},${ay + 17} L${hx},${ay + 34}" fill="none" stroke="${skin}" stroke-width="${arm}" stroke-linecap="round" stroke-linejoin="round"/>` + (t > .3 ? `<path d="M${ex + s * arm * .1},${ay + 8} q${s * -4},5 0,11" fill="none" stroke="${dk}" stroke-width="2" stroke-linecap="round"/>` : '');
   }).join('');
   const body = `${gear > 2 ? `<g><path d="M103,18 C119,50 119,112 103,142 C87,112 87,50 103,18Z" fill="#fff"/><path d="M103,18 C110,50 110,112 103,142 C96,112 96,50 103,18Z" fill="#ff7a1a"/></g>` : ''}
-  <ellipse cx="${c}" cy="143" rx="${mix(24, 32, t)}" ry="4" fill="#0003"/>
+  ${back}<ellipse cx="${c}" cy="143" rx="${mix(24, 32, t)}" ry="4" fill="#0003"/>
   ${[-1, 1].map(s => `<path d="M${c + s * 9},116 L${c + s * 11},138" stroke="${skin}" stroke-width="${leg}" stroke-linecap="round"/><path d="M${c + s * 10},141 h${s * 6}" stroke="${dk}" stroke-width="6" stroke-linecap="round"/>`).join('')}
   ${arms}
   <path d="M${c - sh},80 Q${c},${mix(76, 68, t)} ${c + sh},80 Q${c + sh + 2},94 ${c + wa},110 L${c - wa},110 Q${c - sh - 2},94 ${c - sh},80Z" fill="${skin}"/>
-  ${t > .2 ? `<path d="M${c - sh * .62},91 q${sh * .3},6 ${sh * .6},0 q${sh * .3},6 ${sh * .6},0" fill="none" stroke="${dk}" stroke-width="2.2" stroke-linecap="round"/>` : ''}
-  ${t > .55 ? `<path d="M${c},95 v13 M${c - 7},100 h14 M${c - 6},106 h12" stroke="${dk}" stroke-width="1.8" stroke-linecap="round"/>` : ''}
+  ${fem ? `<path d="M${c - sh * .62},77 Q${c - sh * .5},86 ${c},87 Q${c + sh * .5},86 ${c + sh * .62},77 L${c + sh * .9},79 Q${c + sh * .72},92 ${c + wa + .5},110 H${c - wa - .5} Q${c - sh * .72},92 ${c - sh * .9},79Z" fill="#fff"/>${t > .55 ? [-1, 1].map(s => `<path d="M${c + s * 13},128 q${s * 3},4 0,8" fill="none" stroke="${dk}" stroke-width="1.8" stroke-linecap="round"/>`).join('') : ''}` : ''}
+  ${!fem && t > .2 ? `<path d="M${c - sh * .62},91 q${sh * .3},6 ${sh * .6},0 q${sh * .3},6 ${sh * .6},0" fill="none" stroke="${dk}" stroke-width="2.2" stroke-linecap="round"/>` : ''}
+  ${!fem && t > .55 ? `<path d="M${c},95 v13 M${c - 7},100 h14 M${c - 6},106 h12" stroke="${dk}" stroke-width="1.8" stroke-linecap="round"/>` : ''}
   <path d="M${c - wa - 1},107 h${wa * 2 + 2} l2,20 h-${wa - 1} l-3,-8 l-3,8 h-${wa - 1}Z" fill="#ff7a1a"/><path d="M${c - wa - 1},107 h${wa * 2 + 2} v4 h-${wa * 2 + 2}Z" fill="#fff"/>
   ${gear > 4 ? `<path d="M${c - 11},76 q11,17 22,0" fill="none" stroke="#ffcf3f" stroke-width="3"/>` : ''}
   <circle cx="${c - 27}" cy="50" r="6" fill="${dk}"/><circle cx="${c + 27}" cy="50" r="6" fill="${dk}"/>
   <path d="M${c - 27},44 Q${c - 27},20 ${c},20 Q${c + 27},20 ${c + 27},44 Q${c + 27},75 ${c},75 Q${c - 27},75 ${c - 27},44Z" fill="${skin}"/>
-  <path d="M${c - 29},44 Q${c - 33},14 ${c - 4},13 Q${c + 8},7 ${c + 20},16 Q${c + 33},24 ${c + 28},44 Q${c + 22},30 ${c + 8},31 Q${c - 8},36 ${c - 18},30 Q${c - 26},34 ${c - 29},44Z" fill="#33211a"/>
+  ${front}
   ${gear > 0 ? `<path d="M${c - 28},36 Q${c},27 ${c + 28},36 l0,7 Q${c},34 ${c - 28},43Z" fill="#17a2a8"/>` : ''}
-  ${gear > 1 ? `<path d="M${c - 21},45 h18 v5 q0,8 -9,8 q-9,0 -9,-8Z M${c + 3},45 h18 v5 q0,8 -9,8 q-9,0 -9,-8Z M${c - 4},47 h8" fill="#0b2a30" stroke="#0b2a30" stroke-width="2"/><path d="M${c - 17},48 l5,0 M${c + 7},48 l5,0" stroke="#7fdbe0" stroke-width="2.4" stroke-linecap="round"/>` : `<circle cx="${c - 11}" cy="51" r="3.6" fill="#0b2a30"/><circle cx="${c + 11}" cy="51" r="3.6" fill="#0b2a30"/><circle cx="${c - 10}" cy="50" r="1.2" fill="#fff"/><circle cx="${c + 12}" cy="50" r="1.2" fill="#fff"/>`}
+  ${gear > 1 ? `<path d="M${c - 21},45 h18 v5 q0,8 -9,8 q-9,0 -9,-8Z M${c + 3},45 h18 v5 q0,8 -9,8 q-9,0 -9,-8Z M${c - 4},47 h8" fill="#0b2a30" stroke="#0b2a30" stroke-width="2"/><path d="M${c - 17},48 l5,0 M${c + 7},48 l5,0" stroke="#7fdbe0" stroke-width="2.4" stroke-linecap="round"/>` : `<circle cx="${c - 11}" cy="51" r="3.6" fill="#0b2a30"/><circle cx="${c + 11}" cy="51" r="3.6" fill="#0b2a30"/><circle cx="${c - 10}" cy="50" r="${/deep|brown/.test(l.skin) ? 1.7 : 1.2}" fill="#fff"/><circle cx="${c + 12}" cy="50" r="${/deep|brown/.test(l.skin) ? 1.7 : 1.2}" fill="#fff"/>`}
+  ${fem && gear < 2 ? `<path d="M${c - 14.3},49.4 l-3,-1.4 M${c - 12.6},47.4 l-1.8,-2.6 M${c + 14.3},49.4 l3,-1.4 M${c + 12.6},47.4 l1.8,-2.6" stroke="#0b2a30" stroke-width="1.5" stroke-linecap="round"/>` : ''}
   <path d="M${c - 8},62 q8,8 16,0" fill="none" stroke="#7b3b20" stroke-width="2.6" stroke-linecap="round"/><circle cx="${c - 19}" cy="60" r="4" fill="#f08a6a88"/><circle cx="${c + 19}" cy="60" r="4" fill="#f08a6a88"/>
   ${gear > 3 ? `<g><circle cx="15" cy="131" r="13" fill="#ef6c12"/><path d="M2,131 h26 M15,118 v26 M6,122 q8,9 0,18 M24,122 q-8,9 0,18" fill="none" stroke="#5b2500" stroke-width="1.6"/></g>` : ''}
   ${gear > 5 ? `<path d="M${c - 18},17 l-3,-16 l10,8 l11,-12 l11,12 l10,-8 l-3,16Z" fill="#ffcf3f" stroke="#c98a00" stroke-width="1.5"/>` : ''}`;
-  return inner ? body : `<svg class="av" viewBox="0 -4 120 152" role="img" aria-label="Your character">${body}</svg>`;
+  return inner ? body : `<svg class="av" viewBox="0 -5 120 153" role="img" aria-label="Your character">${body}</svg>`;
 };
 /* Board themes. Each has a ground, a start scene (bottom 58 px), a finish scene (top 90 px) and three things to scatter between rows, drawn around 0,0. */
 const ball = r => `<circle r="${r}" fill="#ef6c12"/><path d="M${-r},0 h${2 * r} M0,${-r} v${2 * r} M${-r * .7},${-r * .7} q${r * .6},${r * .7} 0,${r * 1.4} M${r * .7},${-r * .7} q${-r * .6},${r * .7} 0,${r * 1.4}" fill="none" stroke="#5b2500" stroke-width="1.6"/>`;
@@ -66,7 +89,7 @@ const THEMES = WT.THEMES = {
 };
 THEMES.bigger = THEMES.arms = THEMES.muscle;
 /* Rows are as long as the reward interval, so every reward sits at a turn in the path. Start is the sea at the bottom, finish is the court at the top. */
-WT.board = (goal, n, fit, gear, crop, theme) => {
+WT.board = (goal, n, fit, gear, crop, theme, look) => {
   const T = { ...(THEMES[theme] || THEMES.surf), key: THEMES[theme] ? theme : "surf" };
   const per = goal.every, rows = Math.ceil(goal.total / per), rh = 82, topH = 96, W = 360, H = topH + rows * rh + 62, x0 = 46, dx = (W - 2 * x0) / Math.max(1, per - 1);
   const pos = i => { if (i <= 0) return [x0 - 4, H - 24]; const k = i - 1, r = Math.floor(k / per), c = k % per; return [per === 1 ? W / 2 : r % 2 ? W - x0 - c * dx : x0 + c * dx, H - 88 - r * rh]; };
@@ -87,6 +110,6 @@ WT.board = (goal, n, fit, gear, crop, theme) => {
   ${deco}
   <path d="${path(pts)}" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path d="${path(pts.slice(0, n + 1))}" fill="none" stroke="#0c7a56" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
   ${spots}
-  <g id="me" transform="translate(${me[0] - 60 * s},${me[1] - 139 * s}) scale(${s})"><g class="bob">${WT.avatar(fit, gear, true)}</g></g></svg>`;
+  <g id="me" transform="translate(${me[0] - 60 * s},${me[1] - 139 * s}) scale(${s})"><g class="bob">${WT.avatar(fit, gear, true, look)}</g></g></svg>`;
 };
 }
