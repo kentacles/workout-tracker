@@ -1,7 +1,6 @@
-/* The character and the game board. fit runs 0 to 1 and changes the character's build. gear is the count of rewards reached. */
+/* The character and the game board. The body never changes. gear is the count of rewards reached. */
 var WT = globalThis.WT = globalThis.WT || {};
 {
-const mix = (a, b, t) => +(a + (b - a) * t).toFixed(1);
 WT.GEAR = ['Headband', 'Sunglasses', 'Surfboard', 'Basketball', 'Gold chain', 'Crown'];
 /* How the character looks. Every part is optional: with nothing chosen it is the original character. */
 WT.LOOK = {
@@ -23,21 +22,19 @@ const HAIR = {
   none: () => ['', ''],
 };
 WT.lookOf = (l = {}) => ({ sex: l.sex, skin: l.skin || 'tan', hair: l.hair || (l.sex === 'f' ? 'long' : 'short'), color: l.color || 'darkbrown' });
-WT.avatar = (fit, gear, inner, look) => {
+WT.avatar = (gear, inner, look) => {
   const l = WT.lookOf(look), fem = l.sex === 'f', [, , skin, dk] = WT.LOOK.skin.find(x => x[0] === l.skin) || WT.LOOK.skin[2], hc = (WT.LOOK.color.find(x => x[0] === l.color) || WT.LOOK.color[1])[2], [back, front] = (HAIR[l.hair] || HAIR.short)(hc);
-  const t = Math.max(0, Math.min(1, fit)), sh = fem ? mix(17, 27, t) : mix(19, 34, t), wa = fem ? mix(17, 16, t) : mix(20, 18, t), arm = fem ? mix(7.5, 13.5, t) : mix(8, 17, t), leg = mix(11, fem ? 16 : 17, t), c = 60;
+  const sh = fem ? 17 : 19, wa = fem ? 17 : 20, arm = fem ? 7.5 : 8, leg = 11, c = 60;
   const ay = 84, arms = [-1, 1].map(s => {
-    const x = c + s * sh, ex = c + s * (sh + mix(7, 13, t)), hx = c + s * (sh + mix(5, 6, t));
-    return `<path d="M${x},${ay} L${ex},${ay + 17} L${hx},${ay + 34}" fill="none" stroke="${skin}" stroke-width="${arm}" stroke-linecap="round" stroke-linejoin="round"/>` + (t > .3 ? `<path d="M${ex + s * arm * .1},${ay + 8} q${s * -4},5 0,11" fill="none" stroke="${dk}" stroke-width="2" stroke-linecap="round"/>` : '');
+    const x = c + s * sh, ex = c + s * (sh + 7), hx = c + s * (sh + 5);
+    return `<path d="M${x},${ay} L${ex},${ay + 17} L${hx},${ay + 34}" fill="none" stroke="${skin}" stroke-width="${arm}" stroke-linecap="round" stroke-linejoin="round"/>`;
   }).join('');
   const body = `${gear > 2 ? `<g><path d="M103,18 C119,50 119,112 103,142 C87,112 87,50 103,18Z" fill="#fff"/><path d="M103,18 C110,50 110,112 103,142 C96,112 96,50 103,18Z" fill="#ff7a1a"/></g>` : ''}
-  ${back}<ellipse cx="${c}" cy="143" rx="${mix(24, 32, t)}" ry="4" fill="#0003"/>
+  ${back}<ellipse cx="${c}" cy="143" rx="24" ry="4" fill="#0003"/>
   ${[-1, 1].map(s => `<path d="M${c + s * 9},116 L${c + s * 11},138" stroke="${skin}" stroke-width="${leg}" stroke-linecap="round"/><path d="M${c + s * 10},141 h${s * 6}" stroke="${dk}" stroke-width="6" stroke-linecap="round"/>`).join('')}
   ${arms}
-  <path d="M${c - sh},80 Q${c},${mix(76, 68, t)} ${c + sh},80 Q${c + sh + 2},94 ${c + wa},110 L${c - wa},110 Q${c - sh - 2},94 ${c - sh},80Z" fill="${skin}"/>
-  ${fem ? `<path d="M${c - sh * .62},77 Q${c - sh * .5},86 ${c},87 Q${c + sh * .5},86 ${c + sh * .62},77 L${c + sh * .9},79 Q${c + sh * .72},92 ${c + wa + .5},110 H${c - wa - .5} Q${c - sh * .72},92 ${c - sh * .9},79Z" fill="#fff"/>${t > .55 ? [-1, 1].map(s => `<path d="M${c + s * 13},128 q${s * 3},4 0,8" fill="none" stroke="${dk}" stroke-width="1.8" stroke-linecap="round"/>`).join('') : ''}` : ''}
-  ${!fem && t > .2 ? `<path d="M${c - sh * .62},91 q${sh * .3},6 ${sh * .6},0 q${sh * .3},6 ${sh * .6},0" fill="none" stroke="${dk}" stroke-width="2.2" stroke-linecap="round"/>` : ''}
-  ${!fem && t > .55 ? `<path d="M${c},95 v13 M${c - 7},100 h14 M${c - 6},106 h12" stroke="${dk}" stroke-width="1.8" stroke-linecap="round"/>` : ''}
+  <path d="M${c - sh},80 Q${c},76 ${c + sh},80 Q${c + sh + 2},94 ${c + wa},110 L${c - wa},110 Q${c - sh - 2},94 ${c - sh},80Z" fill="${skin}"/>
+  ${fem ? `<path d="M${c - sh * .62},77 Q${c - sh * .5},86 ${c},87 Q${c + sh * .5},86 ${c + sh * .62},77 L${c + sh * .9},79 Q${c + sh * .72},92 ${c + wa + .5},110 H${c - wa - .5} Q${c - sh * .72},92 ${c - sh * .9},79Z" fill="#fff"/>` : ''}
   <path d="M${c - wa - 1},107 h${wa * 2 + 2} l2,20 h-${wa - 1} l-3,-8 l-3,8 h-${wa - 1}Z" fill="#ff7a1a"/><path d="M${c - wa - 1},107 h${wa * 2 + 2} v4 h-${wa * 2 + 2}Z" fill="#fff"/>
   ${gear > 4 ? `<path d="M${c - 11},76 q11,17 22,0" fill="none" stroke="#ffcf3f" stroke-width="3"/>` : ''}
   <circle cx="${c - 27}" cy="50" r="6" fill="${dk}"/><circle cx="${c + 27}" cy="50" r="6" fill="${dk}"/>
@@ -89,7 +86,7 @@ const THEMES = WT.THEMES = {
 };
 THEMES.bigger = THEMES.arms = THEMES.muscle;
 /* Rows are as long as the reward interval, so every reward sits at a turn in the path. Start is the sea at the bottom, finish is the court at the top. */
-WT.board = (goal, n, fit, gear, crop, theme, look) => {
+WT.board = (goal, n, gear, crop, theme, look) => {
   const T = { ...(THEMES[theme] || THEMES.surf), key: THEMES[theme] ? theme : "surf" };
   const per = goal.every, rows = Math.ceil(goal.total / per), rh = 82, topH = 96, W = 360, H = topH + rows * rh + 62, x0 = 46, dx = (W - 2 * x0) / Math.max(1, per - 1);
   const pos = i => { if (i <= 0) return [x0 - 4, H - 24]; const k = i - 1, r = Math.floor(k / per), c = k % per; return [per === 1 ? W / 2 : r % 2 ? W - x0 - c * dx : x0 + c * dx, H - 88 - r * rh]; };
@@ -110,6 +107,6 @@ WT.board = (goal, n, fit, gear, crop, theme, look) => {
   ${deco}
   <path d="${path(pts)}" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path d="${path(pts.slice(0, n + 1))}" fill="none" stroke="#0c7a56" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
   ${spots}
-  <g id="me" transform="translate(${me[0] - 60 * s},${me[1] - 139 * s}) scale(${s})"><g class="bob">${WT.avatar(fit, gear, true, look)}</g></g></svg>`;
+  <g id="me" transform="translate(${me[0] - 60 * s},${me[1] - 139 * s}) scale(${s})"><g class="bob">${WT.avatar(gear, true, look)}</g></g></svg>`;
 };
 }
